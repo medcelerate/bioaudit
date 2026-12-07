@@ -47,7 +47,15 @@ dynamic  spike-8v8
   spike-4v4-control (no Cook's refit)      0 sign flips  → the failure is specific to the refit path
 ```
 
-Across the version matrix (`bioaudit run pydeseq2 --all-versions && bioaudit lineage pydeseq2`):
+Against **DESeq2 itself** (official Bioconductor Docker images, verified in CI):
+
+| DESeq2 | default `lfcShrink` (apeglm) | `useReplaced=TRUE` | static analysis |
+|---|---|---|---|
+| 1.50 (Bioconductor 3.22, version used in the paper) | significant genes reverse sign | option does not exist | **BIO-PROV-002** flags `lfcShrink`: `Y <- counts(dds)` |
+| Bioconductor devel (Dec 2026) | significant genes reverse sign | option does not exist yet | **BIO-PROV-002** flags `lfcShrink` |
+| 1.55.3 (GitHub devel, upstream mitigation) | significant genes reverse sign | **no reversals** ✓ | **DESEQ2-001**: the fix is opt-in (`useReplaced = FALSE` default) |
+
+Across the PyDESeq2 version matrix (`bioaudit run pydeseq2 --all-versions && bioaudit lineage pydeseq2`):
 
 ```
 CHECK                                         0.4.12  0.5.4  0.6.0  0.7.0  NOTE
@@ -125,7 +133,7 @@ When YAML is not enough, write a check or generator in Go next to the spec. See
 | Tool | Language | Environment | What is tested |
 |---|---|---|---|
 | [`pydeseq2`](tools/pydeseq2/tool.yaml) | Python | pip, 4 versions | truth recovery, FDR, calibration, coverage, Cook's/lfcShrink bug, metamorphic invariances, input validation, Excel gene names, custom Go check |
-| [`deseq2`](tools/deseq2/tool.yaml) | R | Bioconductor Docker images per release | Cook's/lfcShrink bug with default and `useReplaced=TRUE`; tool-specific static rule |
+| [`deseq2`](tools/deseq2/tool.yaml) | R | Bioconductor Docker images per release (3.22, 3.24, devel) + GitHub devel | Cook's/lfcShrink bug with default and `useReplaced=TRUE`, truth recovery, FDR, calibration, input validation; tool-specific static rule |
 | [`bedtools-merge`](tools/bedtools-merge/tool.yaml) | C++ | host | exact merged intervals vs truth, book-ended features, unsorted input rejection, determinism |
 | [`samtools-flagstat`](tools/samtools-flagstat/tool.yaml) | C | host | every flagstat field vs truth, truncated input |
 
