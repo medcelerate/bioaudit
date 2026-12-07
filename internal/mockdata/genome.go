@@ -322,8 +322,9 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 			readsT.AddRow(fmt.Sprintf("%s/%d", name, mateNo), names[c], strconv.Itoa(m.pos), d)
 		}
 		fq1, fq2 = append(fq1, fq[0]), append(fq2, fq[1])
-		// Picard-style duplicate key: both 5' ends and pair orientation
-		dupKeys[fmt.Sprintf("%d:%d:%d:%v", c, ms[0].pos, ms[1].end, reverseFirst)]++
+		// Picard-style duplicate key: both 5' ends (all pairs are FR, and
+		// Picard folds F1R2/F2R1 together)
+		dupKeys[fmt.Sprintf("%d:%d:%d", c, ms[0].pos, ms[1].end)]++
 	}
 	for i := 0; i < pairs; i++ {
 		c := r.IntN(nc)
@@ -454,6 +455,7 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 	sc["mean_coverage"] = float64(2*pairs*rl) / float64(L*nc)
 	sc["planted_duplicate_pairs"] = float64(planted)
 	sc["duplicate_pairs"] = float64(dupPairs) // planted + coincidental, by Picard's definition
+	sc["duplicate_reads"] = float64(2 * dupPairs)
 	sc["total_pairs"] = float64(pairs + planted)
 	sc["genome_length"] = float64(L * nc)
 	return &sdk.GenResult{Files: files, Truth: truth, TruthKey: "id", Scalars: sc,

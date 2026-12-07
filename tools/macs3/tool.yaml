@@ -1,0 +1,81 @@
+# MACS3: ChIP-seq peak calling. Treatment reads contain planted binding sites
+# of known position and strength over a uniform background; an input control
+# has background only.
+name: macs3
+title: MACS3 callpeak (narrow peaks)
+description: Narrow-peak calling from single-end ChIP-seq reads against an input control with MACS3.
+homepage: https://github.com/macs3-project/MACS
+language: python
+tags: [chip-seq, peak-calling]
+
+versions:
+  default: "3.1.0"
+  matrix: ["3.0.1", "3.0.3", "3.0.5", "3.1.0"]
+  detect:
+    command: macs3 --version
+    regex: 'macs3 ([0-9][0-9.]*)'
+
+environment:
+  packages: ["macs3={{.Version}}"]
+  check: macs3 --version
+
+source:
+  git: https://github.com/macs3-project/MACS
+  ref: "v{{.Version}}"
+  include: ["MACS3/**/*.py", "MACS3/**/*.pyx"]
+static:
+  fail_on: none
+
+# The effective genome size is the total length from the chrom.sizes input.
+command: >-
+  macs3 callpeak -t {{.In.treatment}} -c {{.In.control}} -f BED -n run --outdir {{.OutDir}}
+  -g $(awk '{s+=$2} END {print s}' {{.In.chromsizes}}) --nomodel --extsize 200 -q 0.01
+  2> {{.OutDir}}/macs3.log
+timeout: 15m
+
+inputs:
+  - {name: treatment, format: bed, description: ChIP reads (BED6)}
+  - {name: control, format: bed, description: input control reads (BED6)}
+  - {name: chromsizes, format: chrom-sizes}
+outputs:
+  - name: peaks
+    file: run_peaks.narrowPeak
+    format: tsv
+    no_header: true
+    columns: [chrom, start, end, name, score, strand, fold, neglog10p, neglog10q, summit]
+    derive: {id: "{chrom}:{start}-{end}"}
+    key: id
+    swing: {disabled: true}
+
+metrics:
+  - {name: n_peaks, output: peaks, stat: count}
+
+tests:
+  - name: planted-peaks
+    description: >-
+      60 binding sites (300 bp, 30–300 extra reads each) on 1 Mb over 40,000
+      background reads. Strong sites (≥ 80 reads, ≥ ~4-fold) must all be found,
+      and called peaks must overlap a planted site.
+    generator: chipseq.peaks
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: interval_overlap, id: strong-sites-found, output: peaks, truth_where: "reads >= 80", min_recall: 0.95}
+      - {type: interval_overlap, id: calls-are-real, output: peaks, min_precision: 0.9}
+      - {type: range, id: q-values-valid, output: peaks, column: neglog10q, min: 2}
+  - name: read-order
+    generator: chipseq.peaks
+    seeds: [2]
+    variants:
+      - name: shuffled
+        transforms: [{type: permute_rows, input: treatment, header: false}]
+    checks:
+      - {type: metamorphic, id: same-peaks, variant: shuffled, output: peaks, relation: same_set}
+  - name: control-contig-mismatch
+    description: The control names chromosome 2 "2" while the treatment says "chr2"; chr2 then has no background model.
+    generator: chipseq.peaks
+    seeds: [3]
+    transforms: [{type: replace_text, input: control, pattern: '^chr2\t', replace: "2\t"}]
+    expect: {exit: nonzero, on_unexpected: warn}
+    checks:
+      - {type: interval_overlap, id: calls-are-real, output: peaks, min_precision: 0.9}

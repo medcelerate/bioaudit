@@ -1,0 +1,90 @@
+# cutadapt: adapter trimming. Inputs are paired FASTQs in which many inserts
+# are shorter than the read length, so reads run into TruSeq adapters; the
+# correct trimmed length of every read is known.
+name: cutadapt
+title: cutadapt paired-end adapter trimming
+description: Removal of 3' TruSeq adapters from paired-end reads with cutadapt.
+homepage: https://github.com/marcelm/cutadapt
+language: python
+tags: [preprocessing, trimming]
+
+versions:
+  default: "5.2"
+  matrix: ["3.5", "4.4", "4.9", "5.0", "5.2"]
+  detect:
+    command: cutadapt --version
+    regex: '([0-9][0-9.]*)'
+
+environment:
+  packages: ["cutadapt={{.Version}}"]
+  check: cutadapt --version
+
+source:
+  git: https://github.com/marcelm/cutadapt
+  ref: "v{{.Version}}"
+  include: ["src/cutadapt/*.py"]
+static:
+  fail_on: none
+
+command: >-
+  cutadapt -j 2 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+  -o {{.Out.trimmed_1}} -p {{.Out.trimmed_2}} {{.In.reads_1}} {{.In.reads_2}} > {{.OutDir}}/cutadapt.log
+timeout: 10m
+
+inputs:
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+outputs:
+  - name: trimmed_1
+    file: trimmed_1.fq
+    format: fastq
+    derive: {id: "{name}/1"}
+    key: id
+    swing: {columns: [length]}
+  - name: trimmed_2
+    file: trimmed_2.fq
+    format: fastq
+    derive: {id: "{name}/2"}
+    key: id
+    swing: {columns: [length]}
+
+metrics:
+  - {name: mean_length_r1, output: trimmed_1, column: length, stat: mean}
+
+tests:
+  - name: short-inserts
+    description: >-
+      5,000 pairs with insert sizes ~ N(160, 60) and 150 bp reads, so about 40% of
+      reads contain adapter. Trimmed lengths must equal the insert size (reads
+      ending in 1–2 adapter bases are below cutadapt's minimum overlap of 3).
+    generator: fastq.adapters
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: row_count, id: no-read-dropped-r1, output: trimmed_1, equals_truth: n_pairs}
+      - {type: row_count, id: no-read-dropped-r2, output: trimmed_2, equals_truth: n_pairs}
+      - {type: expression, id: r1-trimmed-to-insert, output: trimmed_1, assert: "length <= truth.trimmed_length + 2 and length >= truth.trimmed_length", max_fraction: 0.02}
+      - {type: expression, id: r2-trimmed-to-insert, output: trimmed_2, assert: "length <= truth.trimmed_length + 2 and length >= truth.trimmed_length", max_fraction: 0.02}
+      # a read end can match the adapter start by chance (1 in 4^k for k bases)
+      - {type: expression, id: no-overtrimming, output: trimmed_1, where: "truth.has_adapter == 0", assert: "length >= truth.trimmed_length - 3", max_fraction: 0.01}
+  - name: read-order
+    generator: fastq.adapters
+    params: {pairs: 2000}
+    seeds: [2]
+    variants:
+      - name: shuffled
+        transforms: [{type: permute_fastq_pairs, inputs: [reads_1, reads_2]}]
+    checks:
+      - {type: metamorphic, id: independent-of-read-order, variant: shuffled, output: trimmed_1, column: length, relation: equal, abs_tol: 0, rel_tol: 0}
+  - name: truncated-fastq
+    description: A FASTQ cut mid-record must not be trimmed as if complete.
+    generator: fastq.adapters
+    params: {pairs: 2000}
+    transforms: [{type: truncate, input: reads_1, keep_fraction: 0.5}]
+    expect: {exit: nonzero}
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up.
+    generator: fastq.adapters
+    params: {pairs: 2000}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero}

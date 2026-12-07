@@ -276,7 +276,7 @@ func parseSAM(name, path string) (*sdk.Table, error) {
 	}
 	defer f.Close()
 	t := sdk.NewTable(name, "QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "TAGS",
-		"id", "mapped", "primary", "NH")
+		"id", "mapped", "primary", "NH", "duplicate")
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 1<<20), 64<<20)
 	for sc.Scan() {
@@ -312,7 +312,11 @@ func parseSAM(name, path string) (*sdk.Table, error) {
 				}
 			}
 		}
-		t.AddRow(fs[0], fs[1], fs[2], fs[3], fs[4], fs[5], fs[6], fs[7], fs[8], tags, id, mapped, primary, nh)
+		dup := "0"
+		if flag&0x400 != 0 {
+			dup = "1"
+		}
+		t.AddRow(fs[0], fs[1], fs[2], fs[3], fs[4], fs[5], fs[6], fs[7], fs[8], tags, id, mapped, primary, nh, dup)
 	}
 	return t, sc.Err()
 }

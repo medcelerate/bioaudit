@@ -43,6 +43,7 @@ Auditing:
   verify <tool> --data DIR     check your own dataset (or --input name=path ...)
   lineage <tool>               version history and first-bad-version analysis
   report <result.json>         re-render a report from a saved result
+  summary [--reports DIR]      cross-tool impact report (HTML/PDF) from the latest run of every tool version
   assert <tool> CHECK=STATUS   verify expected statuses in the latest reports (CI gate)
 
 Building blocks:
@@ -126,6 +127,8 @@ func main() {
 		err = cmdLineage(args)
 	case "report":
 		err = cmdReport(args)
+	case "summary":
+		err = cmdSummary(args)
 	case "assert":
 		code, err = cmdAssert(args)
 	case "gen":
@@ -575,6 +578,36 @@ func cmdReport(args []string) error {
 		return err
 	}
 	fmt.Println("wrote", out)
+	return nil
+}
+
+func cmdSummary(args []string) error {
+	fs := flag.NewFlagSet("summary", flag.ExitOnError)
+	reports := fs.String("reports", "reports", "folder holding <tool>/<run>/result.json (e.g. downloaded CI artifacts)")
+	out := fs.String("out", "", "output folder (default: <reports>/summary)")
+	noPDF := fs.Bool("no-pdf", false, "HTML only")
+	md := fs.String("markdown", "", "also append a Markdown summary to this file (e.g. $GITHUB_STEP_SUMMARY)")
+	parse(fs, args)
+	if *out == "" {
+		*out = filepath.Join(*reports, "summary")
+	}
+	s, err := report.BuildSummary(*reports)
+	if err != nil {
+		return err
+	}
+	if *md != "" {
+		f, err := os.OpenFile(*md, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+		if err != nil {
+			return err
+		}
+		f.WriteString(s.Markdown())
+		f.Close()
+	}
+	p, err := report.WriteSummary(s, *out, *noPDF)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("%d tools, %d versions, %d findings\nwrote %s\n", len(s.Tools), s.NumRuns, len(s.Findings), p)
 	return nil
 }
 

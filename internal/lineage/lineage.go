@@ -95,6 +95,13 @@ func (s *Store) Append(r Record) error {
 		return err
 	}
 	defer f.Close()
+	for _, t := range r.Tests { // JSON has no NaN/Inf: drop undefined metrics
+		for k, v := range t.Metrics {
+			if math.IsNaN(v) || math.IsInf(v, 0) {
+				delete(t.Metrics, k)
+			}
+		}
+	}
 	b, err := json.Marshal(r)
 	if err != nil {
 		return err

@@ -1,0 +1,109 @@
+# htseq-count: gene-level read counting (HTSeq). Audited on the simulator's
+# truth alignment SAM, so the right count for every gene is known exactly.
+name: htseq-count
+title: htseq-count (HTSeq) gene counting
+description: >-
+  Union-mode, strand-specific gene-level counting of paired-end RNA-seq
+  alignments with htseq-count.
+homepage: https://github.com/htseq/htseq
+language: python
+tags: [rna-seq, quantification, counting]
+
+versions:
+  default: "2.1.2"
+  matrix: ["0.11.3", "0.13.5", "2.0.2", "2.0.9", "2.1.2"]
+  detect:
+    command: htseq-count --version 2>&1
+    regex: '([0-9]+\.[0-9]+\.[0-9]+)'
+
+environment:
+  packages: ["htseq={{.Version}}"]
+  check: htseq-count --help
+
+source:
+  git: https://github.com/htseq/htseq
+  ref: "release_{{.Version}}"
+  include: ["**/*.py"]
+  exclude: ["**/test*/**", "doc/**"]
+static:
+  fail_on: none
+
+command: >-
+  htseq-count -f sam -r pos -s {{pick (param "strandedness" "reverse") "reverse=reverse" "forward=yes" "unstranded=no"}}
+  {{.In.alignments}} {{.In.annotation}} > {{.OutDir}}/htseq.txt
+  && grep -v '^__' {{.OutDir}}/htseq.txt > {{.Out.counts}}
+  && grep '^__' {{.OutDir}}/htseq.txt | sed 's/^__//' > {{.Out.special}}
+timeout: 15m
+
+inputs:
+  - {name: alignments, format: sam, description: position-sorted paired-end alignments}
+  - {name: annotation, format: gtf}
+outputs:
+  - name: counts
+    file: genecounts.tsv
+    format: tsv
+    no_header: true
+    columns: [gene, count]
+    key: gene
+    swing: {columns: [count]}
+  - name: special
+    file: special.tsv
+    format: tsv
+    no_header: true
+    columns: [category, count]
+    key: category
+
+metrics:
+  - {name: counted, output: counts, column: count, stat: sum}
+  - {name: no_feature, output: special, column: count, stat: value, where: "category == 'no_feature'"}
+
+tests:
+  - name: stranded-pe
+    description: Reverse-stranded paired-end alignments of 24 multi-exon genes; every pair must be counted once, on its gene.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, id: every-gene-reported, output: counts}
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+      - {type: expression, id: nothing-unassigned, output: special, assert: "count == 0"}
+  - name: isoforms
+    description: Half the genes carry an exon-skipping second isoform; gene counts must still equal fragments per gene.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse, isoform_fraction: 0.5}
+    seeds: [2]
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+  - name: unstranded
+    generator: rnaseq.transcriptome
+    params: {pairs: 15000, strandedness: unstranded}
+    seeds: [3]
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+  - name: annotation-contig-mismatch
+    description: The GTF names chromosome 2 "2" while the alignments say "chr2"; half the genes silently get zero counts unless the tool fails.
+    generator: rnaseq.transcriptome
+    params: {pairs: 5000}
+    transforms: [{type: replace_text, input: annotation, pattern: '^chr2\t', replace: "2\t"}]
+    expect: {exit: nonzero, on_unexpected: warn}
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+
+userdata:
+  checks:
+    - {type: no_missing, output: counts}
+
+known_issues:
+  - id: HTSEQ-CONTIG-SILENT
+    title: >-
+      When the GTF and the alignments name a chromosome differently ("2" vs "chr2"),
+      htseq-count exits 0 without a warning; every read on that chromosome is
+      counted as __no_feature and its genes get 0
+    checks:
+      - "annotation-contig-mismatch/exit_status"
+      - "annotation-contig-mismatch/counts-exact"
+    notes: >-
+      Reproduced in every audited version (0.11.3 – 2.1.2). featureCounts, by
+      contrast, matches "chr2" to "2" and counts correctly. Check the __no_feature
+      line of htseq-count's output.

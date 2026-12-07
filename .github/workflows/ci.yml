@@ -279,3 +279,123 @@ jobs:
             reports/
             tools/gatk-haplotypecaller/lineage/
           retention-days: 30
+
+  # Tools installed per version from bioconda (environment.kind: conda). Each
+  # group audits every version in its tools' matrices; a FAIL or ERROR that is
+  # not a documented known issue fails the job.
+  audit-bioconda:
+    name: Audit ${{ matrix.group }} (bioconda, all versions)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: counting
+            tools: featurecounts htseq-count
+            asserts: >-
+              featurecounts 'stranded-pe/counts-exact=PASS' 'isoforms/counts-exact=PASS' 'annotation-contig-mismatch/counts-exact=PASS' ;
+              featurecounts --version 2.0.1 'legacy-p-flag/counts-exact=PASS' ;
+              featurecounts --version 2.1.1 'legacy-p-flag/counts-exact=XFAIL' ;
+              htseq-count 'stranded-pe/counts-exact=PASS' 'isoforms/counts-exact=PASS' 'annotation-contig-mismatch/counts-exact=XFAIL'
+          - group: quantification
+            tools: salmon kallisto
+            asserts: >-
+              salmon 'isoforms-stranded/library-type-detected=PASS' 'single-isoform/counts-vs-truth=PASS' ;
+              salmon --version 1.10.3 'small-library-libtype/library-type-detected=XFAIL' ;
+              salmon --version 2.12.0 'small-library-libtype/library-type-detected=PASS' ;
+              kallisto 'single-isoform/counts-vs-truth=PASS' 'invariances/independent-of-read-order=PASS'
+          - group: dna-aligners
+            tools: bwa-mem minimap2
+            asserts: >-
+              bwa-mem 'placement-30x/read-placement=PASS' 'placement-30x/one-primary-record-per-read=PASS' ;
+              minimap2 'placement-30x/read-placement=PASS' 'placement-30x/one-primary-record-per-read=PASS'
+          - group: rna-aligner
+            tools: hisat2
+            asserts: >-
+              hisat2 'stranded-pe/read-placement=PASS' 'stranded-pe/spliced-reads-spliced=PASS'
+          - group: trimming
+            tools: cutadapt fastp
+            asserts: >-
+              cutadapt 'short-inserts/r1-trimmed-to-insert=PASS' 'truncated-fastq/exit_status=PASS' ;
+              fastp 'short-inserts/r1-trimmed-to-insert=PASS' ;
+              fastp --version 0.24.3 'mates-out-of-sync/exit_status=PASS' ;
+              fastp --version 0.25.0 'mates-out-of-sync/exit_status=XFAIL'
+          - group: duplicates
+            tools: samtools-markdup picard-markduplicates
+            asserts: >-
+              samtools-markdup 'pcr-duplicates/duplicates-flagged=PASS' 'pcr-duplicates/no-read-lost=PASS' ;
+              picard-markduplicates 'pcr-duplicates/duplicates-flagged=PASS' 'pcr-duplicates/metrics-duplicate-pairs=PASS'
+          - group: differential-expression
+            tools: edger limma-voom
+            asserts: >-
+              edger 'clean-4v4/fdr=PASS' 'outliers-8v8/fdr-genes-without-outliers=PASS' 'outliers-8v8/outlier-driven-calls=XFAIL' ;
+              limma-voom 'clean-4v4/fdr=PASS' 'outliers-8v8/outlier-driven-calls=PASS'
+          - group: variants-and-peaks
+            tools: freebayes macs3
+            asserts: >-
+              freebayes 'germline-30x/snps=PASS' 'germline-30x/indels=PASS' ;
+              macs3 'planted-peaks/strong-sites-found=PASS' 'planted-peaks/calls-are-real=PASS'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bioaudit-linux-amd64
+          path: bin
+      - run: chmod +x bin/bioaudit
+      - name: Cache micromamba and conda packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/bioaudit
+          key: conda-${{ matrix.group }}-${{ hashFiles('tools/*/tool.yaml') }}
+          restore-keys: conda-${{ matrix.group }}-
+      - name: Audit every version (static + dynamic + lineage + PDF)
+        run: bin/bioaudit run ${{ matrix.tools }} --all-versions --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
+      - name: Expected outcomes
+        run: |
+          IFS=';' read -ra groups <<< "${{ matrix.asserts }}"
+          for g in "${groups[@]}"; do eval "bin/bioaudit assert $g"; done
+      - name: Lineage
+        if: always()
+        run: for t in ${{ matrix.tools }}; do bin/bioaudit lineage $t; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ matrix.group }}
+          path: |
+            reports/
+            tools/*/lineage/
+          retention-days: 30
+
+  # One cross-tool impact report from every job's results.
+  summary:
+    name: Cross-tool impact summary (PDF)
+    needs: [audit-host-tools, audit-pydeseq2, audit-deseq2, audit-star, audit-gatk, audit-bioconda]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bioaudit-linux-amd64
+          path: bin
+      - run: chmod +x bin/bioaudit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reports-*
+          path: collected
+          merge-multiple: true
+      - name: Build the summary (links to every per-version report)
+        run: |
+          bin/bioaudit summary --reports collected/reports --out collected/reports/summary --markdown "$GITHUB_STEP_SUMMARY"
+          ls -la collected/reports/summary
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bioaudit-summary
+          path: |
+            collected/reports/summary/
+            collected/reports/*/*/report.pdf
+            collected/reports/*/*/report.html
+            collected/reports/*/*/result.json
+          retention-days: 90

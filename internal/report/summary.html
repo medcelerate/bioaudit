@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · cross-tool impact summary</title>
+<style>
+@page { size: A4 landscape; margin: 12mm 10mm 14mm 10mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10pt/1.42 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1400px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13pt; margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.4pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); } .small { font-size: 8.6pt; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: var(--soft); }
+.card .n { font-size: 18pt; font-weight: 700; } .card .l { font-size: 8.4pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 4px 6px; }
+td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.versions { display: flex; flex-wrap: wrap; gap: 4px; }
+.vcell { border-radius: 3px; padding: 1px 6px; font-size: 8.2pt; color: #fff; font-weight: 600; }
+.vcell a { color: #fff; }
+.desc { color: var(--muted); font-size: 8.6pt; }
+.ex { font-family: Menlo, Consolas, monospace; font-size: 7.8pt; color: var(--muted); }
+.legend span { margin-right: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">bioaudit · cross-tool impact summary</div>
+  <h1>{{len .Tools}} tools, {{.NumRuns}} tool versions audited</h1>
+  <p class="muted small">Generated {{date .Generated}}{{if .Commit}} from commit <code>{{.Commit}}</code>{{end}}. Each tool version is audited with
+  static analysis and with mock data whose correct answer is known; this page lists every check that did not pass, and the versions it affects.</p>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="n">{{len .Tools}}</div><div class="l">tools</div></div>
+  <div class="card"><div class="n">{{.NumRuns}}</div><div class="l">versions</div></div>
+  <div class="card"><div class="n" style="color:var(--fail)">{{count .Counts "FAIL"}}</div><div class="l">failing versions</div></div>
+  <div class="card"><div class="n" style="color:var(--warn)">{{count .Counts "WARN"}}</div><div class="l">versions with warnings</div></div>
+  <div class="card"><div class="n">{{len .Findings}}</div><div class="l">distinct findings</div></div>
+</div>
+
+<h2>Tools and versions</h2>
+<p class="small legend muted"><span class="badge pass">PASS</span> all checks passed <span class="badge warn">WARN</span> warnings only (e.g. invalid input accepted)
+<span class="badge fail">FAIL</span> a result is wrong <span class="badge error">ERROR</span> could not run <span class="badge xfail">XFAIL</span> known issue reproduced <span class="badge xpass">XPASS</span> known issue no longer reproduces.
+Static-analysis leads (code patterns worth a review, not confirmed bugs) are counted separately and listed in each version's report.</p>
+<table>
+  <tr><th style="width:17%">Tool</th><th>Versions (oldest → newest): result of the dynamic tests in the latest run</th><th style="width:8%">Findings</th><th style="width:9%">Static leads</th></tr>
+  {{range .Tools}}
+  <tr>
+    <td><b>{{.Name}}</b><div class="desc">{{.Title}}</div></td>
+    <td><div class="versions">{{range .Versions}}<span class="vcell {{lower .Dynamic}}" title="overall {{.Verdict}}: {{.Note}}">{{if .Report}}<a href="{{.Report}}">{{.Version}}</a>{{else}}{{.Version}}{{end}} · {{.Dynamic}}</span>{{end}}</div></td>
+    <td>{{.Problems}}</td>
+    <td>{{.Static}}</td>
+  </tr>
+  {{end}}
+</table>
+
+<h2>Findings and potential impact</h2>
+{{if .Findings}}
+<table>
+  <tr><th style="width:11%">Tool</th><th style="width:27%">Scenario</th><th style="width:9%">Status</th><th>What happened</th><th style="width:13%">Versions affected</th></tr>
+  {{range .Findings}}
+  <tr>
+    <td><b>{{.Tool}}</b></td>
+    <td><b>{{.Test}}</b> / <code>{{.Check}}</code>{{if .TestDescription}}<div class="desc">{{short .TestDescription 260}}</div>{{end}}{{if .CheckDescription}}<div class="desc">{{.CheckDescription}}</div>{{end}}</td>
+    <td><span class="badge {{lower .Status}}">{{.Status}}</span>{{if .KnownIssue}}<div class="small mono">{{.KnownIssue}}</div>{{end}}</td>
+    <td>{{.Message}}{{if .Observed}}<div class="small">observed: <span class="mono">{{short .Observed 200}}</span></div>{{end}}{{if .Expected}}<div class="small muted">expected: {{short .Expected 160}}</div>{{end}}
+      {{range .Examples}}<div class="ex">{{short . 140}}</div>{{end}}</td>
+    <td>{{join .Affected ", "}}{{if .Introduced}}<div class="small" style="color:var(--fail)">introduced in {{.Introduced}}</div>{{end}}{{if .Clean}}<div class="small muted">passes in {{join .Clean ", "}}</div>{{end}}</td>
+  </tr>
+  {{end}}
+</table>
+{{else}}
+<p>Every check passed in every audited version.</p>
+{{end}}
+
+<p class="small muted" style="margin-top:20px">Per-version reports (linked above) hold the full evidence: inputs, commands, statistics, plots and static-analysis findings.
+Re-run any tool with <code>bioaudit run &lt;tool&gt; --all-versions</code>; regenerate this page with <code>bioaudit summary</code>.</p>
+</body>
+</html>

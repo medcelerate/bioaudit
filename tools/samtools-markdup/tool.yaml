@@ -1,0 +1,68 @@
+# samtools markdup: PCR/optical duplicate marking. 10% of fragments are given
+# an exact PCR-duplicate copy; coincidental duplicates (same 5' ends) are
+# counted by Picard's definition, so the right number of duplicates is known.
+name: samtools-markdup
+title: samtools fixmate + markdup
+description: Duplicate marking of coordinate-sorted paired-end alignments with samtools fixmate -m and markdup.
+homepage: https://github.com/samtools/samtools
+language: c
+tags: [alignment, duplicates, dna-seq]
+
+versions:
+  default: "1.21"
+  matrix: ["1.10", "1.15.1", "1.18", "1.21", "1.25"]
+  detect:
+    command: samtools --version
+    regex: 'samtools ([0-9][0-9.]*)'
+
+environment:
+  packages: ["samtools={{.Version}}"]
+  check: samtools --version
+
+source:
+  git: https://github.com/samtools/samtools
+  ref: "{{.Version}}"
+  include: ["bam_markdup.c", "bam_mate.c"]
+static:
+  fail_on: none
+
+command: >-
+  samtools sort -n -o {{.OutDir}}/byname.bam {{.In.reads}} &&
+  samtools fixmate -m {{.OutDir}}/byname.bam {{.OutDir}}/fixmate.bam &&
+  samtools sort -o {{.OutDir}}/sorted.bam {{.OutDir}}/fixmate.bam &&
+  samtools markdup -s {{.OutDir}}/sorted.bam {{.OutDir}}/markdup.bam 2> {{.OutDir}}/markdup.log &&
+  samtools view -h -o {{.Out.alignments}} {{.OutDir}}/markdup.bam
+timeout: 10m
+
+inputs:
+  - {name: reads, format: sam, description: paired-end alignments}
+outputs:
+  - name: alignments
+    file: markdup.sam
+    format: sam
+    key: id
+    swing: {disabled: true}
+
+metrics:
+  - {name: duplicates, output: alignments, stat: count, where: "duplicate == 1"}
+
+tests:
+  - name: pcr-duplicates
+    description: >-
+      6,000 pairs plus 10% exact PCR-duplicate pairs. Exactly the duplicate pairs
+      by Picard's definition (both 5' ends equal) must be flagged, and no read
+      may be lost.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30, duplicate_fraction: 0.1}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, id: no-read-lost, output: alignments, truth_table: reads}
+      - {type: row_count, id: duplicates-flagged, output: alignments, where: "duplicate == 1", equals_truth: duplicate_reads}
+  - name: no-duplicates
+    description: Without planted duplicates only coincidental ones may be flagged.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [2]
+    checks:
+      - {type: row_count, id: duplicates-flagged, output: alignments, where: "duplicate == 1", equals_truth: duplicate_reads}

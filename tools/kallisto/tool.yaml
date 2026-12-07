@@ -1,0 +1,117 @@
+# kallisto: transcript-level quantification by pseudoalignment to the
+# transcriptome. Reads are simulated from known transcripts (including
+# exon-skipping isoforms), so the right count for every transcript is known.
+name: kallisto
+title: kallisto quant (pseudoalignment)
+description: Transcript abundance estimation from paired-end RNA-seq with kallisto (reverse-stranded library).
+homepage: https://github.com/pachterlab/kallisto
+language: cpp
+tags: [rna-seq, quantification]
+
+versions:
+  default: "0.51.1"
+  matrix: ["0.46.2", "0.48.0", "0.50.1", "0.51.1"]
+  detect:
+    command: kallisto version
+    regex: 'version ([0-9][0-9.]*)'
+
+environment:
+  packages: ["kallisto={{.Version}}"]
+  check: kallisto version
+
+source:
+  git: https://github.com/pachterlab/kallisto
+  ref: "v{{.Version}}"
+  include: ["src/*.cpp", "src/*.h"]
+static:
+  fail_on: none
+
+prepare:
+  - name: kallisto_index
+    produces: transcripts.idx
+    timeout: 15m
+    command: kallisto index -i {{.Target}} {{.In.transcriptome}}
+
+# kallisto has no library-type detection: strandedness is passed explicitly.
+command: >-
+  kallisto quant -t 2 -i {{.In.kallisto_index}} -o {{.OutDir}}/quant
+  {{pick (param "strandedness" "reverse") "reverse=--rf-stranded" "forward=--fr-stranded" "unstranded="}}
+  {{.In.reads_1}} {{.In.reads_2}} 2> {{.OutDir}}/kallisto.log
+  && cp {{.OutDir}}/quant/abundance.tsv {{.Out.quant}}
+  && cp {{.OutDir}}/quant/run_info.json {{.Out.run_info}}
+timeout: 15m
+
+inputs:
+  - {name: transcriptome, format: fasta}
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+  - {name: kallisto_index, format: kallisto-index, description: built by the prepare step}
+outputs:
+  - name: quant
+    file: abundance.tsv
+    format: tsv
+    key: target_id
+    swing: {columns: [est_counts]}
+  - name: run_info
+    file: run_info.json
+    format: text
+    extract:
+      n_processed: '"n_processed":\s*(\d+)'
+      n_pseudoaligned: '"n_pseudoaligned":\s*(\d+)'
+
+metrics:
+  - {name: pseudoaligned, output: run_info, column: n_pseudoaligned, stat: value}
+
+tests:
+  - name: isoforms-stranded
+    description: >-
+      60,000 reverse-stranded pairs from 24 genes, half with an exon-skipping
+      second isoform. Estimated counts must track the true fragments per
+      transcript.
+    generator: rnaseq.transcriptome
+    params: {pairs: 60000, strandedness: reverse, isoform_fraction: 0.5}
+    seeds: [1]
+    checks:
+      - {type: scalar, id: all-fragments-pseudoaligned, output: run_info, column: n_pseudoaligned, min: 59000}
+      - {type: ids_preserved, id: every-transcript-reported, output: quant, truth_table: transcripts}
+      - {type: correlation, id: counts-track-truth, output: quant, column: est_counts, truth: truth.true_count, truth_table: transcripts, method: pearson, min: 0.99}
+      - {type: close_to_truth, id: counts-vs-truth, output: quant, column: est_counts, truth: truth.true_count, truth_table: transcripts, rel_tol: 0.1, abs_tol: 25, max_fraction_outside: 0.05}
+  - name: single-isoform
+    description: Without alternative isoforms there is no ambiguity, so counts must be near exact.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [2]
+    checks:
+      - {type: close_to_truth, id: counts-vs-truth, output: quant, column: est_counts, truth: truth.true_count, truth_table: transcripts, rel_tol: 0.02, abs_tol: 5, max_fraction_outside: 0}
+  - name: unstranded
+    generator: rnaseq.transcriptome
+    params: {pairs: 15000, strandedness: unstranded, isoform_fraction: 0.5}
+    seeds: [3]
+    checks:
+      - {type: correlation, id: counts-track-truth, output: quant, column: est_counts, truth: truth.true_count, truth_table: transcripts, method: pearson, min: 0.99}
+  - name: invariances
+    description: kallisto's EM runs on equivalence-class counts, which do not depend on read order.
+    generator: rnaseq.transcriptome
+    params: {pairs: 10000, strandedness: reverse, isoform_fraction: 0.5}
+    seeds: [4]
+    variants:
+      - name: reads-shuffled
+        transforms: [{type: permute_fastq_pairs, inputs: [reads_1, reads_2]}]
+    checks:
+      - {type: metamorphic, id: independent-of-read-order, variant: reads-shuffled, output: quant, column: est_counts, relation: equal, abs_tol: 0.01, rel_tol: 0.001}
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up.
+    generator: rnaseq.transcriptome
+    params: {pairs: 3000}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero, on_unexpected: warn}
+
+known_issues:
+  - id: KALLISTO-EXON-SKIP-ISOFORMS
+    title: >-
+      Method limitation, not a crash: between an isoform and its exon-skipping
+      variant, kallisto's estimates are off by 10–15% even at 60,000 pairs
+      (Salmon, using fragment-level likelihoods, stays within 10% on the same data);
+      gene-level totals are unaffected
+    checks:
+      - "isoforms-stranded/counts-vs-truth"

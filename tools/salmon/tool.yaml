@@ -1,0 +1,137 @@
+# Salmon: transcript-level quantification by selective alignment to the
+# transcriptome. Reads are simulated from known transcripts (including
+# exon-skipping isoforms), so the right count for every transcript is known.
+name: salmon
+title: Salmon quant (selective alignment)
+description: Transcript abundance estimation from paired-end RNA-seq with Salmon, automatic library-type detection.
+homepage: https://github.com/COMBINE-lab/salmon
+language: cpp
+tags: [rna-seq, quantification]
+
+versions:
+  default: "1.10.3"
+  # 1.9.0 is left out: the current bioconda build segfaults in `salmon index`
+  # on the audit machines (exit 139), before any test can run.
+  matrix: ["1.5.2", "1.10.3", "2.0.1", "2.12.0"]
+  detect:
+    command: salmon --version 2>&1
+    regex: 'salmon ([0-9][0-9.]*)'
+
+environment:
+  packages: ["salmon={{.Version}}"]
+  check: salmon --version
+
+source:
+  git: https://github.com/COMBINE-lab/salmon
+  ref: "v{{.Version}}"
+  include: ["src/*.cpp", "include/*.hpp"]
+static:
+  fail_on: none
+
+prepare:
+  - name: salmon_index
+    timeout: 15m
+    command: salmon index -p 2 -t {{.In.transcriptome}} -i {{.Target}}
+
+command: >-
+  salmon quant -p 2 -i {{.In.salmon_index}} -l A -1 {{.In.reads_1}} -2 {{.In.reads_2}}
+  -o {{.OutDir}}/quant 2> {{.OutDir}}/salmon.log
+  && cp {{.OutDir}}/quant/quant.sf {{.Out.quant}}
+  && cp {{.OutDir}}/quant/lib_format_counts.json {{.Out.libtype}}
+timeout: 15m
+
+inputs:
+  - {name: transcriptome, format: fasta}
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+  - {name: salmon_index, format: salmon-index, description: built by the prepare step}
+outputs:
+  - name: quant
+    file: quant.tsv
+    format: tsv
+    key: Name
+    swing: {columns: [NumReads]}
+  - name: libtype
+    file: lib_format_counts.json
+    format: text
+    extract:
+      expected_format: '"expected_format":\s*"(\w+)"'
+      num_compatible: '"num_compatible_fragments":\s*(\d+)'
+      num_assigned: '"num_assigned_fragments":\s*(\d+)'
+
+metrics:
+  - {name: assigned, output: libtype, column: num_assigned, stat: value}
+
+tests:
+  - name: isoforms-stranded
+    description: >-
+      60,000 reverse-stranded pairs from 24 genes, half with an exon-skipping
+      second isoform. Estimated counts must track the true fragments per
+      transcript, and the library must be detected as ISR.
+    generator: rnaseq.transcriptome
+    params: {pairs: 60000, strandedness: reverse, isoform_fraction: 0.5}
+    seeds: [1]
+    checks:
+      - {type: expression, id: library-type-detected, output: libtype, truth_table: none, assert: "expected_format == 'ISR'"}
+      - {type: scalar, id: all-fragments-assigned, output: libtype, column: num_assigned, min: 59000}
+      - {type: ids_preserved, id: every-transcript-reported, output: quant, truth_table: transcripts}
+      - {type: correlation, id: counts-track-truth, output: quant, column: NumReads, truth: truth.true_count, truth_table: transcripts, method: pearson, min: 0.99}
+      - {type: close_to_truth, id: counts-vs-truth, output: quant, column: NumReads, truth: truth.true_count, truth_table: transcripts, rel_tol: 0.1, abs_tol: 25, max_fraction_outside: 0.05}
+  - name: small-library-libtype
+    description: >-
+      The same reverse-stranded library with 20,000 pairs. With `-l A`, Salmon
+      needs about 50,000 fragments to decide the library type; below that it
+      quantifies the sample as unstranded (IU) without a warning, so reads from an
+      antisense-overlapping gene would be counted on the wrong strand.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [5]
+    checks:
+      - {type: expression, id: library-type-detected, output: libtype, truth_table: none, assert: "expected_format == 'ISR'"}
+  - name: single-isoform
+    description: Without alternative isoforms there is no ambiguity, so counts must be near exact.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [2]
+    checks:
+      - {type: close_to_truth, id: counts-vs-truth, output: quant, column: NumReads, truth: truth.true_count, truth_table: transcripts, rel_tol: 0.02, abs_tol: 5, max_fraction_outside: 0}
+  - name: unstranded
+    generator: rnaseq.transcriptome
+    params: {pairs: 15000, strandedness: unstranded, isoform_fraction: 0.5}
+    seeds: [3]
+    checks:
+      - {type: expression, id: library-type-detected, output: libtype, truth_table: none, assert: "expected_format == 'IU'"}
+      - {type: correlation, id: counts-track-truth, output: quant, column: NumReads, truth: truth.true_count, truth_table: transcripts, method: pearson, min: 0.99}
+  - name: invariances
+    description: >-
+      Shuffling read order changes the order of Salmon's online EM phase; between
+      exon-skipping isoforms that share most of their sequence the estimates may
+      move slightly, but not by more than a few percent.
+    generator: rnaseq.transcriptome
+    params: {pairs: 10000, strandedness: reverse, isoform_fraction: 0.5}
+    seeds: [4]
+    variants:
+      - name: reads-shuffled
+        transforms: [{type: permute_fastq_pairs, inputs: [reads_1, reads_2]}]
+    checks:
+      - {type: metamorphic, id: independent-of-read-order, variant: reads-shuffled, output: quant, column: NumReads, relation: equal, abs_tol: 10, rel_tol: 0.05}
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up.
+    generator: rnaseq.transcriptome
+    params: {pairs: 3000}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero, on_unexpected: warn}
+
+known_issues:
+  - id: SALMON-AUTO-LIBTYPE-50K
+    title: >-
+      With -l A, libraries of fewer than ~50,000 fragments are silently quantified as
+      unstranded (IU) instead of the detected type; nothing in the log says detection
+      did not happen
+    checks:
+      - "small-library-libtype/library-type-detected"
+    versions: ["1.5.2", "1.10.3"]
+    notes: >-
+      Found by bioaudit: 49,000 stranded pairs → IU, 51,000 → ISR (Salmon 1.10.3).
+      Salmon 2.x detects the type on the same 20,000 pairs. With 1.x, pass the
+      library type explicitly (e.g. -l ISR) for small libraries.

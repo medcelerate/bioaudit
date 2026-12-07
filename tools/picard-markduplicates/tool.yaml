@@ -1,0 +1,69 @@
+# Picard MarkDuplicates: the reference implementation of duplicate marking.
+# 10% of fragments are given an exact PCR-duplicate copy; coincidental
+# duplicates (same 5' ends) are counted by Picard's own definition.
+name: picard-markduplicates
+title: Picard MarkDuplicates
+description: Duplicate marking of coordinate-sorted paired-end alignments with Picard MarkDuplicates, including its metrics file.
+homepage: https://github.com/broadinstitute/picard
+language: java
+tags: [alignment, duplicates, dna-seq]
+
+versions:
+  default: "3.4.0"
+  matrix: ["2.27.5", "3.1.1", "3.4.0"]
+
+environment:
+  packages: ["picard={{.Version}}"]
+  check: command -v picard && command -v java
+
+source:
+  git: https://github.com/broadinstitute/picard
+  ref: "{{.Version}}"
+  include: ["src/main/java/picard/sam/markduplicates/**/*.java"]
+static:
+  fail_on: none
+
+command: >-
+  picard -Xmx2g MarkDuplicates I={{.In.reads}} O={{.Out.alignments}} M={{.Out.metrics}}
+  VALIDATION_STRINGENCY=LENIENT 2> {{.OutDir}}/picard.log
+timeout: 15m
+
+inputs:
+  - {name: reads, format: sam, description: coordinate-sorted paired-end alignments}
+outputs:
+  - name: alignments
+    file: markdup.sam
+    format: sam
+    key: id
+    swing: {disabled: true}
+  - name: metrics
+    file: markdup_metrics.txt
+    format: picard_metrics
+    key: LIBRARY
+
+metrics:
+  - {name: duplicates, output: alignments, stat: count, where: "duplicate == 1"}
+  - {name: read_pair_duplicates, output: metrics, column: READ_PAIR_DUPLICATES, stat: value}
+
+tests:
+  - name: pcr-duplicates
+    description: >-
+      6,000 pairs plus 10% exact PCR-duplicate pairs. Exactly the duplicate pairs
+      by Picard's definition (both 5' ends equal) must be flagged and reported in
+      the metrics, and no read may be lost.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30, duplicate_fraction: 0.1}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, id: no-read-lost, output: alignments, truth_table: reads}
+      - {type: row_count, id: duplicates-flagged, output: alignments, where: "duplicate == 1", equals_truth: duplicate_reads}
+      - {type: scalar, id: metrics-duplicate-pairs, output: metrics, column: READ_PAIR_DUPLICATES, equals_truth: duplicate_pairs}
+      - {type: scalar, id: metrics-pairs-examined, output: metrics, column: READ_PAIRS_EXAMINED, equals_truth: total_pairs}
+  - name: no-duplicates
+    description: Without planted duplicates only coincidental ones may be flagged.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [2]
+    checks:
+      - {type: row_count, id: duplicates-flagged, output: alignments, where: "duplicate == 1", equals_truth: duplicate_reads}

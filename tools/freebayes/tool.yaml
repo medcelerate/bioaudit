@@ -1,0 +1,91 @@
+# freebayes: haplotype-based germline variant calling. Read alignments are the
+# simulator's truth alignments; the planted SNPs and indels are known.
+name: freebayes
+title: freebayes germline variant calling
+description: Bayesian haplotype-based germline small-variant calling with freebayes.
+homepage: https://github.com/freebayes/freebayes
+language: cpp
+tags: [variant-calling, germline]
+
+versions:
+  default: "1.3.10"
+  # 1.3.8 is left out: its bioconda build no longer runs (undefined vcflib
+  # symbol at startup) because the vcflib it resolves to has a different ABI.
+  matrix: ["1.3.2", "1.3.6", "1.3.10"]
+  detect:
+    command: freebayes --version
+    regex: 'v([0-9][0-9.]*)'
+
+environment:
+  packages: ["freebayes={{.Version}}", "samtools", "bcftools"]
+  check: freebayes --version
+
+source:
+  git: https://github.com/freebayes/freebayes
+  ref: "v{{.Version}}"
+  include: ["src/*.cpp", "src/*.h"]
+static:
+  fail_on: none
+
+prepare:
+  - name: reference
+    use: fasta_index
+  - name: reads
+    produces: reads.bam
+    command: "samtools sort -o {{.Target}} {{.In.reads}} && samtools index {{.Target}}"
+
+# freebayes reports haplotype alleles with flanking context (e.g. CAAA>CGAAAA);
+# like any benchmark (hap.py, vcfeval), calls are normalised to their minimal,
+# left-aligned representation before comparison with the truth.
+command: >-
+  freebayes -f {{.In.reference}} {{.In.reads}} > {{.OutDir}}/raw.vcf &&
+  bcftools norm -f {{.In.reference}} -m -any -o {{.Out.calls}} {{.OutDir}}/raw.vcf 2> {{.OutDir}}/norm.log
+timeout: 15m
+
+inputs:
+  - {name: reference, format: fasta}
+  - {name: reads, format: sam-or-bam}
+outputs:
+  - name: calls
+    file: calls.vcf
+    format: vcf
+    key: id
+    swing: {columns: [QUAL]}
+
+metrics:
+  - {name: n_calls, output: calls, stat: count}
+
+tests:
+  - name: germline-30x
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: variant_concordance, id: snps, output: calls, variant_type: snp, where: "QUAL >= 20", min_recall: 0.97, min_precision: 0.97, min_genotype_concordance: 0.97}
+      - {type: variant_concordance, id: indels, output: calls, variant_type: indel, where: "QUAL >= 20", min_recall: 0.9, min_precision: 0.9, min_genotype_concordance: 0.9}
+  - name: germline-10x
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 10}
+    seeds: [2]
+    checks:
+      - {type: variant_concordance, id: snps, output: calls, variant_type: snp, where: "QUAL >= 20", min_recall: 0.85, min_precision: 0.95}
+  - name: read-order
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 20000, coverage: 25}
+    seeds: [3]
+    variants:
+      - name: shuffled
+        transforms: [{type: permute_rows, input: reads, header: false, comment: "@"}]
+    checks:
+      - {type: metamorphic, id: same-calls, variant: shuffled, output: calls, relation: same_set}
+  - name: contig-name-mismatch
+    description: Reads call the contig "1", the reference "chr1"; this must not silently yield an empty call set.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 5000, coverage: 10}
+    transforms: [{type: replace_text, input: reads, pattern: '(SN:|\t)chr1(\t)', replace: '${1}1${2}'}]
+    expect: {exit: nonzero, on_unexpected: warn}
+
+userdata:
+  checks:
+    - {type: variant_concordance, id: snps, output: calls, variant_type: snp}

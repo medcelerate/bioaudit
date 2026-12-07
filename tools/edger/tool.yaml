@@ -1,0 +1,131 @@
+# edgeR: differential expression with the quasi-likelihood F-test. Counts are
+# negative-binomial with planted fold changes, so false discoveries, power and
+# fold-change accuracy are known.
+name: edger
+title: edgeR (filterByExpr + TMM + glmQLFit/glmQLFTest)
+description: Two-group differential expression with edgeR's quasi-likelihood pipeline.
+homepage: https://bioconductor.org/packages/edgeR
+language: r
+tags: [rna-seq, differential-expression, bioconductor]
+
+versions:
+  default: "4.4.0"
+  matrix: ["3.40.0", "4.0.16", "4.4.0"]
+  detect:
+    command: "Rscript -e 'cat(as.character(packageVersion(\"edgeR\")))'"
+    regex: '([0-9]+\.[0-9]+\.[0-9]+)'
+
+environment:
+  packages: ["bioconductor-edger={{.Version}}"]
+  check: Rscript -e 'library(edgeR)'
+
+source:
+  git: https://git.bioconductor.org/packages/edgeR
+  refs: {"3.40.0": RELEASE_3_16, "4.0.16": RELEASE_3_18, "4.4.0": RELEASE_3_20}
+  include: ["R/**"]
+static:
+  fail_on: none
+
+command: "Rscript {{.ToolDir}}/wrapper.R --counts {{.In.counts}} --metadata {{.In.metadata}} --out {{.Out.results}}"
+timeout: 15m
+
+inputs:
+  - {name: counts, format: counts-matrix}
+  - {name: metadata, format: sample-sheet}
+outputs:
+  - name: results
+    file: results.tsv
+    format: tsv
+    key: gene
+    swing:
+      columns: [log2FoldChange, padj]
+      significant: "padj < 0.05"
+
+metrics:
+  - {name: n_significant, output: results, stat: count, where: "padj < 0.05"}
+  - {name: n_filtered, output: results, stat: count, where: "filtered == 1"}
+
+tests:
+  - name: clean-4v4
+    description: >-
+      Well-behaved data, 4 vs 4, 15% of genes truly changed. Fold changes must track
+      the truth, the FDR must be controlled at the nominal level, p-values of null
+      genes must be uniform, and the run must be reproducible.
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 4, de_fraction: 0.15, lfc_sd: 1.5}
+    seeds: [11]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, output: results}
+      - {type: range, output: results, column: pvalue, min: 0, max: 1}
+      - {type: correlation, output: results, column: log2FoldChange, truth: true_log2fc, where: "truth.is_de == 1 and filtered == 0", min: 0.85}
+      - {type: sign_agreement, id: sign-vs-truth, output: results, column: log2FoldChange, truth: true_log2fc, where: "padj < 0.05", min_effect: 0.5, max_rate: 0.01}
+      - {type: fdr, output: results, called: "padj < 0.05", max_fdr: 0.1, min_power: 0.3}
+      - {type: pvalue_calibration, output: results, column: pvalue}
+  - name: outliers-8v8
+    description: >-
+      Single-sample outliers (20–60× spikes) in 150 genes with 8 replicates per group:
+      the situation in which DESeq2's Cook's replacement and lfcShrink disagree.
+      edgeR has no outlier replacement; its fold changes must keep the truth's sign
+      and its FDR must stay controlled.
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 8, de_fraction: 0.2, lfc_sd: 1.5, spikes: 150, spike_fold_min: 20, spike_fold_max: 60}
+    seeds: [1]
+    checks:
+      - {type: sign_agreement, id: sign-vs-truth, output: results, column: log2FoldChange, truth: true_log2fc, where: "padj < 0.05", min_effect: 0.5, max_rate: 0.01}
+      - {type: fdr, id: fdr-all-genes, output: results, called: "padj < 0.05", max_fdr: 0.1}
+      - {type: fdr, id: fdr-genes-without-outliers, output: results, called: "padj < 0.05 and truth.spiked == 0", max_fdr: 0.1}
+      - type: expression
+        id: outlier-driven-calls
+        description: A null gene whose only signal is one sample's 20–60× spike should not be called differentially expressed.
+        output: results
+        where: "truth.spiked == 1 and truth.is_null == 1"
+        assert: "not (padj < 0.05)"
+        max_fraction: 0.1
+  - name: invariances
+    generator: counts.negbinom
+    params: {genes: 800, samples_per_group: 3, de_fraction: 0.15}
+    seeds: [5]
+    variants:
+      - name: genes-shuffled
+        transforms: [{type: permute_rows, input: counts}]
+      - name: samples-shuffled
+        transforms: [{type: permute_columns, input: counts}]
+      - name: groups-swapped
+        transforms: [{type: swap_labels, input: metadata, column: condition, a: A, b: B}]
+    checks:
+      - {type: metamorphic, variant: genes-shuffled, output: results, column: log2FoldChange, relation: equal, abs_tol: 1e-4, rel_tol: 1e-4}
+      - {type: metamorphic, variant: samples-shuffled, output: results, column: padj, relation: equal, abs_tol: 1e-4, rel_tol: 1e-3}
+      - {type: metamorphic, variant: groups-swapped, output: results, column: log2FoldChange, relation: negate, abs_tol: 1e-4, rel_tol: 1e-4}
+  - name: excel-trap-gene-names
+    description: Gene symbols that spreadsheets turn into dates (SEPT2, MARCH1, ...) must come out unchanged.
+    generator: counts.negbinom
+    params: {genes: 300, samples_per_group: 3, gene_ids: excel_traps}
+    checks:
+      - {type: ids_preserved, output: results}
+  - name: reject-negative-counts
+    generator: counts.negbinom
+    params: {genes: 200, samples_per_group: 3}
+    transforms: [{type: inject_values, input: counts, value: "-3", count: 3}]
+    expect: {exit: nonzero}
+
+userdata:
+  checks:
+    - {type: range, output: results, column: padj, min: 0, max: 1}
+
+known_issues:
+  - id: EDGER-SINGLE-SAMPLE-OUTLIERS
+    title: >-
+      Method limitation: the quasi-likelihood pipeline has no per-observation outlier
+      handling, so null genes driven by one sample's spike are called significant
+      (FDR 21% with edgeR 3.40, 27% with 4.x on 8 vs 8 samples); among genes without
+      outliers the FDR is controlled
+    checks:
+      - "outliers-8v8/fdr-all-genes"
+      - "outliers-8v8/outlier-driven-calls"
+    notes: >-
+      44 (3.40.0) and 64 (4.4.0) of the false discoveries are spiked null genes;
+      robust=TRUE in estimateDisp/glmQLFit does not change this (it protects the
+      dispersion prior, not individual genes). DESeq2 flags such genes with Cook's
+      distance instead (and that path has its own lfcShrink issue). Inspect
+      per-sample counts of top genes, or downweight outliers (e.g. voomWithQualityWeights).

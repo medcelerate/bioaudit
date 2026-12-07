@@ -23,12 +23,17 @@ can be a directory (e.g. a STAR index).
 
 Variant calling and alignment need inputs that agree with each other: reads
 must align to the reference, the annotation must match the genome, and the
-truth must match the reads. Two generators produce such bundles:
+truth must match the reads. These generators produce such bundles:
 
 | Generator | Files | Truth tables |
 |---|---|---|
-| `genome.variants` | `reference` (FASTA), `reads` (coordinate-sorted SAM, paired, read groups, correct CIGARs), `truth_vcf`, `intervals` (Picard interval_list), `targets` (BED) | main: planted variants keyed `CHROM:POS:REF:ALT` with `vtype`, `gt_class` |
-| `rnaseq.transcriptome` | `reference` (FASTA), `annotation` (GTF), `reads_1`/`reads_2` (FASTQ) | main: `genes` (true read-pair counts); `junctions` (`chrom:start-end`, spanning reads); `reads` (true chrom/position of every read, keyed `name/1`) |
+| `genome.variants` | `reference` (FASTA), `reads` (coordinate-sorted SAM, paired, read groups, correct CIGARs), `reads_1`/`reads_2` (the same pairs as FASTQ), `truth_vcf`, `intervals` (Picard interval_list), `targets` (BED) | main: planted variants keyed `CHROM:POS:REF:ALT` with `vtype`, `gt_class`; `reads` (true chrom/position, `duplicate` for planted PCR copies). Scalars include `duplicate_pairs`/`duplicate_reads` (Picard's definition) when `duplicate_fraction` > 0 |
+| `rnaseq.transcriptome` | `reference` (FASTA), `annotation` (GTF), `reads_1`/`reads_2` (FASTQ), `transcriptome` (transcript FASTA), `alignments` (truth SAM: spliced CIGARs, flags, mate fields, `XS`) | main: `genes` (true read-pair counts); `transcripts` (true pairs per transcript; set `isoform_fraction` for exon-skipping isoforms); `junctions` (`chrom:start-end`, spanning reads); `reads` (true chrom/position of every read, keyed `name/1`) |
+| `fastq.adapters` | `reads_1`/`reads_2` (FASTQ with TruSeq read-through) | main: every read keyed `name/1`, `name/2` with `insert`, `trimmed_length`, `has_adapter` |
+| `chipseq.peaks` | `treatment`/`control` (BED6 reads), `chromsizes` | main: planted peaks keyed `chrom:start-end` with `reads`, `fold` |
+
+The truth alignment SAM lets counting tools (featureCounts, htseq-count) be
+audited independently of any aligner.
 
 Indels in `genome.variants` are placed so their representation is unambiguous
 (no left/right shifting), so any correct caller must report exactly the truth.
@@ -36,7 +41,8 @@ This was validated independently: `bcftools call` recovers 83/83 planted
 variants with correct genotypes, and STAR's gene counts match the planted
 counts (Pearson r = 1.0).
 
-Checks pick a truth table with `truth_table: junctions`.
+Checks pick a truth table with `truth_table: junctions`; `truth_table: none`
+gives a check the output alone (e.g. an `expression` on a one-row log).
 
 A generator writes extra files (e.g. `truth_vcf`) even if the tool does not
 declare them as inputs; they are available to prepare steps.

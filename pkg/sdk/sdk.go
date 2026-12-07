@@ -223,6 +223,9 @@ func (c *CheckContext) WithTruth(output string) (*Table, error) {
 
 // TruthTable returns the named truth table ("" = the main one).
 func (c *CheckContext) TruthTable(name string) (*Table, string, error) {
+	if name == "none" { // explicitly no truth: checks see the output alone
+		return nil, "", nil
+	}
 	if name == "" {
 		return c.Truth, c.TruthKey, nil
 	}

@@ -72,71 +72,31 @@ without Cook's refitting** (MLE 0.21 → shrunk 1.31), which is gone from 0.5.4 
 XFAIL means "matches a documented known issue". The run stays green, and if a bug
 is fixed the check turns into XPASS and tells you to update the entry.
 
-Other findings from the included audits:
+Other findings from the included audits (22 tools, every one across a version
+matrix, all reproduced in CI; the CI run publishes them as one cross-tool PDF, see
+[below](#cross-tool-impact-summary)):
 
-* **STAR (2.7.9a → 2.7.11b)**: gene counts, splice junctions (68/68) and read placement match
-  the simulation in every version, but if the GTF's contig names don't match the genome
-  (`2` vs `chr2`), `genomeGenerate` exits 0, writes a warning only to `Log.out`, and **silently
-  drops every gene on that contig** from `ReadsPerGene.out.tab`.
-* **bcftools call**: with reads whose contig names don't match the reference, it logs an
-  error per position but **exits 0 with an empty VCF**.
-* **GATK HaplotypeCaller**: 100% SNP/indel precision and recall at 30x, correct genotypes,
-  and it refuses reads without read groups or with mismatched contigs.
+| Tool | Finding | Versions | Impact |
+|---|---|---|---|
+| **fastp** | Paired FASTQs with different read counts (a truncated file, mates out of sync) only print `WARNNIG: different read numbers` and exit 0; reads are paired by position, so every pair after the first missing record is mismatched | **regression in 0.25.0** (0.23.4–0.24.3 stop with an error); 1.0.1, 1.4.0 affected, also 0.20.1 | silently corrupted pairs downstream (insert sizes, overlap trimming, alignment) |
+| **featureCounts** | `-p` changed meaning in Subread 2.0.2: an unchanged command line now counts every read pair **twice** (20,000 → 40,000 on the same alignments) | 2.0.3 → 2.1.1 vs 2.0.1 | doubled counts in pipelines written for ≤ 2.0.1 |
+| **htseq-count** | GTF and BAM with different contig names (`2` vs `chr2`): exit 0, no warning, every gene on that contig gets 0 (reads go to `__no_feature`) | 0.11.3 – 2.1.2 | genes silently missing; featureCounts matches `chr2`/`2` and counts correctly |
+| **Salmon** | With `-l A`, libraries under ~50,000 fragments are quantified as **unstranded (IU)** with no message that detection did not happen (49,000 pairs → IU, 51,000 → ISR) | 1.5.2, 1.10.3; fixed in 2.x | strand information lost for small libraries |
+| **edgeR** | QL pipeline calls null genes driven by a single sample's spike significant: FDR 21% (3.40) / 27% (4.x) on 8 vs 8; limma-voom on the same data: 4%, 0 outlier-driven calls | 3.40.0 – 4.4.0 | method limitation; check per-sample counts of top hits |
+| **kallisto** | Exon-skipping isoform pairs off by 10–15% at 60,000 pairs (Salmon within 10%) | 0.46.2 – 0.51.1 | transcript-level, not gene-level |
+| **STAR** | GTF contig mismatch: `genomeGenerate` exits 0, warning only in `Log.out`, every gene on that contig disappears from `ReadsPerGene.out.tab` | 2.7.9a – 2.7.11b | genes silently missing |
+| **bcftools call** | Reads with contig names not in the reference: an error per position, but exit 0 with an empty VCF | 1.21 | empty call sets that look like "no variants" |
+| **bwa mem / minimap2 / kallisto / Salmon 1.x / MACS3** | Truncated FASTQ, mates out of sync, or a control with mismatched contigs are accepted with exit 0 (bwa/minimap2 print a warning) | all audited | partial or mispaired results |
 
-## Quick start
+Everything else matches the planted truth in every audited version: STAR, HISAT2,
+bwa mem and minimap2 read placement; featureCounts gene counts (exact); Salmon,
+kallisto single-isoform counts; cutadapt and fastp trimmed lengths; samtools markdup
+and Picard MarkDuplicates duplicate counts (exactly Picard's definition); freebayes,
+bcftools and GATK SNP/indel recall and precision; MACS3 recovery of planted peaks;
+limma-voom FDR. Two bioconda builds no longer run at all and are left out of the
+matrices: **freebayes 1.3.8** (undefined vcflib symbol at startup) and **Salmon
+1.9.0** (segfault in `salmon index`).
 
-```bash
-git clone https://github.com/medcelerate/bioaudit && cd bioaudit
-make build                      # → bin/bioaudit  (Go ≥ 1.24, no other dependencies)
-bin/bioaudit doctor             # checks git, Chrome (for PDF), docker, python3, Rscript
-
-bin/bioaudit list
-bin/bioaudit run pydeseq2                    # default version: static + dynamic + PDF report
-bin/bioaudit run pydeseq2 --all-versions     # whole version matrix → lineage
-bin/bioaudit lineage pydeseq2                # first-bad-version analysis
-bin/bioaudit verify pydeseq2 --data my-study/   # check your own dataset
-```
-
-Reports land in `reports/<tool>/<run-id>/` (`report.pdf`, `report.html`,
-`result.json`, `static.sarif`); every test keeps its inputs, truth, outputs,
-stdout/stderr and an exact `command-*.sh` in `.bioaudit/runs/<run-id>/`.
-
-## Adding a tool
-
-```bash
-bin/bioaudit new mytool --language r      # creates tools/mytool/ with a commented tool.yaml
-$EDITOR tools/mytool/tool.yaml
-bin/bioaudit validate mytool              # catches typos with line numbers ("did you mean ...?")
-bin/bioaudit run mytool
-```
-
-A minimal `tool.yaml`:
-
-```yaml
-name: mytool
-versions: {default: "1.2.0", matrix: ["1.0.0", "1.1.0", "1.2.0"]}
-environment:                       # how to get a given version (cached per version)
-  kind: setup
-  setup:
-    - python3 -m venv {{.EnvDir}}
-    - "{{.EnvDir}}/bin/pip install mytool=={{.Version}}"
-source: {git: https://github.com/me/mytool, ref: "v{{.Version}}"}   # for static analysis
-command: "{{.EnvDir}}/bin/mytool --in {{.In.counts}} --out {{.Out.results}}"
-inputs:  [{name: counts}]
-outputs: [{name: results, file: results.tsv, key: gene}]
-tests:
-  - name: basic
-    generator: counts.negbinom
-    params: {genes: 2000, samples_per_group: 4, de_fraction: 0.1}
-    checks:
-      - {type: correlation, output: results, column: log2FC, truth: true_log2fc, min: 0.8}
-      - {type: sign_agreement, output: results, column: log2FC, truth: true_log2fc, where: "padj < 0.05", max_rate: 0.01}
-      - {type: pvalue_calibration, output: results, column: pvalue}
-```
-
-Environments can be `host` (already installed; version auto-detected), `setup`
-(commands run once per version into a cached folder: pip, conda, R, cargo...),
-or `docker` (one image per version, optionally with cached setup layers).
 When YAML is not enough, write a check or generator in Go next to the spec. See
 [docs/adding-a-tool.md](docs/adding-a-tool.md).
 
@@ -146,11 +106,31 @@ When YAML is not enough, write a check or generator in Go next to the spec. See
 |---|---|---|---|
 | [`pydeseq2`](tools/pydeseq2/tool.yaml) | Python | pip, 4 versions | truth recovery, FDR, calibration, coverage, Cook's/lfcShrink bug, metamorphic invariances, input validation, Excel gene names, custom Go check |
 | [`deseq2`](tools/deseq2/tool.yaml) | R | Bioconductor Docker images per release (3.22, 3.24, devel) + GitHub devel | Cook's/lfcShrink bug with default and `useReplaced=TRUE`, truth recovery, FDR, calibration, input validation; tool-specific static rule |
+| [`edger`](tools/edger/tool.yaml) | R | bioconda, 3 versions | QL F-test: FDR, power, calibration, fold changes vs truth, single-sample outliers, invariances |
+| [`limma-voom`](tools/limma-voom/tool.yaml) | R | bioconda, 3 versions | same as edgeR |
 | [`star`](tools/star/tool.yaml) | C++ | static binary per version (5 versions) | genome index built per version, gene counts / junctions / read placement vs truth, strandedness, mate-swap and read-order invariance, corrupted FASTQs, GTF contig mismatch |
+| [`hisat2`](tools/hisat2/tool.yaml) | C++ | bioconda, 3 versions | index with annotated splice sites per version, read placement and spliced alignments vs truth, corrupted FASTQs |
+| [`featurecounts`](tools/featurecounts/tool.yaml) | C | bioconda, 4 versions | exact gene counts on truth alignments (stranded, unstranded, isoforms), record order, contig names, the 2.0.2 `-p` change |
+| [`htseq-count`](tools/htseq-count/tool.yaml) | Python | bioconda, 5 versions | exact gene counts on truth alignments, isoforms, contig names |
+| [`salmon`](tools/salmon/tool.yaml) | C++/Rust | bioconda, 4 versions | transcript counts vs truth with exon-skipping isoforms, library-type detection, read-order stability, out-of-sync mates |
+| [`kallisto`](tools/kallisto/tool.yaml) | C++ | bioconda, 4 versions | same as Salmon (strandedness given explicitly) |
+| [`bwa-mem`](tools/bwa-mem/tool.yaml) | C | bioconda, 4 versions | read placement vs truth, one primary record per read, proper pairs, corrupted FASTQs |
+| [`minimap2`](tools/minimap2/tool.yaml) | C | bioconda, 5 versions | same as bwa mem (`-x sr`) |
+| [`cutadapt`](tools/cutadapt/tool.yaml) | Python | bioconda, 5 versions | trimmed length of every read vs its true insert, over-trimming, read order, corrupted FASTQs |
+| [`fastp`](tools/fastp/tool.yaml) | C++ | bioconda, 6 versions | same as cutadapt (adapter found by PE overlap) |
+| [`samtools-markdup`](tools/samtools-markdup/tool.yaml) | C | bioconda, 5 versions | flagged duplicates = planted + coincidental duplicates (Picard's definition), no read lost |
+| [`picard-markduplicates`](tools/picard-markduplicates/tool.yaml) | Java | bioconda, 3 versions | same, plus the metrics file |
 | [`gatk-haplotypecaller`](tools/gatk-haplotypecaller/tool.yaml) | Java | release zip per version (3 versions) | SNP/indel precision, recall and genotypes vs planted truth at 30x/10x, read-order invariance, missing read groups, contig mismatch; reads prepared by a **CWL** pre-processor |
+| [`freebayes`](tools/freebayes/tool.yaml) | C++ | bioconda, 3 versions | same truth-based variant tests (calls normalised with `bcftools norm`) |
 | [`bcftools-call`](tools/bcftools-call/tool.yaml) | C | host | same truth-based variant tests as GATK, reads prepared by a samtools command |
+| [`macs3`](tools/macs3/tool.yaml) | Python | bioconda, 4 versions | recovery and precision of planted ChIP-seq peaks (overlap-based), read order, control contig mismatch |
 | [`bedtools-merge`](tools/bedtools-merge/tool.yaml) | C++ | host | exact merged intervals vs truth, book-ended features, unsorted input rejection, determinism |
 | [`samtools-flagstat`](tools/samtools-flagstat/tool.yaml) | C | host | every flagstat field vs truth, truncated input |
+
+Most tools need only a `packages:` line: bioaudit installs each version from
+bioconda into its own cached environment with
+[micromamba](https://github.com/mamba-org/micromamba-releases), which it downloads
+itself.
 
 Tools with awkward I/O (index directories, BAM + index, `.dict` files, interval
 lists, two-file paired reads, STAR's `SJ.out.tab`, bgzipped VCFs, Picard metrics,
@@ -162,10 +142,10 @@ binary outputs) are handled with **prepare steps** (native adapters, commands or
 
 ```mermaid
 flowchart LR
-  spec[tools/&lt;tool&gt;/tool.yaml] --> env[Environment per version<br/>host · setup · docker]
+  spec[tools/&lt;tool&gt;/tool.yaml] --> env[Environment per version<br/>host · setup · conda · docker]
   env --> static[Static analysis<br/>rule pack + SARIF]
   env --> dyn[Dynamic tests]
-  gen[Mock data + truth<br/>counts · BED · SAM · FASTQ · VCF] --> dyn
+  gen[Mock data + truth<br/>counts · genome+reads · RNA-seq · ChIP-seq · adapters] --> dyn
   user[userdata/&lt;dataset&gt;] --> dyn
   dyn --> checks[Checks & statistics<br/>truth · metamorphic · swing]
   static --> verdict
@@ -194,12 +174,22 @@ bioaudit run <tool...>|--all [--version V]... [--all-versions] [--test NAME] [--
                              [--data DIR] [--no-pdf] [--no-lineage] [--strict] [--no-fail] [--summary FILE]
 bioaudit static <tool>       bioaudit verify <tool> --data DIR | --input name=path ...
 bioaudit lineage <tool>      bioaudit report <result.json>
+bioaudit summary [--reports DIR] [--out DIR] [--markdown FILE]    cross-tool impact report
 bioaudit gen <generator> --out DIR [--set k=v] [--seed N]
 bioaudit generators | checks | transforms | rules | doctor
 ```
 
 Exit status: `1` if any run is FAIL/ERROR (XFAIL does not count), `0` otherwise;
 `--strict` also fails on WARN/XPASS, `--no-fail` always exits 0.
+
+## Cross-tool impact summary
+
+`bioaudit summary` gathers the latest run of every tool version (locally, or the
+report artifacts of a CI run) into one HTML/PDF: a tools × versions matrix, then
+every check that did not pass with the scenario that triggers it, what was observed,
+which versions are affected and the version where it was introduced. CI builds it in
+the final job and uploads it as the **`bioaudit-summary`** artifact, next to every
+per-version PDF.
 
 ## Project status
 

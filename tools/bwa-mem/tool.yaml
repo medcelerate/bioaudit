@@ -1,0 +1,86 @@
+# BWA-MEM: short-read alignment to a reference genome. Read pairs are simulated
+# from a diploid genome with planted SNPs and indels, so the true position of
+# every read is known.
+name: bwa-mem
+title: BWA-MEM paired-end alignment
+description: Paired-end short-read alignment with bwa mem.
+homepage: https://github.com/lh3/bwa
+language: c
+tags: [alignment, dna-seq]
+
+versions:
+  default: "0.7.19"
+  matrix: ["0.7.15", "0.7.17", "0.7.18", "0.7.19"]
+  detect:
+    command: bwa 2>&1
+    regex: 'Version: ([0-9][0-9.]*[a-z]?)'
+
+environment:
+  packages: ["bwa={{.Version}}"]
+  check: command -v bwa
+
+source:
+  git: https://github.com/lh3/bwa
+  ref: "v{{.Version}}"
+  include: ["*.c", "*.h"]
+static:
+  fail_on: none
+
+prepare:
+  - name: bwa_index
+    produces: genome.fa
+    command: cp {{.In.reference}} {{.Target}} && bwa index {{.Target}} 2> /dev/null
+
+command: >-
+  bwa mem -t 2 -R '@RG\tID:sim\tSM:sim' {{.In.bwa_index}} {{.In.reads_1}} {{.In.reads_2}}
+  > {{.Out.alignments}} 2> {{.OutDir}}/bwa.log
+timeout: 15m
+
+inputs:
+  - {name: reference, format: fasta}
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+  - {name: bwa_index, format: bwa-index, description: built by the prepare step}
+outputs:
+  - name: alignments
+    file: aligned.sam
+    format: sam
+    key: id
+    swing: {disabled: true}
+
+metrics:
+  - {name: mapped_primary, output: alignments, stat: count, where: "primary == 1 and mapped == 1"}
+
+tests:
+  - name: placement-30x
+    description: >-
+      6,000 read pairs (2 × 100 bp) from two 20 kb chromosomes with 83 planted
+      SNPs/indels. Every read must have exactly one primary record, and primary
+      alignments must start at the simulated position.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, id: one-primary-record-per-read, output: alignments, where: "primary == 1", truth_table: reads}
+      - {type: expression, id: all-mapped, output: alignments, where: "primary == 1", assert: "mapped == 1", max_fraction: 0.001}
+      - type: expression
+        id: read-placement
+        output: alignments
+        truth_table: reads
+        where: "primary == 1 and mapped == 1"
+        assert: "RNAME == truth.chrom and abs(POS - truth.pos) <= 5"
+        max_fraction: 0.01
+      - {type: expression, id: proper-pairs, output: alignments, where: "primary == 1", assert: "hasflag(FLAG, 2)", max_fraction: 0.01}
+  - name: truncated-fastq
+    description: A FASTQ cut mid-record must stop the aligner, not yield a partial BAM.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 10000, coverage: 10}
+    transforms: [{type: truncate, input: reads_1, keep_fraction: 0.5}]
+    expect: {exit: nonzero, on_unexpected: warn}
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up; pairing reads by position would be silently wrong.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 10000, coverage: 10}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero, on_unexpected: warn}

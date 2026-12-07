@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"sort"
 	"strings"
 	"time"
@@ -76,13 +77,116 @@ type Run struct {
 	Dir         string               `json:"-"`
 }
 
-// Save writes result.json.
+// Save writes result.json. JSON has no NaN or Inf, so non-finite numbers
+// (e.g. a correlation over fewer than two rows) are stored as null.
 func (r *Run) Save(path string) error {
 	b, err := json.MarshalIndent(r, "", "  ")
 	if err != nil {
-		return err
+		var any interface{}
+		raw, merr := marshalLenient(r)
+		if merr != nil {
+			return fmt.Errorf("saving %s: %v", path, err)
+		}
+		if err := json.Unmarshal(raw, &any); err != nil {
+			return fmt.Errorf("saving %s: %v", path, err)
+		}
+		if b, err = json.MarshalIndent(any, "", "  "); err != nil {
+			return fmt.Errorf("saving %s: %v", path, err)
+		}
 	}
 	return os.WriteFile(path, b, 0o644)
+}
+
+// marshalLenient encodes v like encoding/json but writes non-finite floats
+// as null: it copies v into generic values first.
+func marshalLenient(v any) ([]byte, error) {
+	return json.Marshal(finite(reflect.ValueOf(v)))
+}
+
+func finite(v reflect.Value) any {
+	switch v.Kind() {
+	case reflect.Invalid:
+		return nil
+	case reflect.Pointer, reflect.Interface:
+		if v.IsNil() {
+			return nil
+		}
+		if m, ok := v.Interface().(json.Marshaler); ok && v.Kind() == reflect.Pointer {
+			if b, err := m.MarshalJSON(); err == nil {
+				return json.RawMessage(b)
+			}
+		}
+		return finite(v.Elem())
+	case reflect.Float32, reflect.Float64:
+		f := v.Float()
+		if math.IsNaN(f) || math.IsInf(f, 0) {
+			return nil
+		}
+		return f
+	case reflect.Struct:
+		if m, ok := v.Interface().(json.Marshaler); ok {
+			if b, err := m.MarshalJSON(); err == nil {
+				return json.RawMessage(b)
+			}
+		}
+		out := map[string]any{}
+		t := v.Type()
+		for i := 0; i < t.NumField(); i++ {
+			f := t.Field(i)
+			if !f.IsExported() {
+				continue
+			}
+			name, opts, _ := strings.Cut(f.Tag.Get("json"), ",")
+			if name == "-" {
+				continue
+			}
+			if name == "" {
+				name = f.Name
+			}
+			fv := v.Field(i)
+			if strings.Contains(opts, "omitempty") && fv.IsZero() {
+				continue
+			}
+			if f.Anonymous && name == f.Name && fv.Kind() == reflect.Struct {
+				if inner, ok := finite(fv).(map[string]any); ok {
+					for k, x := range inner {
+						out[k] = x
+					}
+					continue
+				}
+			}
+			out[name] = finite(fv)
+		}
+		return out
+	case reflect.Slice, reflect.Array:
+		if v.Kind() == reflect.Slice && v.IsNil() {
+			return nil
+		}
+		if v.Type().Elem().Kind() == reflect.Uint8 {
+			return v.Interface()
+		}
+		out := make([]any, v.Len())
+		for i := range out {
+			out[i] = finite(v.Index(i))
+		}
+		return out
+	case reflect.Map:
+		if v.IsNil() {
+			return nil
+		}
+		out := map[string]any{}
+		for _, k := range v.MapKeys() {
+			out[fmt.Sprint(k.Interface())] = finite(v.MapIndex(k))
+		}
+		return out
+	default:
+		if m, ok := v.Interface().(json.Marshaler); ok {
+			if b, err := m.MarshalJSON(); err == nil {
+				return json.RawMessage(b)
+			}
+		}
+		return v.Interface()
+	}
 }
 
 // Load reads result.json.

@@ -18,15 +18,17 @@ Milestones are tracked on GitHub: https://github.com/medcelerate/bioaudit/milest
 
 | M11 | Non-standard I/O | prepare steps (native adapters, commands, CWL documents), coherent genome/RNA-seq generators with multiple truth tables, VCF/SAM/Picard/gzip/convert/derive outputs, variant & set concordance; STAR, GATK HaplotypeCaller, bcftools call audits | ✅ |
 
+| M12 | Tool coverage & impact summary | `environment.kind: conda` (bioconda per version via micromamba); generators for PCR duplicates, isoforms/transcriptome/truth alignments, adapter read-through, ChIP-seq peaks; `fastq` format, `interval_overlap` check, `hasflag()`; 15 new tools (featureCounts, htseq-count, Salmon, kallisto, bwa mem, minimap2, HISAT2, cutadapt, fastp, samtools markdup, Picard MarkDuplicates, freebayes, MACS3, edgeR, limma-voom) across version matrices in CI; `bioaudit summary` cross-tool HTML/PDF built by CI | ✅ |
+
 ## Next
 
 * **CWL beyond preprocessing**: run whole tools defined in CWL (`command:` replaced by a CWL document), import test inputs from CWL job files.
-* **More tools**: edgeR/limma-voom (the paper's "Part 2"), salmon/kallisto
-  quantification vs simulated reads, featureCounts/HTSeq, MACS2 peaks,
-  GATK/bcftools variant calling vs truth VCFs, scanpy/Seurat normalization.
-* **Generators**: paired-end FASTQ from a reference with known variants,
-  single-cell count matrices (zero inflation, ambient RNA), multi-factor
-  designs and batch effects, GTF/GFF annotations.
+* **More tools**: scanpy/Seurat normalization and clustering, Bismark/methylation
+  callers, somatic callers (Mutect2, Strelka) vs planted tumour/normal truth,
+  structural-variant callers, DESeq2/edgeR/limma on multi-factor designs.
+* **Generators**: single-cell count matrices (zero inflation, ambient RNA),
+  multi-factor designs and batch effects, bisulfite reads, somatic mixtures,
+  long reads.
 * **Static analysis**: tree-sitter based data-flow rules (track which
   variable a model is fitted on), automatic rule suggestions from a fixed bug's
   diff, R/Python "same function, different data source" detection across files.

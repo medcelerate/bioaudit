@@ -1,0 +1,125 @@
+# featureCounts (Subread): gene-level read counting from alignments.
+# Counting is audited without an aligner: the input is the simulator's truth
+# alignment SAM (spliced CIGARs, correct flags), so every pair has exactly one
+# right answer.
+name: featurecounts
+title: featureCounts (Subread) gene counting
+description: >-
+  Paired-end, strand-specific gene-level counting of RNA-seq alignments against
+  a GTF with featureCounts.
+homepage: https://subread.sourceforge.net/
+language: c
+tags: [rna-seq, quantification, counting]
+
+versions:
+  default: "2.1.1"
+  matrix: ["2.0.1", "2.0.3", "2.0.6", "2.1.1"]
+  detect:
+    command: featureCounts -v 2>&1
+    regex: 'featureCounts v([0-9][0-9.]*)'
+  # Subread 2.0.2 changed the meaning of -p: it now only declares the input
+  # as paired, and --countReadPairs is required to count fragments.
+  vars:
+    "*": {pairs: "-p --countReadPairs"}
+    "2.0.1": {pairs: "-p"}
+
+environment:
+  packages: ["subread={{.Version}}"]
+  check: featureCounts -v
+
+# No release tags in the public mirror; static analysis is not configured.
+
+command: >-
+  featureCounts {{if eq (param "flags" "") "legacy"}}-p{{else}}{{.Vars.pairs}}{{end}} -B -C -s {{pick (param "strandedness" "reverse") "reverse=2" "forward=1" "unstranded=0"}}
+  -T 2 -a {{.In.annotation}} -o {{.OutDir}}/counts.txt {{.In.alignments}}
+  && tail -n +3 {{.OutDir}}/counts.txt | cut -f1,7 > {{.Out.counts}}
+timeout: 10m
+
+inputs:
+  - {name: annotation, format: gtf}
+  - {name: alignments, format: sam, description: paired-end alignments (SAM/BAM)}
+outputs:
+  - name: counts
+    file: genecounts.tsv
+    format: tsv
+    no_header: true
+    columns: [gene, count]
+    key: gene
+    swing: {columns: [count]}
+  - name: summary
+    file: counts.txt.summary
+    format: tsv
+    key: Status
+
+metrics:
+  - {name: counted, output: counts, column: count, stat: sum}
+
+tests:
+  - name: stranded-pe
+    description: Reverse-stranded paired-end alignments of 24 multi-exon genes; every pair must be counted once, on its gene.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, id: every-gene-reported, output: counts}
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+      - {type: expression, id: no-pair-double-counted, output: counts, assert: "count <= truth.true_count"}
+  - name: isoforms
+    description: Half the genes carry an exon-skipping second isoform; gene counts must still equal fragments per gene.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse, isoform_fraction: 0.5}
+    seeds: [2]
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+  - name: legacy-p-flag
+    description: >-
+      A pipeline written for Subread ≤ 2.0.1 counts read pairs with `-p` alone. From
+      2.0.2 on, `-p` only declares the input paired and `--countReadPairs` is needed
+      to count fragments, so the unchanged command silently counts every pair twice.
+    generator: rnaseq.transcriptome
+    params: {pairs: 10000, strandedness: reverse, flags: legacy}
+    seeds: [5]
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+  - name: unstranded
+    generator: rnaseq.transcriptome
+    params: {pairs: 15000, strandedness: unstranded}
+    seeds: [3]
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+  - name: invariances
+    generator: rnaseq.transcriptome
+    params: {pairs: 8000, strandedness: reverse}
+    seeds: [4]
+    variants:
+      - name: records-shuffled
+        transforms: [{type: permute_rows, input: alignments, header: false, comment: "@"}]
+    checks:
+      - {type: metamorphic, id: independent-of-record-order, variant: records-shuffled, output: counts, column: count, relation: equal, abs_tol: 0, rel_tol: 0}
+  - name: annotation-contig-mismatch
+    description: >-
+      The GTF names chromosome 2 "2" while the alignments say "chr2". featureCounts
+      matches names with and without the "chr" prefix, so counts must still be exact.
+    generator: rnaseq.transcriptome
+    params: {pairs: 5000}
+    transforms: [{type: replace_text, input: annotation, pattern: '^chr2\t', replace: "2\t"}]
+    checks:
+      - {type: close_to_truth, id: counts-exact, output: counts, column: count, truth: true_count, abs_tol: 0, max_fraction_outside: 0}
+
+userdata:
+  checks:
+    - {type: no_missing, output: counts}
+
+known_issues:
+  - id: SUBREAD-2.0.2-P-FLAG
+    title: >-
+      Subread 2.0.2 changed `-p` from "count fragments" to "input is paired": pipelines
+      written for ≤ 2.0.1 keep running but report doubled counts for paired-end data
+    checks:
+      - "legacy-p-flag/counts-exact"
+    versions: ["2.0.3", "2.0.6", "2.1.1"]
+    notes: >-
+      A documented interface change (Subread 2.0.2 release notes), not a crash; the
+      same command line gives 20,000 counted pairs with 2.0.1 and 40,000 with 2.1.1.
+      Add --countReadPairs when upgrading.

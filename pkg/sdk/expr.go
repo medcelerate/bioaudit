@@ -234,6 +234,8 @@ func (n call) eval(t *Table, row int) val {
 		return val{f: math.Min(a[0], a[1])}
 	case "max":
 		return val{f: math.Max(a[0], a[1])}
+	case "hasflag": // hasflag(FLAG, 0x2): bitwise test, e.g. on SAM flags
+		return boolVal(int64(a[0])&int64(a[1]) != 0)
 	}
 	return val{f: math.NaN()}
 }
@@ -248,7 +250,7 @@ func signOf(x float64) int {
 	return 0
 }
 
-var funcArity = map[string]int{"abs": 1, "log2": 1, "log10": 1, "log": 1, "sign": 1, "is_na": 1, "min": 2, "max": 2,
+var funcArity = map[string]int{"abs": 1, "log2": 1, "log10": 1, "log": 1, "sign": 1, "is_na": 1, "min": 2, "max": 2, "hasflag": 2,
 	"startswith": 2, "endswith": 2, "contains": 2, "len": 1}
 
 // ParseExpr parses a filter expression.

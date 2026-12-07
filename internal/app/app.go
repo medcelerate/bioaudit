@@ -214,7 +214,9 @@ func writeReports(r *report.Run, opt Options, log io.Writer) {
 			fmt.Fprintf(log, "    pdf: %s (via %s)\n", filepath.Join(r.Dir, "report.pdf"), via)
 		}
 	}
-	r.Save(filepath.Join(r.Dir, "result.json"))
+	if err := r.Save(filepath.Join(r.Dir, "result.json")); err != nil {
+		fmt.Fprintf(log, "    ✗ result.json: %v\n", err)
+	}
 }
 
 // RenderReport regenerates report.html/pdf from a saved result.json.

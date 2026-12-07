@@ -25,11 +25,16 @@ versions:
   default: "2.1.0"
   matrix: ["1.9.0", "2.0.0", "2.1.0"]
 
-# a) already installed on the machine (apt, module load, ...)
+# a) on bioconda / conda-forge (most bioinformatics tools): the easiest way.
+#    Each version gets its own environment, put on PATH for every command.
+environment:
+  packages: ["fastde={{.Version}}", "samtools=1.21"]
+
+# b) already installed on the machine (apt, module load, ...)
 environment: {kind: host}
 versions: {detect: {command: "fastde --version", regex: 'fastde ([0-9.]+)'}}
 
-# b) installed per version into a cached folder
+# c) installed per version into a cached folder by your own commands
 environment:
   kind: setup
   setup:
@@ -37,7 +42,7 @@ environment:
     - Rscript -e 'remotes::install_version("fastde", "{{.Version}}", lib = "{{.EnvDir}}/lib")'
   env: {R_LIBS_USER: "{{.EnvDir}}/lib"}     # (env values are not templated; use setup/command)
 
-# c) one container image per version (biocontainers have most tools)
+# d) one container image per version (biocontainers have most tools)
 environment:
   kind: docker
   image: "quay.io/biocontainers/fastde:{{.Version}}--r43_0"

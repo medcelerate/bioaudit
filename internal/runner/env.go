@@ -41,9 +41,17 @@ func Prepare(t *spec.Tool, version, workRoot string, log io.Writer) (*Env, error
 	e := &Env{Tool: t, Version: version, Kind: t.Environment.Kind}
 	data := t.Data(version, "")
 	switch e.Kind {
-	case "setup":
+	case "setup", "conda":
 		if version == "" {
-			return nil, fmt.Errorf("environment.kind setup needs a version (set versions.default or pass --version)")
+			return nil, fmt.Errorf("environment.kind %s needs a version (set versions.default or pass --version)", e.Kind)
+		}
+		setup := t.Environment.Setup
+		if e.Kind == "conda" {
+			cmd, err := condaCreate(t, data, log)
+			if err != nil {
+				return nil, err
+			}
+			setup = append([]string{cmd}, setup...)
 		}
 		dir, err := filepath.Abs(filepath.Join(workRoot, "envs", t.Name, safeName(version)))
 		if err != nil {
@@ -52,7 +60,7 @@ func Prepare(t *spec.Tool, version, workRoot string, log io.Writer) (*Env, error
 		e.Dir = dir
 		data.EnvDir = dir
 		h := sha256.New()
-		for i, s := range t.Environment.Setup { // hash the rendered commands of this version
+		for i, s := range setup { // hash the rendered commands of this version
 			c, err := spec.Render(fmt.Sprintf("environment.setup[%d]", i), s, data)
 			if err != nil {
 				return nil, err
@@ -65,16 +73,21 @@ func Prepare(t *spec.Tool, version, workRoot string, log io.Writer) (*Env, error
 			e.Reused = true
 		} else {
 			os.RemoveAll(dir)
-			if err := os.MkdirAll(dir, 0o755); err != nil {
+			// micromamba refuses an existing non-conda prefix, so a conda
+			// environment is created by its setup step and logged beside it
+			cwd, logPath := dir, filepath.Join(dir, "setup.log")
+			if e.Kind == "conda" {
+				cwd, logPath = filepath.Dir(dir), dir+".setup.log"
+			}
+			if err := os.MkdirAll(cwd, 0o755); err != nil {
 				return nil, err
 			}
-			logPath := filepath.Join(dir, "setup.log")
 			lf, err := os.Create(logPath)
 			if err != nil {
 				return nil, err
 			}
 			e.SetupLog = logPath
-			for i, s := range t.Environment.Setup {
+			for i, s := range setup {
 				cmdline, err := spec.Render(fmt.Sprintf("environment.setup[%d]", i), s, data)
 				if err != nil {
 					lf.Close()
@@ -82,7 +95,7 @@ func Prepare(t *spec.Tool, version, workRoot string, log io.Writer) (*Env, error
 				}
 				fmt.Fprintf(log, "    setup: %s\n", cmdline)
 				fmt.Fprintf(lf, "$ %s\n", cmdline)
-				res := runShell(cmdline, dir, t.Environment.Env, io.MultiWriter(lf), io.MultiWriter(lf), 60*time.Minute)
+				res := runShell(cmdline, cwd, t.Environment.Env, io.MultiWriter(lf), io.MultiWriter(lf), 60*time.Minute)
 				if res.ExitCode != 0 || res.Err != "" {
 					lf.Close()
 					return e, fmt.Errorf("setup step %d failed (exit %d %s); see %s:\n%s", i+1, res.ExitCode, res.Err, logPath, tailFile(logPath, 15))
@@ -264,6 +277,10 @@ func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, opt RunOpt
 	extra["BIOAUDIT_VERSION"] = e.Version
 	if e.Dir != "" {
 		extra["BIOAUDIT_ENV_DIR"] = e.Dir
+	}
+	if e.Kind == "conda" {
+		extra["PATH"] = filepath.Join(e.Dir, "bin") + string(os.PathListSeparator) + os.Getenv("PATH")
+		extra["CONDA_PREFIX"] = e.Dir
 	}
 	if e.Kind == "docker" {
 		args := []string{"run", "--rm", "-i", "-v", workDir + ":" + workDir, "-v", e.Tool.Dir + ":" + e.Tool.Dir + ":ro", "-w", workDir, "-e", "HOME=/tmp"}

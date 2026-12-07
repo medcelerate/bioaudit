@@ -1,0 +1,80 @@
+# minimap2 (-x sr): short-read alignment to a reference genome. Read pairs are simulated
+# from a diploid genome with planted SNPs and indels, so the true position of
+# every read is known.
+name: minimap2
+title: minimap2 short-read paired-end alignment (-x sr)
+description: Paired-end short-read alignment with minimap2 in short-read mode.
+homepage: https://github.com/lh3/minimap2
+language: c
+tags: [alignment, dna-seq]
+
+versions:
+  default: "2.31"
+  matrix: ["2.22", "2.24", "2.26", "2.28", "2.31"]
+  detect:
+    command: minimap2 --version
+    regex: '([0-9]+\.[0-9]+)'
+
+environment:
+  packages: ["minimap2={{.Version}}"]
+  check: minimap2 --version
+
+source:
+  git: https://github.com/lh3/minimap2
+  ref: "v{{.Version}}"
+  include: ["*.c", "*.h"]
+static:
+  fail_on: none
+
+command: >-
+  minimap2 -t 2 -ax sr -R '@RG\tID:sim\tSM:sim' {{.In.reference}} {{.In.reads_1}} {{.In.reads_2}}
+  > {{.Out.alignments}} 2> {{.OutDir}}/minimap2.log
+timeout: 15m
+
+inputs:
+  - {name: reference, format: fasta}
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+outputs:
+  - name: alignments
+    file: aligned.sam
+    format: sam
+    key: id
+    swing: {disabled: true}
+
+metrics:
+  - {name: mapped_primary, output: alignments, stat: count, where: "primary == 1 and mapped == 1"}
+
+tests:
+  - name: placement-30x
+    description: >-
+      6,000 read pairs (2 × 100 bp) from two 20 kb chromosomes with 83 planted
+      SNPs/indels. Every read must have exactly one primary record, and primary
+      alignments must start at the simulated position.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: ids_preserved, id: one-primary-record-per-read, output: alignments, where: "primary == 1", truth_table: reads}
+      - {type: expression, id: all-mapped, output: alignments, where: "primary == 1", assert: "mapped == 1", max_fraction: 0.001}
+      - type: expression
+        id: read-placement
+        output: alignments
+        truth_table: reads
+        where: "primary == 1 and mapped == 1"
+        assert: "RNAME == truth.chrom and abs(POS - truth.pos) <= 5"
+        max_fraction: 0.01
+      - {type: expression, id: proper-pairs, output: alignments, where: "primary == 1", assert: "hasflag(FLAG, 2)", max_fraction: 0.01}
+  - name: truncated-fastq
+    description: A FASTQ cut mid-record must stop the aligner, not yield a partial BAM.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 10000, coverage: 10}
+    transforms: [{type: truncate, input: reads_1, keep_fraction: 0.5}]
+    expect: {exit: nonzero, on_unexpected: warn}
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up; pairing reads by position would be silently wrong.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 10000, coverage: 10}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero, on_unexpected: warn}

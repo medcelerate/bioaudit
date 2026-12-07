@@ -17,7 +17,7 @@ Strings marked *template* use Go `text/template` syntax with these fields:
 | Field | Meaning |
 |---|---|
 | `{{.Version}}` | version being audited |
-| `{{.EnvDir}}` | cached environment folder of this version (`kind: setup`) |
+| `{{.EnvDir}}` | cached environment folder of this version (`kind: setup` or `conda`) |
 | `{{.ToolDir}}` | absolute path of `tools/<name>/` (wrapper scripts live here) |
 | `{{.In.<input>}}` | absolute path of an input file |
 | `{{.Out.<output>}}` | absolute path where an output must be written |
@@ -28,6 +28,8 @@ Strings marked *template* use Go `text/template` syntax with these fields:
 | `{{.Target}}`, `{{.Path}}` | prepare/convert: where to write the result / the original output |
 | `{{q .X}}` | shell-quote a value |
 | `{{if hasSuffix .In.reads_1 ".gz"}}...{{end}}` | conditionals (`hasSuffix`, `hasPrefix`) |
+| `{{param "strandedness" "reverse"}}` | a test parameter, or the default when the test does not set it |
+| `{{pick (param "strandedness" "reverse") "reverse=2" "forward=1" "unstranded=0"}}` | map a value to a word, e.g. a parameter to a tool flag (an unknown value is an error) |
 
 Missing fields are errors (`missingkey=error`).
 
@@ -73,8 +75,10 @@ Versions are ordered numerically (`0.4.12` > `0.4.9`, `1.10.0rc1` < `1.10.0`).
 
 | Key | Description |
 |---|---|
-| `kind` | `host` (tool on PATH), `setup` (commands run once per version into `{{.EnvDir}}`, rebuilt when the commands change) or `docker` |
-| `setup` | list of templates. For `docker`, they run once inside `image` and the container is committed as `bioaudit/<tool>:<version>-<hash>` |
+| `kind` | `host` (tool on PATH), `setup` (commands run once per version into `{{.EnvDir}}`, rebuilt when the commands change), `conda` (inferred when `packages` is set) or `docker` |
+| `packages` | `kind: conda`: package specs installed from conda-forge + bioconda into `{{.EnvDir}}`, e.g. `["salmon={{.Version}}", "samtools=1.21"]`. bioaudit downloads [micromamba](https://github.com/mamba-org/micromamba-releases) once into `~/.cache/bioaudit` (or `$BIOAUDIT_CACHE`), and `{{.EnvDir}}/bin` is put first on `PATH` for every command, so commands call tools by name |
+| `channels` | `kind: conda`: channels in priority order (default `conda-forge`, `bioconda`) |
+| `setup` | list of templates. For `docker`, they run once inside `image` and the container is committed as `bioaudit/<tool>:<version>-<hash>`; for `conda`, they run after the packages are installed |
 | `check` | template; readiness probe that must exit 0 |
 | `image` | template; docker image for the version |
 | `env` | extra environment variables for every command |
@@ -185,7 +189,7 @@ Default ids are `<type>` or `<type>:<column>`.
 
 Filters (`where:`, `significant:`, `called:`, `null:`, `assert:`) use a small
 expression language: comparisons `< <= > >= == !=`, `and`/`or`/`not`,
-`+ - * /`, `abs() log2() log10() log() sign() is_na() min() max()`, numbers,
+`+ - * /`, `abs() log2() log10() log() sign() is_na() min() max() hasflag(x, bit)`, numbers,
 quoted strings, and column names. Truth columns are prefixed `truth.`
 (e.g. `truth.true_log2fc`). Comparisons with NA are false.
 

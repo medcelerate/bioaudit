@@ -70,12 +70,17 @@ type Detect struct {
 // Environment says how to provide a given version of the tool.
 type Environment struct {
 	// Kind: "host" (tool already on PATH), "setup" (run Setup commands once
-	// per version into a cached EnvDir) or "docker" (run inside Image).
-	Kind  string            `yaml:"kind"`
-	Setup []string          `yaml:"setup"`
-	Check string            `yaml:"check"` // optional readiness probe
-	Image string            `yaml:"image"` // docker image, may use {{.Version}}
-	Env   map[string]string `yaml:"env"`   // extra environment variables
+	// per version into a cached EnvDir), "conda" (install Packages from
+	// conda-forge + bioconda into a cached EnvDir, put on PATH) or "docker"
+	// (run inside Image).
+	Kind  string   `yaml:"kind"`
+	Setup []string `yaml:"setup"`
+	// Packages for kind conda, e.g. ["bwa={{.Version}}", "samtools=1.21"].
+	Packages []string          `yaml:"packages"`
+	Channels []string          `yaml:"channels"` // default: conda-forge, bioconda
+	Check    string            `yaml:"check"`    // optional readiness probe
+	Image    string            `yaml:"image"`    // docker image, may use {{.Version}}
+	Env      map[string]string `yaml:"env"`      // extra environment variables
 }
 
 // Source tells static analysis where the tool's code is.

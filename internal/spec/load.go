@@ -51,6 +51,8 @@ func (t *Tool) applyDefaults() {
 		switch {
 		case t.Environment.Image != "":
 			t.Environment.Kind = "docker"
+		case len(t.Environment.Packages) > 0:
+			t.Environment.Kind = "conda"
 		case len(t.Environment.Setup) > 0:
 			t.Environment.Kind = "setup"
 		default:
@@ -178,12 +180,15 @@ func (t *Tool) Validate() []error {
 		add("name %q should match its folder name %q", t.Name, filepath.Base(t.Dir))
 	}
 	switch t.Environment.Kind {
-	case "host", "setup", "docker":
+	case "host", "setup", "docker", "conda":
 	default:
-		add("environment.kind must be host, setup or docker (got %q)", t.Environment.Kind)
+		add("environment.kind must be host, setup, conda or docker (got %q)", t.Environment.Kind)
 	}
 	if t.Environment.Kind == "docker" && t.Environment.Image == "" {
 		add("environment.kind is docker but no environment.image is set")
+	}
+	if t.Environment.Kind == "conda" && len(t.Environment.Packages) == 0 {
+		add("environment.kind conda needs packages (e.g. [\"bwa={{.Version}}\"])")
 	}
 	if t.Environment.Kind == "setup" && len(t.Environment.Setup) == 0 {
 		add("environment.kind is setup but environment.setup is empty")
@@ -458,6 +463,22 @@ func Render(name, text string, data TemplateData) (string, error) {
 		"q":         shellQuote,
 		"hasSuffix": strings.HasSuffix,
 		"hasPrefix": strings.HasPrefix,
+		// param "name" "default": a test parameter, or the default when unset
+		"param": func(name, def string) string {
+			if v, ok := data.Params[name]; ok && v != nil && fmt.Sprint(v) != "" {
+				return fmt.Sprint(v)
+			}
+			return def
+		},
+		// pick VALUE "a=x" "b=y": maps a value to a word (e.g. strandedness to a flag)
+		"pick": func(v string, pairs ...string) (string, error) {
+			for _, p := range pairs {
+				if k, out, ok := strings.Cut(p, "="); ok && k == v {
+					return out, nil
+				}
+			}
+			return "", fmt.Errorf("pick: no entry for %q in %v", v, pairs)
+		},
 	}).Parse(text)
 	if err != nil {
 		return "", err

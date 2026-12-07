@@ -1,0 +1,113 @@
+# HISAT2: spliced RNA-seq alignment. Reads come from 24 multi-exon genes with
+# known transcripts, so the genomic position of every read is known.
+name: hisat2
+title: HISAT2 spliced alignment
+description: Splice-aware paired-end RNA-seq alignment with HISAT2 using annotated splice sites.
+homepage: https://github.com/DaehwanKimLab/hisat2
+language: cpp
+tags: [rna-seq, alignment]
+
+versions:
+  default: "2.2.1"
+  matrix: ["2.1.0", "2.2.0", "2.2.1"]
+  detect:
+    command: hisat2 --version
+    regex: 'version ([0-9][0-9.]*)'
+
+environment:
+  packages: ["hisat2={{.Version}}"]
+  check: hisat2 --version
+
+source:
+  git: https://github.com/DaehwanKimLab/hisat2
+  ref: "v{{.Version}}"
+  include: ["*.cpp", "*.h"]
+static:
+  fail_on: none
+
+# The index is version specific and built with annotated splice sites/exons.
+prepare:
+  - name: hisat2_index
+    timeout: 20m
+    command: >-
+      mkdir -p {{.Target}} &&
+      hisat2_extract_splice_sites.py {{.In.annotation}} > {{.Target}}/ss.txt &&
+      hisat2_extract_exons.py {{.In.annotation}} > {{.Target}}/exons.txt &&
+      hisat2-build -q -p 2 --ss {{.Target}}/ss.txt --exon {{.Target}}/exons.txt {{.In.reference}} {{.Target}}/genome
+
+command: >-
+  hisat2 -p 2 --rna-strandness {{pick (param "strandedness" "reverse") "reverse=RF" "forward=FR" "unstranded=unstranded"}}
+  -x {{.In.hisat2_index}}/genome -1 {{.In.reads_1}} -2 {{.In.reads_2}}
+  -S {{.Out.alignments}} 2> {{.Out.log}}
+timeout: 20m
+
+inputs:
+  - {name: reference, format: fasta}
+  - {name: annotation, format: gtf}
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+  - {name: hisat2_index, format: hisat2-index, description: built by the prepare step}
+outputs:
+  - name: alignments
+    file: aligned.sam
+    format: sam
+    key: id
+    swing: {disabled: true}
+  - name: log
+    file: hisat2.log
+    format: text
+    extract:
+      pairs: '(\d+) reads; of these'
+      overall_rate: '([\d.]+)% overall alignment rate'
+
+metrics:
+  - {name: overall_rate, output: log, column: overall_rate, stat: value}
+
+tests:
+  - name: stranded-pe
+    description: >-
+      20,000 reverse-stranded pairs from 24 genes (about a third of reads span
+      a splice junction). Primary alignments must start at the simulated position,
+      and spliced reads must carry the right strand (XS) tag.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: scalar, id: all-pairs-read, output: log, column: pairs, equals_truth: n_pairs}
+      - {type: scalar, id: alignment-rate, output: log, column: overall_rate, min: 98}
+      - {type: ids_preserved, id: one-primary-record-per-read, output: alignments, where: "primary == 1", truth_table: reads}
+      - type: expression
+        id: read-placement
+        output: alignments
+        truth_table: reads
+        where: "primary == 1 and mapped == 1"
+        assert: "RNAME == truth.chrom and POS == truth.pos"
+        max_fraction: 0.02
+      - type: expression
+        id: spliced-reads-spliced
+        description: Reads that truly span a junction must be aligned with an N operation, at the right place.
+        output: alignments
+        truth_table: reads
+        where: "primary == 1 and mapped == 1 and truth.spliced == 1"
+        assert: "contains(CIGAR, 'N') and POS == truth.pos"
+        max_fraction: 0.03
+  - name: read-order
+    generator: rnaseq.transcriptome
+    params: {pairs: 8000, strandedness: reverse}
+    seeds: [2]
+    variants:
+      - name: reads-shuffled
+        transforms: [{type: permute_fastq_pairs, inputs: [reads_1, reads_2]}]
+    checks:
+      - {type: metamorphic, id: same-alignment-rate, variant: reads-shuffled, output: log, column: overall_rate, relation: equal, abs_tol: 0.05, rel_tol: 0}
+  - name: truncated-fastq
+    generator: rnaseq.transcriptome
+    params: {pairs: 3000}
+    transforms: [{type: truncate, input: reads_1, keep_fraction: 0.5}]
+    expect: {exit: nonzero, on_unexpected: warn}
+  - name: mates-out-of-sync
+    generator: rnaseq.transcriptome
+    params: {pairs: 3000}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero, on_unexpected: warn}

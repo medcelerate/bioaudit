@@ -1,0 +1,106 @@
+# fastp: adapter trimming by paired-end overlap analysis. Inputs are paired FASTQs in which many inserts
+# are shorter than the read length, so reads run into TruSeq adapters; the
+# correct trimmed length of every read is known.
+name: fastp
+title: fastp paired-end adapter trimming (adapter auto-detection)
+description: All-in-one FASTQ preprocessing with fastp; adapters found by paired-end overlap and auto-detection.
+homepage: https://github.com/OpenGene/fastp
+language: cpp
+tags: [preprocessing, trimming]
+
+versions:
+  default: "1.4.0"
+  matrix: ["0.20.1", "0.23.4", "0.24.3", "0.25.0", "1.0.1", "1.4.0"]
+  detect:
+    command: fastp --version 2>&1
+    regex: '([0-9][0-9.]*)'
+
+environment:
+  packages: ["fastp={{.Version}}"]
+  check: fastp --version
+
+source:
+  git: https://github.com/OpenGene/fastp
+  ref: "v{{.Version}}"
+  include: ["src/*.cpp", "src/*.h"]
+static:
+  fail_on: none
+
+command: >-
+  fastp -w 2 --detect_adapter_for_pe -i {{.In.reads_1}} -I {{.In.reads_2}}
+  -o {{.Out.trimmed_1}} -O {{.Out.trimmed_2}} -j {{.OutDir}}/fastp.json -h {{.OutDir}}/fastp.html
+timeout: 10m
+
+inputs:
+  - {name: reads_1, format: fastq}
+  - {name: reads_2, format: fastq}
+outputs:
+  - name: trimmed_1
+    file: trimmed_1.fq
+    format: fastq
+    derive: {id: "{name}/1"}
+    key: id
+    swing: {columns: [length]}
+  - name: trimmed_2
+    file: trimmed_2.fq
+    format: fastq
+    derive: {id: "{name}/2"}
+    key: id
+    swing: {columns: [length]}
+
+metrics:
+  - {name: mean_length_r1, output: trimmed_1, column: length, stat: mean}
+
+tests:
+  - name: short-inserts
+    description: >-
+      5,000 pairs with insert sizes ~ N(160, 60) and 150 bp reads, so about 40% of
+      reads contain adapter. Trimmed lengths must equal the insert size (fastp finds
+      adapters from the overlap of the two mates, so even 1–2 adapter bases can be removed).
+    generator: fastq.adapters
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: row_count, id: no-read-dropped-r1, output: trimmed_1, equals_truth: n_pairs}
+      - {type: row_count, id: no-read-dropped-r2, output: trimmed_2, equals_truth: n_pairs}
+      - {type: expression, id: r1-trimmed-to-insert, output: trimmed_1, assert: "length <= truth.trimmed_length + 2 and length >= truth.trimmed_length", max_fraction: 0.02}
+      - {type: expression, id: r2-trimmed-to-insert, output: trimmed_2, assert: "length <= truth.trimmed_length + 2 and length >= truth.trimmed_length", max_fraction: 0.02}
+      # a read end can match the adapter start by chance (1 in 4^k for k bases)
+      - {type: expression, id: no-overtrimming, output: trimmed_1, where: "truth.has_adapter == 0", assert: "length >= truth.trimmed_length - 3", max_fraction: 0.01}
+  - name: read-order
+    generator: fastq.adapters
+    params: {pairs: 2000}
+    seeds: [2]
+    variants:
+      - name: shuffled
+        transforms: [{type: permute_fastq_pairs, inputs: [reads_1, reads_2]}]
+    checks:
+      - {type: metamorphic, id: independent-of-read-order, variant: shuffled, output: trimmed_1, column: length, relation: equal, abs_tol: 0, rel_tol: 0}
+  - name: truncated-fastq
+    description: A FASTQ cut mid-record must not be trimmed as if complete.
+    generator: fastq.adapters
+    params: {pairs: 2000}
+    transforms: [{type: truncate, input: reads_1, keep_fraction: 0.5}]
+    expect: {exit: nonzero}
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up.
+    generator: fastq.adapters
+    params: {pairs: 2000}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero}
+
+known_issues:
+  - id: FASTP-0.25-UNEQUAL-PAIRS
+    title: >-
+      Since 0.25.0, paired FASTQs with different numbers of reads (a truncated file,
+      or mates out of sync) only print "WARNNIG: different read numbers" and exit 0;
+      reads are paired by position, so every pair after the first missing record is
+      mismatched
+    checks:
+      - "truncated-fastq/exit_status"
+      - "mates-out-of-sync/exit_status"
+    versions: ["0.20.1", "0.25.0", "1.0.1", "1.4.0"]
+    notes: >-
+      0.23.4–0.24.3 stop with "ERROR: input files don't contain identical amount of
+      reads" (exit 255). Bisected with bioaudit: 0.24.3 errors, 0.25.0 does not;
+      0.26.0, 1.0.0, 1.0.1 and 1.4.0 behave like 0.25.0.
