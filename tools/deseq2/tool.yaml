@@ -19,13 +19,18 @@ versions:
   # DESeq2 version -> Bioconductor release (docker tag and git branch)
   vars:
     "*": {git: "https://git.bioconductor.org/packages/DESeq2", post: "true"}
-    "1.50": {bioc: RELEASE_3_22}
-    "1.54": {bioc: RELEASE_3_24}
-    "1.55": {bioc: devel}
+    "1.50": {bioc: RELEASE_3_22, ref: RELEASE_3_22}
+    "1.54": {bioc: RELEASE_3_24, ref: RELEASE_3_24}
+    "1.55": {bioc: devel, ref: devel}
     "1.55.3":
       bioc: devel
       git: "https://github.com/thelovelab/DESeq2"
-      post: "Rscript -e 'BiocManager::install(\"remotes\", ask = FALSE, update = FALSE); BiocManager::install(\"thelovelab/DESeq2\", ask = FALSE, update = FALSE, force = TRUE)'"
+      # pinned commit (2026-12-02); plain git, no GitHub API (rate limits on CI)
+      ref: b91462fc3ef3c6d93b375532cf51c994aae3887b
+      post: >-
+        git clone --quiet https://github.com/thelovelab/DESeq2 /tmp/DESeq2 &&
+        git -C /tmp/DESeq2 checkout --quiet b91462fc3ef3c6d93b375532cf51c994aae3887b &&
+        R CMD INSTALL /tmp/DESeq2
   detect:
     command: "Rscript -e 'cat(as.character(packageVersion(\"DESeq2\")))'"
     regex: '([0-9]+\.[0-9]+\.[0-9]+)'
@@ -40,7 +45,7 @@ environment:
 
 source:
   git: "{{.Vars.git}}"
-  ref: "{{.Vars.bioc}}"
+  ref: "{{.Vars.ref}}"
   include: ["R/**"]
 static:
   fail_on: none
