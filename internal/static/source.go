@@ -60,7 +60,11 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 	if key == "" {
 		key = "HEAD"
 	}
-	dir := filepath.Join(cacheDir, "src", t.Name, strings.ReplaceAll(key, "/", "_"))
+	absCache, err := filepath.Abs(cacheDir) // git runs in another folder: paths must be absolute
+	if err != nil {
+		return "", "", err
+	}
+	dir := filepath.Join(absCache, "src", t.Name, strings.ReplaceAll(key, "/", "_"))
 	if _, err := os.Stat(filepath.Join(dir, ".bioaudit-ok")); err == nil {
 		return dir, describe(src.Git, ref, dir), nil
 	}

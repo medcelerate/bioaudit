@@ -151,6 +151,17 @@ func runVersion(t *spec.Tool, version string, opt Options) *report.Run {
 			tr := rn.Run(j)
 			applyKnownIssues(t, r.Version, tr)
 			fmt.Fprintf(log, "    → %s%s\n", tr.Status, errSuffix(tr.Error))
+			for _, c := range tr.Checks {
+				if c.Status == sdk.Fail || c.Status == sdk.Error || c.Status == sdk.XPass {
+					fmt.Fprintf(log, "      ✗ %s %s: %s — %s\n", c.Status, c.ID, c.Observed, c.Message)
+					for i, o := range c.Offenders {
+						if i == 3 {
+							break
+						}
+						fmt.Fprintf(log, "          %s %s\n", o.Key, o.Detail)
+					}
+				}
+			}
 			r.Tests = append(r.Tests, tr)
 		}
 	}
@@ -265,12 +276,14 @@ func runStatic(t *spec.Tool, r *report.Run, env *runner.Env, runDir, reportDir s
 	if err != nil {
 		s.Error = err.Error()
 		s.Verdict = sdk.Error
+		fmt.Fprintf(log, "    ✗ rules: %v\n", err)
 		return s
 	}
 	res, err := static.Analyze(srcDir, rules, static.Options{Include: t.Source.Include, Exclude: t.Source.Exclude, Languages: t.Static.Languages, Disable: t.Static.Disable})
 	if err != nil {
 		s.Error = err.Error()
 		s.Verdict = sdk.Error
+		fmt.Fprintf(log, "    ✗ %v\n", err)
 		return s
 	}
 	for _, ext := range t.Static.External {

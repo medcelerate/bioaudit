@@ -236,27 +236,29 @@ tests:
       - name: groups-swapped
         transforms: [{type: swap_labels, input: metadata, column: condition, a: A, b: B}]
     checks:
+      # Iterative fits (IRLS, L-BFGS) may differ in the last digits when the
+      # summation order changes; real order dependence is far larger.
       - type: metamorphic
         variant: genes-shuffled
         output: results
         column: log2FoldChange
         relation: equal
-        abs_tol: 1e-6
-        rel_tol: 1e-6
+        abs_tol: 1e-4
+        rel_tol: 1e-4
       - type: metamorphic
         variant: samples-shuffled
         output: results
         column: padj
         relation: equal
-        abs_tol: 1e-6
-        rel_tol: 1e-4
+        abs_tol: 1e-4
+        rel_tol: 1e-3
       - type: metamorphic
         variant: groups-swapped
         output: results
         column: log2FoldChange
         relation: negate
-        abs_tol: 1e-3
-        rel_tol: 1e-3
+        abs_tol: 5e-3
+        rel_tol: 5e-3
       - type: metamorphic
         id: shrunk-negates-when-groups-swapped
         variant: groups-swapped

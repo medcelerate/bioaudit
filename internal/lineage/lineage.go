@@ -130,7 +130,8 @@ func (s *Store) Records() ([]Record, error) {
 	return out, sc.Err()
 }
 
-var unsafe = regexp.MustCompile(`[^A-Za-z0-9._#:-]+`)
+// file names must also be valid in CI artifact uploads (no ':' etc.)
+var unsafe = regexp.MustCompile(`[^A-Za-z0-9._#-]+`)
 
 func clean(s string) string { return unsafe.ReplaceAllString(s, "_") }
 

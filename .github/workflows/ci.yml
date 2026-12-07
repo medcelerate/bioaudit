@@ -169,7 +169,9 @@ jobs:
             'spike-8v8/cooks-refit-happened=PASS' \
             'spike-8v8/shrink-sign-vs-mle=XFAIL' \
             'reject-non-integer-counts/exit_status=PASS'
+          # 1.50 has no useReplaced option; devel's opt-in fix must remove the sign flips
           bin/bioaudit assert deseq2 --version 1.50 'spike-8v8/replaced-shrink-sign-vs-mle=SKIP'
+          bin/bioaudit assert deseq2 --version 1.55 'spike-8v8/replaced-shrink-sign-vs-mle=PASS'
       - name: Lineage
         if: always()
         run: bin/bioaudit lineage deseq2
