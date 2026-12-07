@@ -28,6 +28,7 @@ type Summary struct {
 	Findings  []*Finding // failing/warning/known-issue checks, grouped across versions
 	Counts    map[sdk.Status]int
 	NumRuns   int
+	root      string // absolute reports folder
 }
 
 // ToolSummary is one tool with its versions, oldest first.
@@ -43,6 +44,7 @@ type ToolSummary struct {
 // VersionCell is the latest run of one tool version.
 type VersionCell struct {
 	Version, RunID, Report string
+	ReportAbs              string     // absolute path of report.pdf (or .html)
 	Verdict                sdk.Status // overall, including static analysis
 	Dynamic                sdk.Status // worst test result (what the tool computed)
 	Note                   string
@@ -96,6 +98,7 @@ func BuildSummary(root string) (*Summary, error) {
 		return nil, fmt.Errorf("no result.json files under %s (run `bioaudit run` first, or download the CI report artifacts there)", root)
 	}
 	s := &Summary{Generated: time.Now().UTC(), Counts: map[sdk.Status]int{}}
+	s.root, _ = filepath.Abs(root)
 	byTool := map[string][]*Run{}
 	for _, r := range latest {
 		byTool[r.Tool.Name] = append(byTool[r.Tool.Name], r)
@@ -127,10 +130,11 @@ func BuildSummary(root string) (*Summary, error) {
 			for _, t := range r.Tests {
 				cell.Dynamic = worse(cell.Dynamic, t.Status)
 			}
-			cell.Report, _ = filepath.Abs(filepath.Join(r.Dir, "report.html"))
+			cell.ReportAbs, _ = filepath.Abs(filepath.Join(r.Dir, "report.html"))
 			if pdf := filepath.Join(r.Dir, "report.pdf"); fileExists(pdf) {
-				cell.Report, _ = filepath.Abs(pdf)
+				cell.ReportAbs, _ = filepath.Abs(pdf)
 			}
+			cell.Report = cell.ReportAbs
 			ts.Versions = append(ts.Versions, cell)
 			ts.Verdict = worse(ts.Verdict, cell.Dynamic)
 			s.Counts[cell.Dynamic]++
@@ -265,26 +269,72 @@ func (s *Summary) HTML() ([]byte, error) {
 }
 
 // Markdown renders a compact summary (e.g. for $GITHUB_STEP_SUMMARY).
-func (s *Summary) Markdown() string {
+// Version cells link to their reports: relative to the folder dir when dir
+// is set, or under the URL base when base is set; otherwise no links.
+func (s *Summary) Markdown(dir, base string) string {
+	link := func(v *VersionCell) string {
+		label := fmt.Sprintf("%s %s", v.Version, v.Dynamic)
+		if v.ReportAbs == "" {
+			return label
+		}
+		target := ""
+		switch {
+		case dir != "":
+			abs, _ := filepath.Abs(dir)
+			if rel, err := filepath.Rel(abs, v.ReportAbs); err == nil {
+				target = filepath.ToSlash(rel)
+			}
+		case base != "" && s.root != "":
+			if rel, err := filepath.Rel(s.root, v.ReportAbs); err == nil {
+				target = strings.TrimSuffix(base, "/") + "/" + filepath.ToSlash(rel)
+			}
+		}
+		if target == "" {
+			return label
+		}
+		return fmt.Sprintf("[%s](%s)", label, target)
+	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "## bioaudit cross-tool summary\n\n%d tools, %d tool versions.\n\n", len(s.Tools), s.NumRuns)
+	fmt.Fprintf(&b, "## bioaudit cross-tool summary\n\n%d tools, %d tool versions, %d distinct findings. Generated %s",
+		len(s.Tools), s.NumRuns, len(s.Findings), s.Generated.Format("2006-01-02 15:04 UTC"))
+	if s.Commit != "" {
+		fmt.Fprintf(&b, " from commit `%s`", s.Commit)
+	}
+	b.WriteString(".\n\nEach version cell shows the result of the dynamic tests (mock data with known answers) in its latest run; " +
+		"XFAIL = a documented known issue reproduced. Static-analysis leads are in each version's report.\n\n")
 	b.WriteString("| Tool | Versions (dynamic-test verdict) | Findings |\n|---|---|---|\n")
 	for _, t := range s.Tools {
 		var cells []string
 		for _, v := range t.Versions {
-			cells = append(cells, fmt.Sprintf("%s %s", v.Version, v.Dynamic))
+			cells = append(cells, link(v))
 		}
 		fmt.Fprintf(&b, "| %s | %s | %d |\n", t.Name, strings.Join(cells, " · "), t.Problems)
 	}
 	if len(s.Findings) > 0 {
-		b.WriteString("\n### Findings\n\n| Tool | Test / check | Status | Versions | Message |\n|---|---|---|---|---|\n")
+		b.WriteString("\n### Findings\n\n| Tool | Scenario | Status | Versions affected | What happened |\n|---|---|---|---|---|\n")
+		esc := func(x string) string { return strings.ReplaceAll(strings.ReplaceAll(x, "|", "/"), "\n", " ") }
 		for _, f := range s.Findings {
-			st := string(f.Status)
+			st := "**" + string(f.Status) + "**"
 			if f.KnownIssue != "" {
-				st += " (" + f.KnownIssue + ")"
+				id, _, _ := strings.Cut(f.KnownIssue, ":")
+				st += " `" + id + "`"
 			}
-			fmt.Fprintf(&b, "| %s | %s / %s | %s | %s | %s |\n", f.Tool, f.Test, f.Check, st,
-				strings.Join(f.Affected, ", "), strings.ReplaceAll(shorten(f.Message+" — "+f.Observed, 140), "|", "/"))
+			sc := "**" + f.Test + "** / `" + f.Check + "`"
+			if f.TestDescription != "" {
+				sc += "<br>" + esc(shorten(f.TestDescription, 220))
+			}
+			vs := strings.Join(f.Affected, ", ")
+			if f.Introduced != "" {
+				vs += "<br>introduced in " + f.Introduced
+			}
+			if len(f.Clean) > 0 {
+				vs += "<br>passes in " + strings.Join(f.Clean, ", ")
+			}
+			what := f.Message
+			if f.Observed != "" {
+				what += ": " + f.Observed
+			}
+			fmt.Fprintf(&b, "| %s | %s | %s | %s | %s |\n", f.Tool, sc, st, vs, esc(shorten(what, 220)))
 		}
 	}
 	return b.String()
@@ -299,8 +349,8 @@ func WriteSummary(s *Summary, dir string, noPDF bool) (string, error) {
 	abs, _ := filepath.Abs(dir)
 	for _, t := range s.Tools {
 		for _, v := range t.Versions {
-			if filepath.IsAbs(v.Report) {
-				if rel, err := filepath.Rel(abs, v.Report); err == nil {
+			if v.ReportAbs != "" {
+				if rel, err := filepath.Rel(abs, v.ReportAbs); err == nil {
 					v.Report = filepath.ToSlash(rel)
 				}
 			}
@@ -314,7 +364,7 @@ func WriteSummary(s *Summary, dir string, noPDF bool) (string, error) {
 	if err := os.WriteFile(hp, h, 0o644); err != nil {
 		return "", err
 	}
-	if err := os.WriteFile(filepath.Join(dir, "summary.md"), []byte(s.Markdown()), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "summary.md"), []byte(s.Markdown(dir, "")), 0o644); err != nil {
 		return "", err
 	}
 	if noPDF {

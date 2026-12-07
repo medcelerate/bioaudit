@@ -64,10 +64,10 @@ tests:
       - {type: pvalue_calibration, output: results, column: pvalue}
   - name: outliers-8v8
     description: >-
-      Single-sample outliers (20–60× spikes) in 150 genes with 8 replicates per group:
-      the situation in which DESeq2's Cook's replacement and lfcShrink disagree.
-      limma-voom has no outlier replacement; its fold changes must keep the truth's sign
-      and its FDR must stay controlled.
+      Single-sample outliers (20–60× spikes) in 150 genes, 8 replicates per group: the
+      data on which DESeq2's Cook's replacement and lfcShrink disagree. limma-voom has no
+      outlier replacement; the checks separate the FDR over all genes, the FDR over
+      genes without an outlier, and calls on null genes whose only signal is the spike.
     generator: counts.negbinom
     params: {genes: 1500, samples_per_group: 8, de_fraction: 0.2, lfc_sd: 1.5, spikes: 150, spike_fold_min: 20, spike_fold_max: 60}
     seeds: [1]

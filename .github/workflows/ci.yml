@@ -374,6 +374,8 @@ jobs:
     needs: [audit-host-tools, audit-pydeseq2, audit-deseq2, audit-star, audit-gatk, audit-bioconda]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # publishes the reports to the audit-reports branch (main only)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -388,8 +390,11 @@ jobs:
           merge-multiple: true
       - name: Build the summary (links to every per-version report)
         run: |
-          bin/bioaudit summary --reports collected/reports --out collected/reports/summary --markdown "$GITHUB_STEP_SUMMARY"
-          ls -la collected/reports/summary
+          bin/bioaudit summary --reports collected/reports --out collected/reports/summary \
+            --readme collected/reports/README.md \
+            --link-base "https://github.com/${{ github.repository }}/blob/audit-reports" \
+            --markdown "$GITHUB_STEP_SUMMARY"
+          cat collected/reports/summary/summary.md
       - uses: actions/upload-artifact@v4
         with:
           name: bioaudit-summary
@@ -399,3 +404,17 @@ jobs:
             collected/reports/*/*/report.html
             collected/reports/*/*/result.json
           retention-days: 90
+      - name: Publish to the audit-reports branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd collected/reports
+          find . -name '*.sarif' -delete
+          git init -q -b audit-reports
+          git config user.name "bioaudit CI"
+          git config user.email "bioaudit-ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Audit reports for ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" audit-reports
+          echo "Published: https://github.com/${GITHUB_REPOSITORY}/tree/audit-reports" >> "$GITHUB_STEP_SUMMARY"

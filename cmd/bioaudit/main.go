@@ -587,6 +587,8 @@ func cmdSummary(args []string) error {
 	out := fs.String("out", "", "output folder (default: <reports>/summary)")
 	noPDF := fs.Bool("no-pdf", false, "HTML only")
 	md := fs.String("markdown", "", "also append a Markdown summary to this file (e.g. $GITHUB_STEP_SUMMARY)")
+	linkBase := fs.String("link-base", "", "URL under which the reports folder is published; --markdown then links every version to its report")
+	readme := fs.String("readme", "", "also write the Markdown summary to this file, linking reports relative to it (e.g. <reports>/README.md)")
 	parse(fs, args)
 	if *out == "" {
 		*out = filepath.Join(*reports, "summary")
@@ -600,8 +602,13 @@ func cmdSummary(args []string) error {
 		if err != nil {
 			return err
 		}
-		f.WriteString(s.Markdown())
+		f.WriteString(s.Markdown("", *linkBase))
 		f.Close()
+	}
+	if *readme != "" {
+		if err := os.WriteFile(*readme, []byte(s.Markdown(filepath.Dir(*readme), "")), 0o644); err != nil {
+			return err
+		}
 	}
 	p, err := report.WriteSummary(s, *out, *noPDF)
 	if err != nil {

@@ -188,8 +188,10 @@ Exit status: `1` if any run is FAIL/ERROR (XFAIL does not count), `0` otherwise;
 report artifacts of a CI run) into one HTML/PDF: a tools × versions matrix, then
 every check that did not pass with the scenario that triggers it, what was observed,
 which versions are affected and the version where it was introduced. CI builds it in
-the final job and uploads it as the **`bioaudit-summary`** artifact, next to every
-per-version PDF.
+the final job, uploads it as the **`bioaudit-summary`** artifact next to every
+per-version PDF, and on `main` publishes everything to the
+[**`audit-reports`** branch](https://github.com/medcelerate/bioaudit/tree/audit-reports)
+(its README is the summary, linking each version's report).
 
 ## Project status
 
