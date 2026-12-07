@@ -1,0 +1,78 @@
+# Data-provenance rules: one computation mixing two versions of the same data.
+# Motivated by the DESeq2/PyDESeq2 lfcShrink bug (Zenodo 10.5281/zenodo.24589134):
+# after Cook's-distance outlier replacement, shrinkage refits on the ORIGINAL
+# counts while dispersions and Wald p-values come from the REPLACED-count fit.
+rules:
+  - id: BIO-PROV-001
+    title: Refit on raw counts in a module that also works with outlier-replaced counts
+    severity: high
+    languages: [python]
+    scope: function
+    file_has: ['counts_to_refit|replace_?counts|replaceCounts|\breplaced\b']
+    function_named: '(?i)shrink|wald|lrt|contrast|summary|results|refit|test'
+    function_has: ['counts\s*=\s*self(\.dds)?\.X\b|\bcounts\s*=\s*\w+\.X\[']
+    function_lacks: ['counts_to_refit|replace_?counts|replaceCounts|\breplaced\b|use_?replaced']
+    message: >-
+      This function fits a model on the raw count matrix (.X) while the same module
+      elsewhere uses outlier-replaced counts. Parameters estimated from the replaced
+      counts (dispersions, size factors, Wald statistics) may be combined here with
+      estimates from the original counts.
+    rationale: >-
+      Mixing count versions breaks the link between the effect estimate and its
+      p-value/standard error. In DESeq2 and PyDESeq2 lfcShrink this produced
+      significant genes whose shrunken log fold change has the opposite sign to the
+      MLE, and intervals with near-zero coverage under single-sample outliers.
+    fix: Use the same (replaced) count matrix that produced the dispersions, or refit everything on the raw counts.
+    references:
+      - https://zenodo.org/records/24589134
+      - https://github.com/thelovelab/DESeq2/issues/136
+    tags: [provenance, rna-seq, deseq2]
+
+  - id: BIO-PROV-002
+    title: Shrinkage/test function refits on counts() without considering replaced counts
+    severity: high
+    languages: [r]
+    scope: function
+    function_named: '(?i)shrink|apeglm|ashr|refit'
+    function_has: ['\bcounts\(\s*(dds|object|obj|x|se)\s*(,\s*normalized\s*=\s*(FALSE|F))?\s*\)']
+    function_lacks: ['replaceCounts|replaced|useReplaced']
+    pattern: '\bcounts\(\s*(dds|object|obj|x|se)\s*(,\s*normalized\s*=\s*(FALSE|F))?\s*\)'
+    message: >-
+      This function reads the original counts with counts(...) and refits a model, but
+      never consults assays(...)[["replaceCounts"]]. If the object went through
+      Cook's-distance outlier replacement, dispersions and p-values come from a
+      different count matrix than the one refitted here.
+    rationale: >-
+      DESeq2's getContrast() was fixed in 2014 to use replaced counts; lfcShrink()
+      kept using counts(dds) for apeglm/normal, flipping the sign of significant
+      genes in real TCGA and published datasets.
+    fix: Use assays(dds)[["replaceCounts"]] when present, or rerun DESeq with minReplicatesForReplace=Inf.
+    references:
+      - https://zenodo.org/records/24589134
+    tags: [provenance, rna-seq, deseq2]
+
+  - id: BIO-PROV-003
+    title: Results re-ordered or subset, then combined by position
+    severity: low
+    languages: [r]
+    scope: function
+    function_has: ['\b(order|sort|merge)\s*\(', 'cbind\s*\(|data\.frame\s*\(']
+    function_lacks: ['match\s*\(|\[\s*rownames\(|identical\s*\(\s*rownames|stopifnot\s*\(\s*(all|identical)']
+    pattern: 'cbind\s*\(|data\.frame\s*\('
+    message: Rows are re-ordered/merged and then glued together by position without an explicit ID match.
+    rationale: Combining tables by position after sorting or merging silently attaches values to the wrong genes or samples.
+    fix: Join by identifier (match()/merge on ID) and assert identical(rownames(a), rownames(b)).
+    tags: [provenance, alignment]
+
+  - id: BIO-PROV-004
+    title: Positional assignment of values computed on a filtered/sorted frame
+    severity: low
+    languages: [python]
+    scope: function
+    function_has: ['\.(sort_values|dropna|query|loc\[[^\]]*\]|iloc\[[^\]]*\])\b', '\.values\b|\.to_numpy\(\)|np\.asarray\(']
+    function_lacks: ['\.reindex\(|\.join\(|\.merge\(|assert .*index|\.index\.equals']
+    pattern: '\.values\b|\.to_numpy\(\)'
+    message: Values are extracted with .values/.to_numpy() in a function that also filters or sorts frames; index alignment is lost.
+    rationale: Dropping the pandas index and re-attaching arrays by position mislabels rows when the other frame has a different order.
+    fix: Keep pandas objects aligned by index (join/reindex) or assert the indices are equal before using raw arrays.
+    tags: [provenance, alignment]

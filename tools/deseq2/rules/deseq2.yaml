@@ -1,0 +1,14 @@
+# Tool-specific rules: loaded automatically for tools/deseq2 only.
+rules:
+  - id: DESEQ2-001
+    title: Replaced-count shrinkage is opt-in (useReplaced defaults to FALSE)
+    severity: medium
+    languages: [r]
+    pattern: 'useReplaced\s*=\s*FALSE'
+    message: >-
+      lfcShrink() still defaults to fitting apeglm/normal shrinkage on the original counts
+      while p-values come from the outlier-replaced fit; the consistent behaviour must be
+      requested with useReplaced=TRUE.
+    rationale: Most users run the default; a warning alone does not change published results.
+    references: [https://zenodo.org/records/24589134]
+    tags: [provenance, defaults]

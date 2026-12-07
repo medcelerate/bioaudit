@@ -1,0 +1,34 @@
+name: naive-lfc
+title: Naive log fold change (test fixture)
+language: awk
+versions:
+  default: "2.0"
+  matrix: ["1.0", "2.0"]
+environment: {kind: host}
+source: {path: "."}
+command: "awk -f {{.ToolDir}}/v{{.Version}}.awk {{.In.metadata}} {{.In.counts}} > {{.Out.results}}"
+timeout: 1m
+inputs: [{name: counts}, {name: metadata}]
+outputs:
+  - {name: results, file: results.tsv, key: gene, swing: {significant: "abs(log2fc) > 1"}}
+metrics:
+  - {name: n_large, output: results, stat: count, where: "abs(log2fc) > 1"}
+tests:
+  - name: effects
+    generator: counts.negbinom
+    params: {genes: 400, samples_per_group: 4, de_fraction: 0.3, lfc_sd: 2, mean_log: 6}
+    deterministic: true
+    variants:
+      - {name: swapped, transforms: [{type: swap_labels, input: metadata}]}
+    checks:
+      - {type: ids_preserved, output: results}
+      - {type: sign_agreement, id: sign-vs-truth, output: results, column: log2fc, truth: true_log2fc, where: "abs(truth.true_log2fc) > 1.5", max_rate: 0.05}
+      - {type: metamorphic, variant: swapped, output: results, column: log2fc, relation: negate}
+  - name: bad-input
+    generator: counts.negbinom
+    params: {genes: 50}
+    transforms: [{type: inject_values, input: counts, value: "abc", count: 3}]
+    expect: {exit: nonzero, on_unexpected: warn}
+userdata:
+  checks:
+    - {type: no_missing, output: results}

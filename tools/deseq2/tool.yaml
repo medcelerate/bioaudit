@@ -1,0 +1,161 @@
+# DESeq2 (Bioconductor) - the package whose lfcShrink() Cook's-replacement
+# mismatch motivated bioaudit (https://zenodo.org/records/24589134).
+# Each version runs in the matching official Bioconductor Docker image; DESeq2
+# and apeglm are installed once per image (cached as bioaudit/deseq2:<version>-*).
+name: deseq2
+title: DESeq2 (Wald test + apeglm lfcShrink)
+description: >-
+  Differential expression with DESeq2 including Cook's outlier replacement and
+  apeglm log fold change shrinkage.
+homepage: https://bioconductor.org/packages/DESeq2
+language: r
+tags: [rna-seq, differential-expression, bioconductor]
+
+versions:
+  default: "1.50"
+  matrix: ["1.50", "1.54", "1.55"]
+  # DESeq2 version -> Bioconductor release (docker tag and git branch)
+  vars:
+    "1.50": {bioc: RELEASE_3_22}
+    "1.54": {bioc: RELEASE_3_24}
+    "1.55": {bioc: devel}
+  detect:
+    command: "Rscript -e 'cat(as.character(packageVersion(\"DESeq2\")))'"
+    regex: '([0-9]+\.[0-9]+\.[0-9]+)'
+
+environment:
+  kind: docker
+  image: "bioconductor/bioconductor_docker:{{.Vars.bioc}}"
+  setup:
+    - Rscript -e 'BiocManager::install(c("DESeq2", "apeglm"), ask = FALSE, update = FALSE)'
+    - Rscript -e 'library(DESeq2); library(apeglm)'
+
+source:
+  git: https://git.bioconductor.org/packages/DESeq2
+  ref: "{{.Vars.bioc}}"
+  include: ["R/**"]
+static:
+  fail_on: none
+
+command: "Rscript {{.ToolDir}}/wrapper.R --counts {{.In.counts}} --metadata {{.In.metadata}} --out {{.Out.results}}"
+timeout: 20m
+
+inputs:
+  - name: counts
+    format: counts-matrix
+  - name: metadata
+    format: sample-sheet
+outputs:
+  - name: results
+    file: results.tsv
+    format: tsv
+    key: gene
+    swing:
+      columns: [log2FoldChange, log2FoldChange_shrunk, padj]
+      significant: "padj < 0.05"
+
+metrics:
+  - name: n_significant
+    output: results
+    stat: count
+    where: "padj < 0.05"
+  - name: n_replaced
+    output: results
+    stat: count
+    where: "replaced == 1"
+  - name: shrink_sign_flips
+    output: results
+    stat: count
+    where: "padj < 0.05 and log2FoldChange * log2FoldChange_shrunk < 0"
+
+tests:
+  - name: clean-4v4
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 4, de_fraction: 0.15, lfc_sd: 1.5}
+    seeds: [11]
+    checks:
+      - type: ids_preserved
+        output: results
+      - type: correlation
+        output: results
+        column: log2FoldChange
+        truth: true_log2fc
+        where: "truth.is_de == 1 and baseMean > 10"
+        min: 0.85
+      - type: fdr
+        output: results
+        called: "padj < 0.05"
+        max_fdr: 0.1
+      - type: pvalue_calibration
+        output: results
+        column: pvalue
+      - type: swing
+        id: shrink-sign-vs-mle
+        output: results
+        a: log2FoldChange
+        b: log2FoldChange_shrunk
+        significant: "padj < 0.05"
+        max_flips: 0
+
+  - name: spike-8v8
+    description: Single-sample outliers with 8 replicates per group (Cook's replacement active).
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 8, de_fraction: 0.2, lfc_sd: 1.5, spikes: 150}
+    seeds: [1]
+    checks:
+      - type: scalar
+        id: cooks-refit-happened
+        metric: n_replaced
+        min: 1
+      - type: swing
+        id: shrink-sign-vs-mle
+        output: results
+        a: log2FoldChange
+        b: log2FoldChange_shrunk
+        significant: "padj < 0.05"
+        max_flips: 0
+      - type: sign_agreement
+        id: shrunk-sign-vs-truth
+        output: results
+        column: log2FoldChange_shrunk
+        truth: true_log2fc
+        where: "padj < 0.05"
+        min_effect: 0.5
+        max_flips: 0
+      - type: expression
+        id: shrinkage-never-inflates
+        output: results
+        assert: "abs(log2FoldChange_shrunk) <= abs(log2FoldChange) + 0.25"
+      - type: swing
+        id: replaced-shrink-sign-vs-mle
+        description: With useReplaced=TRUE (versions that support it) shrinkage must agree with the MLE.
+        output: results
+        a: log2FoldChange
+        b: log2FoldChange_shrunk_replaced
+        significant: "padj < 0.05"
+        max_flips: 0
+
+  - name: reject-non-integer-counts
+    generator: counts.negbinom
+    params: {genes: 200, samples_per_group: 3}
+    transforms: [{type: inject_values, input: counts, value: "12.5", count: 5}]
+    expect: {exit: nonzero}
+
+userdata:
+  checks:
+    - type: swing
+      id: shrink-sign-vs-mle
+      output: results
+      a: log2FoldChange
+      b: log2FoldChange_shrunk
+      significant: "padj < 0.05"
+      max_flips: 0
+
+known_issues:
+  - id: COOKS-LFCSHRINK
+    title: Default lfcShrink (apeglm/normal) fits original counts while p-values come from Cook's-replaced counts
+    url: https://github.com/thelovelab/DESeq2/issues/136
+    checks:
+      - "spike-8v8/shrink-sign-vs-mle"
+      - "spike-8v8/shrunk-sign-vs-truth"
+      - "spike-8v8/shrinkage-never-inflates"

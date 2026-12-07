@@ -1,0 +1,102 @@
+# bedtools merge: combine overlapping and book-ended intervals.
+name: bedtools-merge
+title: bedtools merge
+description: Merges overlapping or book-ended BED intervals into single intervals.
+homepage: https://github.com/arq5x/bedtools2
+language: cpp
+tags: [intervals, genomics]
+
+# Uses the bedtools installed on the machine (e.g. apt install bedtools);
+# the version is detected and recorded in lineage.
+versions:
+  detect:
+    command: bedtools --version
+    regex: 'v([0-9][0-9.]*)'
+environment:
+  kind: host
+  check: bedtools --version
+
+source:
+  git: https://github.com/arq5x/bedtools2
+  ref: "v{{.Version}}"
+  include: ["src/**"]
+static:
+  fail_on: none
+  disable: [GEN-001]      # bedtools converts coordinates by design; too noisy
+
+command: "bedtools merge -i {{.In.intervals}} > {{.Out.merged}}"
+timeout: 5m
+
+inputs:
+  - name: intervals
+    format: bed
+outputs:
+  - name: merged
+    file: merged.bed
+    format: bed
+    columns: [chrom, start, end]
+    key: id
+
+metrics:
+  - name: merged_count
+    output: merged
+    stat: count
+  - name: merged_bp
+    output: merged
+    column: length
+    stat: sum
+
+tests:
+  - name: overlapping
+    description: 3000 random intervals with many overlaps on three chromosomes.
+    generator: bed.intervals
+    params: {n: 3000, chroms: 3, chrom_length: 1000000, len_min: 50, len_max: 5000}
+    seeds: [1, 2]
+    deterministic: true
+    checks:
+      - type: row_count
+        output: merged
+        equals_truth: merged_count
+      - type: ids_preserved
+        id: exact-merged-intervals
+        description: Every merged interval matches the independently computed truth exactly.
+        output: merged
+        column: id
+      - type: scalar
+        id: total-bp
+        metric: merged_bp
+        equals_truth: merged_bp
+      - type: expression
+        output: merged
+        assert: "end > start"
+  - name: bookended
+    description: 40% of intervals start exactly where another ends; bedtools merges book-ended features by default.
+    generator: bed.intervals
+    params: {n: 2000, bookended_fraction: 0.4}
+    checks:
+      - type: row_count
+        output: merged
+        equals_truth: merged_count
+      - type: ids_preserved
+        id: exact-merged-intervals
+        output: merged
+        column: id
+  - name: ensembl-chrom-names
+    description: Chromosomes named 1, 2, 3 (no "chr" prefix).
+    generator: bed.intervals
+    params: {n: 1000, chr_prefix: ""}
+    checks:
+      - type: ids_preserved
+        id: exact-merged-intervals
+        output: merged
+        column: id
+  - name: unsorted-input
+    description: bedtools merge requires sorted input; unsorted input must be rejected, never silently mis-merged.
+    generator: bed.intervals
+    params: {n: 500, sorted: false}
+    expect: {exit: nonzero}
+    checks:
+      - type: ids_preserved
+        id: exact-merged-intervals
+        output: merged
+        column: id

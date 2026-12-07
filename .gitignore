@@ -1,0 +1,11 @@
+/bin/
+/.bioaudit/
+/reports/
+summary.json
+# lineage snapshots can be large; commit runs.jsonl (and snapshots if you want cross-machine baselines)
+tools/*/lineage/snapshots/
+# user datasets stay local unless added explicitly
+tools/*/userdata/*
+!tools/*/userdata/README.md
+!tools/*/userdata/example-*/
+internal/app/testdata/tools/*/lineage/

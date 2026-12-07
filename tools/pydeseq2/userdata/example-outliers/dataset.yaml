@@ -1,0 +1,4 @@
+name: example-outliers
+description: >-
+  Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with
+  your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.

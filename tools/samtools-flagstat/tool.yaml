@@ -1,0 +1,91 @@
+# samtools flagstat: counts alignment records by SAM flag.
+name: samtools-flagstat
+title: samtools flagstat
+description: Summary counts of a SAM/BAM file by flag (mapped, paired, duplicates, ...).
+homepage: https://github.com/samtools/samtools
+language: c
+tags: [alignment, qc]
+
+versions:
+  detect:
+    command: samtools --version
+    regex: 'samtools ([0-9][0-9.]*)'
+environment:
+  kind: host
+  check: samtools --version
+
+source:
+  git: https://github.com/samtools/samtools
+  ref: "{{.Version}}"
+  include: ["*.c", "*.h"]
+static:
+  fail_on: none
+
+command: "samtools flagstat {{.In.alignments}}"
+timeout: 5m
+
+inputs:
+  - name: alignments
+    format: sam
+outputs:
+  - name: stats
+    stdout: true
+    format: text
+    # each line looks like "1234 + 0 mapped (95.00% : N/A)"
+    extract:
+      total: '^(\d+) \+ \d+ in total'
+      primary: '^(\d+) \+ \d+ primary$'
+      secondary: '^(\d+) \+ \d+ secondary'
+      supplementary: '^(\d+) \+ \d+ supplementary'
+      duplicates: '^(\d+) \+ \d+ duplicates$'
+      mapped: '^(\d+) \+ \d+ mapped \('
+      paired: '^(\d+) \+ \d+ paired in sequencing'
+      read1: '^(\d+) \+ \d+ read1'
+      read2: '^(\d+) \+ \d+ read2'
+      properly_paired: '^(\d+) \+ \d+ properly paired'
+      with_mate_mapped: '^(\d+) \+ \d+ with itself and mate mapped'
+      singletons: '^(\d+) \+ \d+ singletons'
+      mate_diff_chr: '^(\d+) \+ \d+ with mate mapped to a different chr$'
+
+metrics:
+  - name: total
+    output: stats
+    column: total
+    stat: value
+
+tests:
+  - name: paired-reads
+    description: 2000 read pairs with unmapped mates, duplicates, secondary and supplementary records.
+    generator: sam.alignments
+    params: {pairs: 2000}
+    seeds: [1, 7]
+    checks:
+      - {type: scalar, id: total, output: stats, column: total, equals_truth: total}
+      - {type: scalar, id: primary, output: stats, column: primary, equals_truth: primary}
+      - {type: scalar, id: secondary, output: stats, column: secondary, equals_truth: secondary}
+      - {type: scalar, id: supplementary, output: stats, column: supplementary, equals_truth: supplementary}
+      - {type: scalar, id: duplicates, output: stats, column: duplicates, equals_truth: duplicates}
+      - {type: scalar, id: mapped, output: stats, column: mapped, equals_truth: mapped}
+      - {type: scalar, id: paired, output: stats, column: paired, equals_truth: paired}
+      - {type: scalar, id: read1, output: stats, column: read1, equals_truth: read1}
+      - {type: scalar, id: read2, output: stats, column: read2, equals_truth: read2}
+      - {type: scalar, id: properly-paired, output: stats, column: properly_paired, equals_truth: properly_paired}
+      - {type: scalar, id: with-mate-mapped, output: stats, column: with_mate_mapped, equals_truth: with_mate_mapped}
+      - {type: scalar, id: singletons, output: stats, column: singletons, equals_truth: singletons}
+      - {type: scalar, id: mate-different-chr, output: stats, column: mate_diff_chr, equals_truth: mate_diff_chr}
+  - name: messy-library
+    description: Very high duplicate and unmapped rates.
+    generator: sam.alignments
+    params: {pairs: 1500, duplicate_fraction: 0.45, unmapped_fraction: 0.25, secondary: 300, supplementary: 120}
+    checks:
+      - {type: scalar, id: total, output: stats, column: total, equals_truth: total}
+      - {type: scalar, id: duplicates, output: stats, column: duplicates, equals_truth: duplicates}
+      - {type: scalar, id: mapped, output: stats, column: mapped, equals_truth: mapped}
+      - {type: scalar, id: singletons, output: stats, column: singletons, equals_truth: singletons}
+      - {type: scalar, id: properly-paired, output: stats, column: properly_paired, equals_truth: properly_paired}
+  - name: truncated-file
+    description: A SAM file cut off mid-record must make samtools fail, not report partial counts as success.
+    generator: sam.alignments
+    params: {pairs: 500}
+    transforms: [{type: truncate, input: alignments, keep_fraction: 0.6}]
+    expect: {exit: nonzero, on_unexpected: warn}

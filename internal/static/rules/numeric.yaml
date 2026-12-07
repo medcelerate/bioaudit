@@ -1,0 +1,94 @@
+# Numeric and statistical pitfalls that silently change results.
+rules:
+  - id: NUM-001
+    title: Comparison with NaN/NA is always false
+    severity: high
+    languages: [python]
+    pattern: '[!=]=\s*(np\.|numpy\.|math\.)?(nan|NaN|NAN)\b|\b(np\.|math\.)?nan\s*[!=]='
+    message: x == nan is always False (and x != nan always True).
+    rationale: NaN is not equal to anything, including itself; missing values pass through filters unnoticed.
+    fix: Use np.isnan(x) / pd.isna(x).
+    tags: [missing-values]
+
+  - id: NUM-002
+    title: Comparison with NA yields NA in R
+    severity: high
+    languages: [r]
+    pattern: '[!=]=\s*NA\b|\bNA\s*[!=]='
+    unless: 'NA_(character|integer|real)_'
+    message: x == NA is NA, so if()/which() silently drop or error on these rows.
+    fix: Use is.na(x).
+    tags: [missing-values]
+
+  - id: NUM-003
+    title: numpy std/var defaults to the population formula (ddof=0)
+    severity: medium
+    languages: [python]
+    pattern: '\b(np|numpy)\.(nan)?(std|var)\('
+    unless: 'ddof\s*='
+    message: numpy uses ddof=0 (divide by n) while R, pandas and most statistics use n-1.
+    rationale: With few replicates (n=3) the variance is underestimated by a third, inflating t/z statistics.
+    fix: Pass ddof=1 for sample statistics (or ddof=0 deliberately, with a comment).
+    tags: [statistics]
+
+  - id: NUM-004
+    title: Logarithm of a value that can be zero (no pseudocount)
+    severity: low
+    languages: [python, r]
+    pattern: '\b(np\.|numpy\.|math\.)?log(2|10)?\(\s*[\w.\[\]"'']*(count|cnt|expr|tpm|cpm|fpkm|reads|depth|abund)[\w.\[\]"'']*\s*\)'
+    unless: '\+|log1p|pseudo|clip|maximum|pmax'
+    message: Log of counts/expression without a pseudocount gives -Inf for zeros.
+    rationale: -Inf values propagate into means, regressions and plots, or get dropped silently by NaN-aware code.
+    fix: Use log(x + pseudocount) / log1p, and document the pseudocount.
+    tags: [numerics]
+
+  - id: NUM-005
+    title: Many hypothesis tests without multiple-testing correction
+    severity: medium
+    languages: [python]
+    scope: file
+    file_has: ['\b(ttest_ind|ttest_rel|mannwhitneyu|wilcoxon|fisher_exact|chi2_contingency|ranksums|kruskal)\(', '\bfor\b|\.apply\(|\bmap\(']
+    file_lacks: ['multipletests|fdrcorrection|false_discovery_control|benjamini|bonferroni|qvalue|\bbh\b|p_adjust|padj']
+    message: Statistical tests run in a loop but no FDR/FWER correction appears in this file.
+    fix: Adjust with statsmodels.stats.multitest.multipletests(..., method="fdr_bh") or scipy.stats.false_discovery_control.
+    tags: [statistics, multiple-testing]
+
+  - id: NUM-006
+    title: Many hypothesis tests without p.adjust()
+    severity: medium
+    languages: [r]
+    scope: file
+    file_has: ['\b(t\.test|wilcox\.test|fisher\.test|chisq\.test|cor\.test|kruskal\.test)\(', '\b(sapply|lapply|vapply|apply|for)\s*\(']
+    file_lacks: ['p\.adjust|qvalue|padj|fdrtool|BH\b']
+    message: Tests are applied repeatedly but p.adjust() is never called in this file.
+    fix: p.adjust(p, method = "BH").
+    tags: [statistics, multiple-testing]
+
+  - id: NUM-007
+    title: Exact equality test on floating-point values
+    severity: low
+    languages: [python, r, c-family, go, java]
+    pattern: '[^=!<>]==\s*-?\d+\.\d+\b|\b\d+\.\d+\s*==[^=]'
+    unless: '== *0\.0\b.*(int|len|size)'
+    message: Floating-point results rarely compare exactly equal.
+    fix: Compare with a tolerance (abs(a - b) < eps, all.equal(), np.isclose()).
+    tags: [numerics]
+
+  - id: NUM-008
+    title: Correlation without handling missing values (R)
+    severity: low
+    languages: [r]
+    pattern: '\bcor\(\s*[^)]*\)'
+    unless: 'use\s*='
+    message: cor() returns NA if any value is missing unless use= is set.
+    fix: cor(x, y, use = "pairwise.complete.obs") or handle NAs explicitly.
+    tags: [missing-values, statistics]
+
+  - id: NUM-009
+    title: Integer division where a fraction is intended (C/C++)
+    severity: medium
+    languages: [c-family, java]
+    pattern: '\(\s*(double|float)\s*\)\s*\(\s*\w+\s*/\s*\w+\s*\)'
+    message: The cast happens after integer division, so the fraction is truncated (e.g. (double)(3/4) == 0.0).
+    fix: Cast an operand first: (double)a / b.
+    tags: [numerics]

@@ -1,0 +1,339 @@
+# PyDESeq2: Python re-implementation of DESeq2 differential expression.
+# This audit reproduces the Cook's-replacement / lfcShrink count-provenance
+# bug described in https://zenodo.org/records/24589134 with mock data.
+name: pydeseq2
+title: PyDESeq2 (Wald test + apeGLM LFC shrinkage)
+description: >-
+  Differential expression with PyDESeq2: size factors, dispersion shrinkage, Wald tests,
+  Cook's-distance outlier refitting and apeGLM log fold change shrinkage.
+homepage: https://github.com/owkin/PyDESeq2
+language: python
+tags: [rna-seq, differential-expression, deseq2]
+
+versions:
+  default: "0.7.0"
+  matrix: ["0.4.12", "0.5.4", "0.6.0", "0.7.0"]
+  # Old releases have no upper bounds on their dependencies; with today's
+  # anndata/pandas, 0.4.12 crashes (IndexError in fit_genewise_dispersions).
+  # Pin what it was released against so the method itself can be audited.
+  vars:
+    "*": {pins: ""}
+    "0.4.12": {pins: "'anndata==0.10.9' 'pandas<2.3'"}
+
+environment:
+  kind: setup
+  setup:
+    - python3 -m venv {{.EnvDir}}
+    - "{{.EnvDir}}/bin/pip install --quiet --disable-pip-version-check pydeseq2=={{.Version}} {{.Vars.pins}}"
+  check: "{{.EnvDir}}/bin/python -c 'import pydeseq2.dds, pydeseq2.ds'"
+
+# Static analysis runs on exactly the code that was installed for each version.
+source:
+  path: "{{.EnvDir}}/lib/python3*/site-packages/pydeseq2"
+static:
+  fail_on: none
+  external:
+    - name: ruff
+      command: ruff check --quiet --exit-zero --output-format sarif --select B,E9,F63,F7,F82,PLE --output-file {{.OutFile}} {{.SourceDir}}
+      optional: true
+
+command: "{{.EnvDir}}/bin/python {{.ToolDir}}/wrapper.py --counts {{.In.counts}} --metadata {{.In.metadata}} --out {{.Out.results}}"
+timeout: 15m
+
+inputs:
+  - name: counts
+    format: counts-matrix
+    description: genes x samples integer counts, first column = gene id
+  - name: metadata
+    format: sample-sheet
+    description: sample id + condition column
+
+outputs:
+  - name: results
+    file: results.tsv
+    format: tsv
+    key: gene
+    swing:
+      columns: [log2FoldChange, log2FoldChange_shrunk, pvalue, padj]
+      significant: "padj < 0.05"
+
+metrics:
+  - name: n_significant
+    output: results
+    stat: count
+    where: "padj < 0.05"
+  - name: n_replaced
+    output: results
+    stat: count
+    where: "replaced == 1"
+  - name: shrink_sign_flips
+    output: results
+    stat: count
+    where: "padj < 0.05 and log2FoldChange * log2FoldChange_shrunk < 0"
+  - name: median_abs_lfc_shrunk
+    output: results
+    column: log2FoldChange_shrunk
+    stat: median_abs
+
+tests:
+  - name: clean-4v4
+    description: >-
+      Well-behaved data, 4 vs 4 (below the 7-replicate threshold, so no Cook's
+      replacement). Estimates must track the planted truth, p-values must be
+      calibrated and the run must be reproducible.
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 4, de_fraction: 0.15, lfc_sd: 1.5}
+    seeds: [11]
+    deterministic: true
+    checks:
+      - type: ids_preserved
+        output: results
+      - type: range
+        output: results
+        column: pvalue
+        min: 0
+        max: 1
+      - type: no_missing
+        output: results
+        columns: [log2FoldChange, log2FoldChange_shrunk, lfcSE]
+      - type: correlation
+        output: results
+        column: log2FoldChange
+        truth: true_log2fc
+        where: "truth.is_de == 1 and baseMean > 10"
+        min: 0.85
+      - type: sign_agreement
+        id: mle-sign-vs-truth
+        output: results
+        column: log2FoldChange
+        truth: true_log2fc
+        where: "padj < 0.05"
+        min_effect: 0.5
+        max_rate: 0.01
+      - type: fdr
+        output: results
+        called: "padj < 0.05"
+        max_fdr: 0.1
+        min_power: 0.3
+      - type: pvalue_calibration
+        output: results
+        column: pvalue
+      - type: interval_coverage
+        id: mle-ci-coverage
+        output: results
+        estimate: log2FoldChange
+        se: lfcSE
+        truth: true_log2fc
+        where: "baseMean > 20"
+        min_coverage: 0.85
+      - type: swing
+        id: shrink-sign-vs-mle
+        output: results
+        a: log2FoldChange
+        b: log2FoldChange_shrunk
+        significant: "padj < 0.05"
+        max_flips: 0
+      - type: expression
+        id: shrinkage-never-inflates
+        description: Shrinkage pulls estimates toward zero; it must never make |LFC| much larger than the MLE.
+        output: results
+        assert: "abs(log2FoldChange_shrunk) <= abs(log2FoldChange) + 0.25"
+
+  - name: spike-8v8
+    description: >-
+      8 vs 8 with single-sample outlier spikes in 150 genes. With >= 7 replicates
+      PyDESeq2 replaces Cook's outliers and refits, so dispersions and Wald p-values
+      come from replaced counts. Shrinkage must still agree in sign with the MLE
+      and with the truth.
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 8, de_fraction: 0.2, lfc_sd: 1.5, spikes: 150, spike_fold_min: 20, spike_fold_max: 60}
+    seeds: [1]
+    checks:
+      - type: ids_preserved
+        output: results
+      - type: scalar
+        id: cooks-refit-happened
+        metric: n_replaced
+        min: 1
+        description: Precondition - outliers were actually replaced (otherwise the scenario was not exercised).
+      - type: sign_agreement
+        id: mle-sign-vs-truth
+        output: results
+        column: log2FoldChange
+        truth: true_log2fc
+        where: "padj < 0.05"
+        min_effect: 0.5
+        max_rate: 0.02
+      - type: swing
+        id: shrink-sign-vs-mle
+        output: results
+        a: log2FoldChange
+        b: log2FoldChange_shrunk
+        significant: "padj < 0.05"
+        max_flips: 0
+      - type: sign_agreement
+        id: shrunk-sign-vs-truth
+        output: results
+        column: log2FoldChange_shrunk
+        truth: true_log2fc
+        where: "padj < 0.05"
+        min_effect: 0.5
+        max_flips: 0
+      - type: interval_coverage
+        id: shrunk-ci-coverage-outlier-genes
+        output: results
+        estimate: log2FoldChange_shrunk
+        se: lfcSE_shrunk
+        truth: true_log2fc
+        where: "truth.spiked == 1 and padj < 0.05"
+        min_coverage: 0.8
+        on_fail: warn
+      - type: pydeseq2.flip_enrichment
+        id: flips-enriched-in-outlier-genes
+        output: results
+      - type: expression
+        id: shrinkage-never-inflates
+        output: results
+        assert: "abs(log2FoldChange_shrunk) <= abs(log2FoldChange) + 0.25"
+
+  - name: spike-4v4-control
+    description: >-
+      Same outliers but only 4 vs 4: no Cook's replacement happens, so shrinkage
+      and testing use the same counts. Control showing the failure is specific to
+      the refit path.
+    generator: counts.negbinom
+    params: {genes: 1500, samples_per_group: 4, de_fraction: 0.2, lfc_sd: 1.5, spikes: 150, spike_fold_min: 20, spike_fold_max: 60}
+    seeds: [1]
+    checks:
+      - type: scalar
+        id: no-refit-expected
+        metric: n_replaced
+        max: 0
+      - type: swing
+        id: shrink-sign-vs-mle
+        output: results
+        a: log2FoldChange
+        b: log2FoldChange_shrunk
+        significant: "padj < 0.05"
+        max_flips: 0
+      - type: expression
+        id: shrinkage-never-inflates
+        output: results
+        assert: "abs(log2FoldChange_shrunk) <= abs(log2FoldChange) + 0.25"
+
+  - name: invariances
+    description: >-
+      Metamorphic tests without any ground truth: reordering genes or samples must
+      not change results, and swapping the group labels must negate fold changes.
+    generator: counts.negbinom
+    params: {genes: 800, samples_per_group: 3, de_fraction: 0.15}
+    seeds: [5]
+    variants:
+      - name: genes-shuffled
+        transforms: [{type: permute_rows, input: counts}]
+      - name: samples-shuffled
+        transforms: [{type: permute_columns, input: counts}]
+      - name: groups-swapped
+        transforms: [{type: swap_labels, input: metadata, column: condition, a: A, b: B}]
+    checks:
+      - type: metamorphic
+        variant: genes-shuffled
+        output: results
+        column: log2FoldChange
+        relation: equal
+        abs_tol: 1e-6
+        rel_tol: 1e-6
+      - type: metamorphic
+        variant: samples-shuffled
+        output: results
+        column: padj
+        relation: equal
+        abs_tol: 1e-6
+        rel_tol: 1e-4
+      - type: metamorphic
+        variant: groups-swapped
+        output: results
+        column: log2FoldChange
+        relation: negate
+        abs_tol: 1e-3
+        rel_tol: 1e-3
+      - type: metamorphic
+        id: shrunk-negates-when-groups-swapped
+        variant: groups-swapped
+        output: results
+        column: log2FoldChange_shrunk
+        relation: negate
+        abs_tol: 0.01
+        rel_tol: 0.01
+        on_fail: warn
+
+  - name: excel-trap-gene-names
+    description: Gene symbols that spreadsheets turn into dates (SEPT2, MARCH1, ...) must come out unchanged.
+    generator: counts.negbinom
+    params: {genes: 300, samples_per_group: 3, gene_ids: excel_traps}
+    checks:
+      - type: ids_preserved
+        output: results
+
+  - name: reject-non-integer-counts
+    description: DESeq2 models integer counts; fractional values (e.g. TPMs or estimated counts) must be rejected, not silently used.
+    generator: counts.negbinom
+    params: {genes: 200, samples_per_group: 3}
+    transforms: [{type: inject_values, input: counts, value: "12.5", count: 5}]
+    expect: {exit: nonzero}
+
+  - name: reject-negative-counts
+    generator: counts.negbinom
+    params: {genes: 200, samples_per_group: 3}
+    transforms: [{type: inject_values, input: counts, value: "-3", count: 3}]
+    expect: {exit: nonzero}
+
+# Oracle-free checks for your own data (tools/pydeseq2/userdata/<dataset>/).
+userdata:
+  checks:
+    - type: range
+      output: results
+      column: padj
+      min: 0
+      max: 1
+    - type: swing
+      id: shrink-sign-vs-mle
+      description: Significant genes whose shrunken LFC has the opposite sign to the MLE (the Cook's/lfcShrink signature).
+      output: results
+      a: log2FoldChange
+      b: log2FoldChange_shrunk
+      significant: "padj < 0.05"
+      max_flips: 0
+    - type: pydeseq2.flip_enrichment
+      output: results
+      outlier: "replaced == 1"
+    - type: expression
+      id: shrinkage-never-inflates
+      output: results
+      assert: "abs(log2FoldChange_shrunk) <= abs(log2FoldChange) + 0.25"
+  variants:
+    - name: groups-swapped
+      transforms: [{type: swap_labels, input: metadata, column: condition, a: A, b: B}]
+
+known_issues:
+  - id: COOKS-LFCSHRINK
+    title: lfc_shrink refits on raw counts while dispersions/p-values come from Cook's-replaced counts
+    url: https://zenodo.org/records/24589134
+    checks:
+      - "spike-8v8/shrink-sign-vs-mle"
+      - "spike-8v8/shrunk-sign-vs-truth"
+      - "spike-8v8/flips-enriched-in-outlier-genes"
+      - "spike-8v8/shrunk-ci-coverage-outlier-genes"
+      - "spike-8v8/shrinkage-never-inflates"
+    notes: Reported upstream for DESeq2 (thelovelab/DESeq2#136); PyDESeq2 inherits the same structure.
+  - id: COOKS-LFCSHRINK-EXAMPLE-DATA
+    title: The bundled example dataset is built to show the Cook's/lfcShrink signature (your own datasets are not covered by this entry)
+    checks:
+      - "userdata:example-outliers/shrink-sign-vs-mle"
+      - "userdata:example-outliers/pydeseq2.flip_enrichment"
+      - "userdata:example-outliers/shrinkage-never-inflates"
+  - id: OLD-SHRINK-INFLATION
+    title: PyDESeq2 0.4.x apeGLM shrinkage can inflate outlier-driven LFCs even without Cook's refitting (e.g. MLE 0.21 -> shrunk 1.31)
+    versions: ["0.4.12"]
+    checks:
+      - "spike-4v4-control/shrinkage-never-inflates"

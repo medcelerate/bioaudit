@@ -1,0 +1,179 @@
+# Language-specific traps that commonly corrupt bioinformatics results.
+rules:
+  # ---------------- R ----------------
+  - id: R-001
+    title: 1:length()/1:nrow() loop breaks on empty input
+    severity: medium
+    languages: [r]
+    pattern: '\b1\s*:\s*(length|nrow|ncol|NROW|NCOL)\s*\('
+    message: 1:length(x) is c(1, 0) when x is empty, so the loop runs twice on non-existent elements.
+    fix: Use seq_along(x) / seq_len(nrow(x)).
+    tags: [r, edge-case]
+
+  - id: R-002
+    title: T/F used instead of TRUE/FALSE
+    severity: low
+    languages: [r]
+    pattern: '(=|,|\()\s*(T|F)\s*(\)|,|$)'
+    message: T and F are ordinary variables and can be reassigned (e.g. T <- 0 for a time variable).
+    fix: Write TRUE and FALSE.
+    tags: [r]
+
+  - id: R-003
+    title: Matrix subset may silently drop to a vector
+    severity: low
+    languages: [r]
+    pattern: '\w+\[\s*[^\[\],]+\s*,\s*\]|\w+\[\s*,\s*[^\[\],]+\s*\]'
+    unless: 'drop\s*=|\[\s*,\s*["''][^"'']+["'']\s*\]|\$|\[\s*["'']'
+    message: Selecting one row/column of a matrix returns a vector unless drop = FALSE.
+    rationale: Code that works with 2+ samples breaks or mis-aligns with a single sample/gene.
+    fix: Add drop = FALSE, e.g. m[idx, , drop = FALSE].
+    tags: [r, edge-case]
+
+  - id: R-004
+    title: as.numeric() on a factor returns level codes
+    severity: high
+    languages: [r]
+    pattern: 'as\.(numeric|integer)\(\s*(as\.)?factor\('
+    message: as.numeric(factor(x)) returns the internal level codes, not the values.
+    fix: as.numeric(as.character(f)) or as.numeric(levels(f))[f].
+    tags: [r, types]
+
+  - id: R-005
+    title: Error converted to NA/NULL silently
+    severity: medium
+    languages: [r]
+    pattern: 'error\s*=\s*function\s*\(\s*\w*\s*\)\s*(\{\s*)?(return\()?\s*(NA|NULL|NaN|0)\b'
+    message: tryCatch() turns any error into a missing value without a warning.
+    rationale: Failed fits become NA rows that downstream code may drop, biasing results.
+    fix: At least warning(conditionMessage(e)) and count failures.
+    tags: [error-handling]
+
+  - id: R-006
+    title: Warnings suppressed
+    severity: low
+    languages: [r]
+    pattern: '\bsuppressWarnings\s*\(|options\(\s*warn\s*=\s*-1'
+    message: Warnings (non-convergence, coercion to NA) are hidden.
+    tags: [error-handling]
+
+  - id: R-007
+    title: sapply() result type depends on the input
+    severity: info
+    languages: [r]
+    pattern: '\bsapply\s*\('
+    message: sapply() returns a list, vector or matrix depending on the data; empty input gives list().
+    fix: Use vapply() with an explicit FUN.VALUE.
+    tags: [r, types]
+
+  # ---------------- Python ----------------
+  - id: PY-001
+    title: Bare except or exception swallowed
+    severity: medium
+    languages: [python]
+    pattern: '^\s*except\s*:|^\s*except\s+(Base)?Exception(\s+as\s+\w+)?\s*:\s*(pass|continue|return\s+None)?\s*$'
+    message: All errors (including bugs) are caught here.
+    rationale: A crash becomes a silently missing or default value.
+    fix: Catch specific exceptions and log them.
+    tags: [error-handling]
+
+  - id: PY-002
+    title: Warnings globally silenced
+    severity: low
+    languages: [python]
+    pattern: 'warnings\.(filterwarnings|simplefilter)\(\s*["'']ignore'
+    message: Convergence and numerical warnings are hidden from users.
+    tags: [error-handling]
+
+  - id: PY-003
+    title: Mutable default argument
+    severity: medium
+    languages: [python]
+    pattern: 'def\s+\w+\([^)]*=\s*(\[\]|\{\}|set\(\)|dict\(\)|list\(\))'
+    message: The default list/dict is shared between calls; state leaks across runs.
+    fix: Default to None and create the object inside the function.
+    tags: [python]
+
+  - id: PY-004
+    title: Chained assignment on a DataFrame (no effect under copy-on-write)
+    severity: high
+    languages: [python]
+    pattern: '\b\w+\[[^\]]+\]\[[^\]]+\]\s*=[^=]|\.loc\[[^\]]+\]\[[^\]]+\]\s*=[^=]'
+    unless: '\b(np|numpy)\b|\bself\.\w+\[[^\]]+\]\[\d+\]'
+    message: df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.
+    fix: Use df.loc[rows, col] = v.
+    tags: [pandas]
+
+  - id: PY-005
+    title: inplace=True result assigned
+    severity: high
+    languages: [python]
+    pattern: '=\s*[\w.]+\.(\w+)\([^)]*inplace\s*=\s*True'
+    message: Methods called with inplace=True return None, so the variable becomes None.
+    tags: [pandas]
+
+  - id: PY-006
+    title: Identity comparison with a literal
+    severity: medium
+    languages: [python]
+    pattern: '\bis\s+(not\s+)?(-?\d+|["''][^"'']*["''])'
+    message: '`is` compares object identity; small ints/strings may or may not be interned.'
+    fix: Use == / !=.
+    tags: [python]
+
+  - id: PY-007
+    title: Deprecated/removed numpy or pandas API
+    severity: low
+    languages: [python]
+    pattern: '\bnp\.(float|int|bool|object|str)\b[^_\w(]|\bnp\.(float_|NaN|Inf|product|cumproduct|alltrue|sometrue)\b|\.append\(\s*\w+\s*,\s*ignore_index'
+    message: This API was removed in numpy 2 / pandas 2 and fails or changes behaviour on upgrade.
+    tags: [compatibility]
+
+  - id: PY-008
+    title: Global random state used without a seed
+    severity: low
+    languages: [python]
+    scope: file
+    file_has: ['\bnp\.random\.(rand|randn|normal|choice|shuffle|permutation|randint|uniform|binomial|poisson)\(|\brandom\.(random|choice|shuffle|sample|randint)\(']
+    file_lacks: ['seed|default_rng\(\s*\w|RandomState\(\s*\w|random_state']
+    message: Randomness without a seed makes results irreproducible.
+    tags: [reproducibility]
+
+  # ---------------- C / C++ ----------------
+  - id: C-001
+    title: Genomic coordinate stored in a 32-bit int
+    severity: medium
+    languages: [c-family, java]
+    pattern: '\b(int|int32_t|unsigned|uint32_t|unsigned\s+int)\s+\**\w*(pos|start|end|coord|offset|len|length|size)\w*\s*(=|;|,|\[)'
+    unless: '\b(int64_t|long|size_t|hts_pos_t|uint64_t|off_t)\b'
+    message: Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).
+    fix: Use int64_t / hts_pos_t for coordinates and lengths.
+    tags: [overflow, coordinates]
+
+  - id: C-002
+    title: Unchecked string to number conversion
+    severity: low
+    languages: [c-family]
+    pattern: '\b(atoi|atol|atof)\s*\('
+    message: atoi() returns 0 on malformed input, which is indistinguishable from a real 0.
+    fix: Use strtol/strtod and check endptr and errno.
+    tags: [parsing]
+
+  - id: C-003
+    title: Unbounded string copy
+    severity: medium
+    languages: [c-family]
+    pattern: '\b(strcpy|strcat|sprintf|gets)\s*\('
+    message: No bounds check; long read names or headers overflow the buffer.
+    fix: Use snprintf/strncpy or dynamic strings (kstring_t).
+    tags: [memory]
+
+  - id: C-004
+    title: Floating-point value truncated into an integer coordinate
+    severity: low
+    languages: [c-family]
+    pattern: '\(\s*(int|long|int64_t|uint32_t)\s*\)\s*\(?\s*[\w.]+\s*[*/]\s*[\w.]+'
+    unless: 'round|floor|ceil|lround'
+    message: Casting truncates toward zero; off-by-one positions for negative or fractional values.
+    fix: Round explicitly (lround/floor) and document the convention.
+    tags: [coordinates, numerics]

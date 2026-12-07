@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · {{.Tool.Name}} {{.Version}} · {{.Verdict}}</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>{{.Tool.Title}} <span class="muted">v{{.Version}}</span></h1>
+    {{with .Tool.Description}}<p class="muted small">{{.}}</p>{{end}}
+    <div class="small muted">Run <code>{{.RunID}}</code> · {{.Started.Format "2006-01-02 15:04 MST"}} · {{.Duration}} · bioaudit {{.Framework}}{{with .Commit}} · repo {{.}}{{end}}</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big {{lower .Verdict}}">{{.Verdict}}</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">{{.VerdictNote}}</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">{{.TestCounts.Total}}</div>
+    <div class="d">{{.TestCounts.Pass}} pass · {{.TestCounts.Warn}} warn · {{.TestCounts.Fail}} fail{{if .TestCounts.XFail}} · {{.TestCounts.XFail}} known{{end}}{{if .TestCounts.Error}} · {{.TestCounts.Error}} error{{end}}</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">{{.CheckCounts.Total}}</div>
+    <div class="d">{{.CheckCounts.Pass}} pass · {{.CheckCounts.Warn}} warn · {{.CheckCounts.Fail}} fail{{if .CheckCounts.XFail}} · {{.CheckCounts.XFail}} xfail{{end}}{{if .CheckCounts.XPass}} · {{.CheckCounts.XPass}} xpass{{end}}</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    {{if and .Static .Static.Result}}<div class="v">{{len .Static.Result.Findings}}</div><div class="d">{{join (sortedSev .Static.Result.BySeverity) " · "}}</div>
+    {{else}}<div class="v">–</div><div class="d">{{if .Static}}{{.Static.Skipped}}{{.Static.Error}}{{else}}not run{{end}}</div>{{end}}</div>
+  <div class="card"><div class="k">Version lineage</div>
+    {{if .Lineage}}<div class="v">{{len .Lineage.Versions}}</div><div class="d">versions on record · {{len .Lineage.Events}} event(s)</div>
+    {{else}}<div class="v">–</div><div class="d">no history</div>{{end}}</div>
+</div>
+
+{{if .EnvError}}<div class="callout"><b>Environment could not be prepared.</b><pre>{{.EnvError}}</pre></div>{{end}}
+
+<h2>Key findings</h2>
+{{if .KeyFindings}}
+<ul class="keyfind">
+{{range .KeyFindings}}<li><span class="badge {{lower .Status}}">{{.Status}}</span> <b>{{.Where}}</b> — {{.Text}}</li>
+{{end}}</ul>
+{{else}}<div class="callout ok">No failing checks, warnings or high-severity static findings.</div>{{end}}
+{{if .KnownIssues}}
+<div class="callout info"><b>Known issues tracked for this tool</b> (matching failures are reported as XFAIL; if they stop reproducing they become XPASS):
+<ul>{{range .KnownIssues}}<li><b>{{.ID}}</b> — {{.Title}}{{with .URL}} (<a href="{{.}}">{{.}}</a>){{end}}{{with .Versions}} · affected: {{join . ", "}}{{end}}</li>{{end}}</ul></div>
+{{end}}
+
+<h2>1. Static analysis</h2>
+{{if not .Static}}<p class="muted">Static analysis was not requested for this run.</p>
+{{else if not .Static.Ran}}<p class="muted">Skipped: {{.Static.Skipped}}{{.Static.Error}}</p>
+{{else}}
+<div class="meta">
+  <div>Source</div><div class="mono">{{.Static.Source}}</div>
+  <div>Scanned</div><div>{{.Static.Result.FilesScanned}} files, {{.Static.Result.LinesScanned}} lines, {{.Static.Result.RulesApplied}} rules{{with .Static.Result.Languages}} ({{range $k, $v := .}}{{$k}}: {{$v}} {{end}}){{end}}{{if .Static.Result.SuppressedCnt}}, {{.Static.Result.SuppressedCnt}} suppressed{{end}}</div>
+  {{with .Static.External}}<div>External</div><div>{{join . "; "}}</div>{{end}}
+  <div>Verdict</div><div><span class="badge {{lower .Static.Verdict}}">{{.Static.Verdict}}</span> {{if .Static.FailOn}}<span class="muted small">(fails at severity ≥ {{.Static.FailOn}})</span>{{end}}</div>
+</div>
+{{if .Static.Result.Findings}}
+<table>
+<tr><th style="width:62px">Severity</th><th style="width:86px">Rule</th><th>Location</th><th>Finding</th></tr>
+{{range limitF .Static.Result.Findings .MaxFindings}}
+<tr><td><span class="badge {{sevcls .Severity}}">{{.Severity}}</span></td>
+<td class="mono">{{.RuleID}}{{if ne .Analyzer "bioaudit"}}<br><span class="muted">{{.Analyzer}}</span>{{end}}</td>
+<td class="mono">{{.File}}:{{.Line}}{{with .Function}}<br><span class="muted">in {{.}}()</span>{{end}}</td>
+<td><b>{{.Title}}</b><br><span class="small">{{.Message}}</span>{{with .Snippet}}<br><code>{{short . 160}}</code>{{end}}
+{{if or (eq .Severity "high") (eq .Severity "critical")}}{{with .Rationale}}<br><span class="small muted">Why it matters: {{.}}</span>{{end}}{{with .Fix}}<br><span class="small muted">Fix: {{.}}</span>{{end}}{{range .References}}<br><a class="small" href="{{.}}">{{.}}</a>{{end}}{{end}}</td></tr>
+{{end}}
+</table>
+{{if gt (len .Static.Result.Findings) .MaxFindings}}<p class="muted small">… {{len .Static.Result.Findings}} findings in total; see static.sarif for all.</p>{{end}}
+{{else}}<div class="callout ok">No findings.</div>{{end}}
+{{end}}
+
+<h2>2. Dynamic analysis</h2>
+{{if .Env}}<div class="meta">
+  <div>Environment</div><div>{{.Env.Kind}}{{with .Env.Image}} · <code>{{.}}</code>{{end}}{{with .Env.Dir}} · <code>{{.}}</code>{{end}}{{if .Env.Reused}} (cached){{end}}</div>
+  {{with .Env.Detected}}<div>Reported version</div><div>{{.}}</div>{{end}}
+  <div>Command</div><div class="mono">{{.Tool.Command}}</div>
+</div>{{end}}
+{{if not .Tests}}<p class="muted">No dynamic tests were run.</p>{{end}}
+{{range .Tests}}
+<div class="test">
+  <div class="hd"><h3>{{.Name}} <span class="muted small">· {{.Kind}}{{with .Dataset}} dataset {{.}}{{end}}</span></h3><span class="badge {{lower .Status}}">{{.Status}}</span></div>
+  <div class="bd">
+    {{with .Description}}<p class="small">{{.}}</p>{{end}}
+    <div class="meta">
+      {{with .Generator}}<div>Mock data</div><div><code>{{.}}</code></div>{{end}}
+      {{with .Params}}<div>Parameters</div><div class="mono">{{params .}}</div>{{end}}
+      {{with .Exec}}<div>Execution</div><div>exit {{.ExitCode}} · {{dur .Duration}}{{if .MaxRSSKB}} · peak {{mb .MaxRSSKB}}{{end}}{{if .TimedOut}} · <b>timed out</b>{{end}}</div>{{end}}
+      {{with .Baseline}}<div>Compared with</div><div>version {{.}} (lineage snapshot)</div>{{end}}
+      {{with .Metrics}}<div>Metrics</div><div class="mono">{{range .}}{{.Name}}={{num .Value}}  {{end}}</div>{{end}}
+    </div>
+    {{with .Error}}<div class="callout"><b>Test error:</b> {{.}}</div>{{end}}
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      {{range .Checks}}
+      <tr><td><span class="badge {{lower .Status}}">{{.Status}}</span></td>
+        <td class="mono">{{.ID}}</td>
+        <td>{{.Observed}}<br><span class="small muted">{{.Message}}</span>{{with .KnownIssue}}<br><span class="small"><b>Known issue:</b> {{.}}</span>{{end}}
+          {{if and (isbad .Status) .Offenders}}<ul class="offenders">{{range top .Offenders 8}}<li><code>{{.Key}}</code> {{.Detail}}</li>{{end}}{{if gt .Total 8}}<li class="muted">… {{.Total}} in total</li>{{end}}</ul>{{end}}</td>
+        <td class="small">{{.Expected}}</td></tr>
+      {{end}}
+    </table>
+    {{with plots .Checks 4}}<div class="plots">{{range .}}<div class="plotbox">{{plot .Plot}}<div class="cap"><span class="badge {{lower .Status}}">{{.Status}}</span> {{.Check}}</div></div>{{end}}</div>{{end}}
+    {{if and .Exec (ne .Exec.ExitCode 0)}}{{with .Exec.StderrTail}}<p class="small muted">stderr (tail):</p><pre>{{.}}</pre>{{end}}{{end}}
+  </div>
+</div>
+{{end}}
+
+<h2>3. Version lineage</h2>
+{{if not .Lineage}}<p class="muted">No lineage recorded (run without <code>--no-lineage</code> to build history).</p>
+{{else}}
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+{{range .Lineage.Versions}}<tr><td class="mono">{{.Version}}</td><td><span class="badge {{lower .Verdict}}">{{.Verdict}}</span></td><td>{{.Findings}}</td><td>{{.Tests}}</td><td class="small">{{.Time.Format "2006-01-02 15:04"}}</td></tr>{{end}}
+</table>
+{{if .Lineage.Events}}<p><b>Events</b> (first-bad-version analysis):</p><ul class="small">{{range .Lineage.Events}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{if .LineageRows}}
+<p><b>Checks that changed or failed across versions</b></p>
+<table class="lin">
+<tr><th>Test / check</th>{{range .LineageVers}}<th class="c mono">{{.}}</th>{{end}}<th>Note</th></tr>
+{{range .LineageRows}}<tr><td class="mono small">{{.Key}}</td>{{range .Cells}}<td class="c">{{if .}}<span class="cell {{lower .}}" title="{{.}}"></span>{{else}}<span class="muted">·</span>{{end}}</td>{{end}}<td class="small">{{.Note}}</td></tr>{{end}}
+</table>
+<p class="small muted">Cell colours: <span class="badge pass">PASS</span> <span class="badge warn">WARN</span> <span class="badge fail">FAIL</span> <span class="badge xfail">XFAIL</span> <span class="badge xpass">XPASS</span> <span class="badge error">ERROR</span></p>
+{{end}}
+{{if .MetricTrends}}<p><b>Metrics across versions</b> (red: statistically unusual change)</p><div class="plots">{{range .MetricTrends}}<div class="plotbox">{{.}}</div>{{end}}</div>{{end}}
+{{if .Lineage.Findings}}
+<p><b>Static findings across versions</b></p>
+<table><tr><th>Rule</th><th>Location</th><th>First seen</th><th>Last seen</th><th>Gone in</th></tr>
+{{range .Lineage.Findings}}{{if or (eq .Severity "high") (eq .Severity "critical") (eq .Severity "medium")}}<tr><td class="mono">{{.RuleID}}</td><td class="mono small">{{.File}}:{{.Line}}</td><td>{{.FirstSeen}}</td><td>{{.LastSeen}}</td><td>{{.Gone}}</td></tr>{{end}}{{end}}
+</table>{{end}}
+{{if .Lineage.Outputs}}<p class="small"><b>Output content changed</b>: {{range .Lineage.Outputs}}{{.Test}}/{{.Output}} ({{.From}}→{{.To}}); {{end}}</p>{{end}}
+{{end}}
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">{{.CommandLine}}</div>
+  <div>Host</div><div>{{.Host}} · {{.Platform}}</div>
+  <div>Run folder</div><div class="mono">{{.RunID}}</div>
+  {{with .Tool.Homepage}}<div>Tool homepage</div><div><a href="{{.}}">{{.}}</a></div>{{end}}
+</div>
+{{with .Notes}}<ul class="small">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated {{.Generated}} by bioaudit {{.Framework}} — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Domain conventions: coordinates, identifiers, encodings.
+rules:
+  - id: GEN-001
+    title: Coordinate shift between 0-based and 1-based systems
+    severity: info
+    languages: [python, r, c-family, go, java]
+    pattern: '\b(start|beg|begin|pos|position|left)\w*\s*[-+]\s*1\b'
+    message: An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.
+    rationale: Off-by-one coordinate errors shift every interval and silently change overlaps.
+    tags: [coordinates]
+
+  - id: GEN-002
+    title: Hard-coded chromosome naming convention
+    severity: low
+    languages: [python, r, c-family, go, java]
+    pattern: '["'']chr(\d{1,2}|[XYM]|MT)?["'']'
+    message: Hard-coded "chr" prefix; Ensembl/NCBI references use "1", "X", "MT".
+    rationale: Mismatched naming makes joins against annotations silently return nothing.
+    tags: [identifiers]
+
+  - id: GEN-003
+    title: Hard-coded Phred quality offset
+    severity: info
+    languages: [python, r, c-family, go, java]
+    pattern: '(ord\s*\(\s*\w+\s*\)|\bqual\w*(\[\w+\])?)\s*-\s*(33|64)\b'
+    message: Quality encoding is assumed (Phred+33/+64); old Illumina data uses +64.
+    tags: [encoding]
+
+  - id: GEN-004
+    title: Writing gene tables to spreadsheets
+    severity: low
+    languages: [python, r]
+    pattern: '\.to_excel\(|write\.xlsx|writexl::|openxlsx::write'
+    message: Spreadsheets convert gene symbols like SEPT2/MARCH1 to dates when the file is reopened.
+    references: [https://doi.org/10.1186/s13059-016-1044-7]
+    tags: [identifiers]
+
+  - id: GEN-005
+    title: Stripping Ensembl version suffixes by position
+    severity: low
+    languages: [python, r]
+    pattern: 'split\(\s*["'']\.["'']\s*\)\s*\[\s*0\s*\]|sub\(\s*["'']\\\\?\.\.\*\$?["'']|str_split_fixed\([^)]*["'']\\\\?\.["'']'
+    message: Removing ".N" version suffixes can merge distinct IDs (e.g. PAR_Y genes) into duplicates.
+    fix: Check for duplicates after stripping and handle _PAR_Y IDs explicitly.
+    tags: [identifiers]
