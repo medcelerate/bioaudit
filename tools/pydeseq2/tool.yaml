@@ -237,7 +237,9 @@ tests:
         transforms: [{type: swap_labels, input: metadata, column: condition, a: A, b: B}]
     checks:
       # Iterative fits (IRLS, L-BFGS) may differ in the last digits when the
-      # summation order changes; real order dependence is far larger.
+      # summation order changes (on GitHub runners, shuffling samples moves
+      # padj by ~0.15%); real order dependence, e.g. samples matched to the
+      # wrong labels, changes results by orders of magnitude more.
       - type: metamorphic
         variant: genes-shuffled
         output: results
@@ -250,8 +252,8 @@ tests:
         output: results
         column: padj
         relation: equal
-        abs_tol: 1e-4
-        rel_tol: 1e-3
+        abs_tol: 1e-3
+        rel_tol: 0.01
       - type: metamorphic
         variant: groups-swapped
         output: results
