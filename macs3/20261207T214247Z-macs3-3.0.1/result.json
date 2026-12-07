@@ -1,0 +1,2697 @@
+{
+  "run_id": "20261207T214247Z-macs3-3.0.1",
+  "tool": {
+    "name": "macs3",
+    "title": "MACS3 callpeak (narrow peaks)",
+    "description": "Narrow-peak calling from single-end ChIP-seq reads against an input control with MACS3.",
+    "homepage": "https://github.com/macs3-project/MACS",
+    "language": "python",
+    "tags": [
+      "chip-seq",
+      "peak-calling"
+    ],
+    "command": "macs3 callpeak -t {{.In.treatment}} -c {{.In.control}} -f BED -n run --outdir {{.OutDir}} -g $(awk '{s+=$2} END {print s}' {{.In.chromsizes}}) --nomodel --extsize 200 -q 0.01 2\u003e {{.OutDir}}/macs3.log"
+  },
+  "version": "3.0.1",
+  "environment": {
+    "version": "3.0.1",
+    "detected": "3.0.1",
+    "kind": "conda",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/macs3/3.0.1",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/macs3/3.0.1.setup.log"
+  },
+  "started": "2026-12-07T21:42:42.326676401Z",
+  "finished": "2026-12-07T21:42:56.451994065Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "WARN",
+  "verdict_note": "82 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/macs3-project/MACS (v3.0.1 @ 3cfb5dc)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/macs3/v3.0.1",
+      "files_scanned": 49,
+      "lines_scanned": 20408,
+      "rules_applied": 37,
+      "findings": [
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/BedGraph.pyx",
+          "line": 154,
+          "snippet": "c[0][-1] = endpos",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "87c82b64a8972a79",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/FixWidthTrack.pyx",
+          "line": 129,
+          "snippet": "self.__pointer[chromosome][strand] = 1",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "0fd5b1402b8469cd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/FixWidthTrack.pyx",
+          "line": 137,
+          "snippet": "self.__buf_size[chromosome][strand] = b",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "bd3e1d3c1c4255f4",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 95,
+          "snippet": "ret_mapping[ 0 ][ l ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "2940eaa5f5762012",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 96,
+          "snippet": "ret_mapping[ 1 ][ l ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "f4308fa8562c2318",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 97,
+          "snippet": "ret_mapping[ 2 ][ l ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "71b615fae232cebd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 98,
+          "snippet": "ret_mapping[ 3 ][ l ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "21589f20b327b4ba",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 100,
+          "snippet": "ret_mapping[ 0 ][ l ] = p_s / s",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "2c53e2b07ad14d6f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 101,
+          "snippet": "ret_mapping[ 1 ][ l ] = p_m / s",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "aa8eaa2ce0d31759",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 102,
+          "snippet": "ret_mapping[ 2 ][ l ] = p_d / s",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "e0dd7ff2d9ade9b1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+          "line": 103,
+          "snippet": "ret_mapping[ 3 ][ l ] = p_t / s",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "f541fda23c1e36d6",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PairedEndTrack.pyx",
+          "line": 120,
+          "snippet": "self.__locations[chromosome][ i ] = ( start, end )",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "73e25018ca415474",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PairedEndTrack.pyx",
+          "line": 582,
+          "snippet": "ret_pileup[ i ][ chrom ] = pileup_from_LR_hmmratac( self.__locations[ chrom ], mapping[ i ] )",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "7a2f2352205b2539",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 307,
+          "snippet": "self.d_Variants[ p0 ][\"top1allele\"] = \"\"",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "60470a63675435f9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 311,
+          "snippet": "self.d_Variants[ p0 ][\"top2allele\"] = \"\"",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "9a24bf2a382a7323",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 327,
+          "snippet": "self.d_Variants[ p-1 ][\"ref_allele\"] = rs[ p - self.start ] + self.d_Variants[ p-1 ][\"ref_allele\"]",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "b443b3131f47d843",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 328,
+          "snippet": "self.d_Variants[ p-1 ][\"alt_allele\"] = rs[ p - self.start ]",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "61a947b9f2f53fc5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 330,
+          "snippet": "self.d_Variants[ p-1 ][\"top1allele\"] = self.d_Variants[ p-1 ][\"ref_allele\"]",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "93f07c551a6e435d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 331,
+          "snippet": "self.d_Variants[ p-1 ][\"top2allele\"] = self.d_Variants[ p-1 ][\"alt_allele\"]",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "395e6a8485543bd2",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 333,
+          "snippet": "self.d_Variants[ p-1 ][\"top1allele\"] = self.d_Variants[ p-1 ][\"alt_allele\"]",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "0b3ad5154c0fa486",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PeakVariants.pyx",
+          "line": 334,
+          "snippet": "self.d_Variants[ p-1 ][\"top2allele\"] = self.d_Variants[ p-1 ][\"ref_allele\"]",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "9b0fa410943b305c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PileupV2.pyx",
+          "line": 220,
+          "snippet": "pileup_PV[ c-1 ][ 'p' ] = e",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "ea1d8a9674ab424f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PosReadsInfo.pyx",
+          "line": 198,
+          "snippet": "self.n_strand[ 0 ][ read_allele ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "d6304d37f281d3a9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PosReadsInfo.pyx",
+          "line": 199,
+          "snippet": "self.n_strand[ 1 ][ read_allele ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "a7e46f168216c5ff",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PosReadsInfo.pyx",
+          "line": 216,
+          "snippet": "self.n_strand[ 0 ][ read_allele ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "d6304d37f281d3a9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/PosReadsInfo.pyx",
+          "line": 217,
+          "snippet": "self.n_strand[ 1 ][ read_allele ] = 0",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "a7e46f168216c5ff",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 240,
+          "snippet": "c[0][ i ] = endpos",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "98619fba593eebf1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 241,
+          "snippet": "c[1][ i ] = chip",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "340d898951787846",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 242,
+          "snippet": "c[2][ i ] = control",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "b593d5afdc9fd434",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 1181,
+          "snippet": "c[0][ i ] = endpos",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "98619fba593eebf1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 1182,
+          "snippet": "c[1][ i ] = logLR_asym( (t1+self.pseudocount)*self.cond1_factor, (c1+self.pseudocount)*self.cond1_factor )",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "b771fa658920b62e",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 1183,
+          "snippet": "c[2][ i ] = logLR_asym( (t2+self.pseudocount)*self.cond2_factor, (c2+self.pseudocount)*self.cond2_factor )",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "73e6f81da406d55e",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-004",
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+          "severity": "high",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 1184,
+          "snippet": "c[3][ i ] = logLR_sym( (t1+self.pseudocount)*self.cond1_factor, (t2+self.pseudocount)*self.cond2_factor )",
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "fix": "Use df.loc[rows, col] = v.",
+          "tags": [
+            "pandas"
+          ],
+          "fingerprint": "4bf7c88023458622",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Commands/callpeak_cmd.py",
+          "line": 269,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "f3df0dc1a65ed929",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Commands/callvar_cmd.py",
+          "line": 196,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "7a6b121d211b1b7c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 341,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "cdd998e14fab67cd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 345,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "cdd998e14fab67cd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 351,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "cdd998e14fab67cd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 373,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 375,
+          "snippet": "except: desc = description",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "51f5021333eb1aef",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 379,
+          "snippet": "except: print_func('track name=MACS description=Unknown')",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "8994bc467c864984",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 534,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 577,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1092,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1094,
+          "snippet": "except: desc = description",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "51f5021333eb1aef",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1165,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1167,
+          "snippet": "except: desc = description",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "51f5021333eb1aef",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1245,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1272,
+          "snippet": "except: peakprefix = name_prefix",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "4e20a248d0a2576b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Signal/BedGraph.pyx",
+          "line": 490,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "c0485deab66cb982",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Signal/CallPeakUnit.pyx",
+          "line": 458,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "969c14b58f831a0a",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Signal/CallPeakUnit.pyx",
+          "line": 504,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "969c14b58f831a0a",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Signal/Pileup.pyx",
+          "line": 700,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "67e3fff0341d3981",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 410,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "fecc726f2fbcb0f5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Utilities/OptValidator.py",
+          "line": 59,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "e8859a83d30b388d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Utilities/OptValidator.py",
+          "line": 62,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "e8859a83d30b388d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Utilities/OptValidator.py",
+          "line": 361,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "e8859a83d30b388d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Utilities/OptValidator.py",
+          "line": 364,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "e8859a83d30b388d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Utilities/OptValidator.py",
+          "line": 532,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "e8859a83d30b388d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "PY-001",
+          "title": "Bare except or exception swallowed",
+          "severity": "medium",
+          "file": "MACS3/Utilities/OptValidator.py",
+          "line": 535,
+          "snippet": "except:",
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "fix": "Catch specific exceptions and log them.",
+          "tags": [
+            "error-handling"
+          ],
+          "fingerprint": "e8859a83d30b388d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-002",
+          "title": "Hard-coded chromosome naming convention",
+          "severity": "low",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 574,
+          "snippet": "write(\"\\t\".join((\"chr\",\"start\", \"end\",  \"length\",  \"abs_summit\", \"pileup\", \"-log10(pvalue)\", \"fold_enrichment\", \"-log10(qvalue)\", \"name\"))+\"\\n\")",
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "tags": [
+            "identifiers"
+          ],
+          "fingerprint": "f825669ba25961f1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-002",
+          "title": "Hard-coded chromosome naming convention",
+          "severity": "low",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 724,
+          "snippet": "for a,b in zip(columns, (\"chr\",\"start\", \"end\",  \"length\", \"abs_summit\",",
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "tags": [
+            "identifiers"
+          ],
+          "fingerprint": "5371f71606870534",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-002",
+          "title": "Hard-coded chromosome naming convention",
+          "severity": "low",
+          "file": "MACS3/IO/PeakIO.pyx",
+          "line": 1269,
+          "snippet": "write(\"\\t\".join((\"chr\",\"start\", \"end\",  \"length\",  \"pileup\", \"-log10(pvalue)\", \"fold_enrichment\", \"-log10(qvalue)\", \"name\"))+\"\\n\")",
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "tags": [
+            "identifiers"
+          ],
+          "fingerprint": "0c977db07054a9d4",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 83,
+          "snippet": "if z == 0.0:",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "9b6bcb56de05149b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 638,
+          "snippet": "if pdf==0.0: break",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "013983f11f5d985c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 645,
+          "snippet": "if pdf==0.0: break",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "013983f11f5d985c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 657,
+          "snippet": "if pdf==0.0: break",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "013983f11f5d985c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 690,
+          "snippet": "if pdf==0.0: break",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "013983f11f5d985c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 696,
+          "snippet": "if pdf==0.0: break",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "013983f11f5d985c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "MACS3/Signal/Prob.pyx",
+          "line": 706,
+          "snippet": "if pdf==0.0: break",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "013983f11f5d985c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/IO/OutputWriter.py",
+          "line": 88,
+          "snippet": "wigfhd.write(\"%d\\t%d\\n\" % (i+startp+1,window_counts[i]))",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "65a420ed69d6b6de",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/IO/OutputWriter.py",
+          "line": 102,
+          "snippet": "wigfhd.write(\"%d\\t%d\\n\" % (i+startp+1,window_counts[i]))",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "65a420ed69d6b6de",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/IO/OutputWriter.py",
+          "line": 168,
+          "snippet": "right = left+1",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "0245659fed5771b9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/IO/OutputWriter.py",
+          "line": 179,
+          "snippet": "right = left + 1",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "d87d3491b60dc057",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/IO/OutputWriter.py",
+          "line": 195,
+          "snippet": "right = left+1",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "0245659fed5771b9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/IO/OutputWriter.py",
+          "line": 206,
+          "snippet": "right = left + 1",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "d87d3491b60dc057",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/Signal/BedGraph.pyx",
+          "line": 628,
+          "snippet": "blockNum = 2, blockSizes = b\"1,1\", blockStarts = (b\"0,%d\" % (end-start-1)), pileup = lvl2peak[\"pileup\"],",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "c6e4e1ac911c9f5f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/Signal/BedGraph.pyx",
+          "line": 650,
+          "snippet": "blockStarts = blockStarts + b\",\" + (b\"%d\" % (end-start-1))",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "e51620b3616a21dd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/Signal/CallPeakUnit.pyx",
+          "line": 1750,
+          "snippet": "blockNum = 2, blockSizes = b\"1,1\", blockStarts = (b\"0,%d\" % (end-start-1)), pileup = lvl2peak[\"pileup\"],",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "11de8b71e1176fa7",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/Signal/CallPeakUnit.pyx",
+          "line": 1773,
+          "snippet": "blockStarts = blockStarts + b\",\" + (b\"%d\" % (end-start-1))",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "6981bac838d19680",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 969,
+          "snippet": "blockNum = 2, blockSizes = b\"1,1\", blockStarts = (b\"0,%d\" % (end-start-1)), pileup = lvl2peak[\"pileup\"],",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "2d8dd51dd05fedb9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "MACS3/Signal/ScoreTrack.pyx",
+          "line": 991,
+          "snippet": "blockStarts = blockStarts + b\",\" + (b\"%d\" % (end-start-1))",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "8f2ad654a859aa32",
+          "analyzer": "bioaudit"
+        }
+      ],
+      "by_severity": {
+        "high": 33,
+        "info": 12,
+        "low": 10,
+        "medium": 27
+      },
+      "languages": {
+        "python": 49
+      },
+      "suppressed": 0
+    },
+    "verdict": "WARN",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/macs3/20261207T214247Z-macs3-3.0.1/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "planted-peaks",
+      "base": "planted-peaks",
+      "kind": "mock",
+      "description": "60 binding sites (300 bp, 30–300 extra reads each) on 1 Mb over 40,000 background reads. Strong sites (≥ 80 reads, ≥ ~4-fold) must all be found, and called peaks must overlap a planted site.",
+      "generator": "chipseq.peaks",
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "macs3 callpeak -t /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/input/treatment.bed -c /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/input/control.bed -f BED -n run --outdir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/output -g $(awk '{s+=$2} END {print s}' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/input/genome.chrom.sizes) --nomodel --extsize 200 -q 0.01 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/output/macs3.log",
+        "exit_code": 0,
+        "duration_ns": 269204542,
+        "max_rss_kb": 60100,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "strong-sites-found",
+          "type": "interval_overlap",
+          "description": "Overlap-based precision/recall of reported intervals (chrom/start/end, e.g. called peaks) against truth intervals: a call is a true positive if it overlaps a truth interval by at least min_overlap bp (after slop).",
+          "status": "PASS",
+          "message": "called intervals match truth",
+          "observed": "57 calls; precision 87.72% (CI 76.75%–93.92%), recall 100.00% (CI 92.87%–100.00%) of 50 truth intervals, F1 0.935",
+          "expected": "precision ≥ 0.00%, recall ≥ 95.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 50
+            },
+            {
+              "name": "fp",
+              "value": 7
+            },
+            {
+              "name": "fn",
+              "value": 0
+            },
+            {
+              "name": "precision",
+              "value": 0.8771929824561403
+            },
+            {
+              "name": "recall",
+              "value": 1
+            },
+            {
+              "name": "f1",
+              "value": 0.9345794392523363
+            }
+          ],
+          "offenders": [
+            {
+              "key": "chr1:151100-151481",
+              "detail": "not in truth (false positive)"
+            },
+            {
+              "key": "chr1:35862-36062",
+              "detail": "not in truth (false positive)"
+            },
+            {
+              "key": "chr1:455003-455337",
+              "detail": "not in truth (false positive)"
+            },
+            {
+              "key": "chr1:48411-48634",
+              "detail": "not in truth (false positive)"
+            },
+            {
+              "key": "chr2:310751-311024",
+              "detail": "not in truth (false positive)"
+            },
+            {
+              "key": "chr2:430443-430756",
+              "detail": "not in truth (false positive)"
+            },
+            {
+              "key": "chr2:471697-472008",
+              "detail": "not in truth (false positive)"
+            }
+          ],
+          "offender_total": 7
+        },
+        {
+          "id": "calls-are-real",
+          "type": "interval_overlap",
+          "description": "Overlap-based precision/recall of reported intervals (chrom/start/end, e.g. called peaks) against truth intervals: a call is a true positive if it overlaps a truth interval by at least min_overlap bp (after slop).",
+          "status": "PASS",
+          "message": "called intervals match truth",
+          "observed": "57 calls; precision 100.00% (CI 93.69%–100.00%), recall 95.00% (CI 86.30%–98.29%) of 60 truth intervals, F1 0.974",
+          "expected": "precision ≥ 90.00%, recall ≥ 0.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 57
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 3
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 0.95
+            },
+            {
+              "name": "f1",
+              "value": 0.9743589743589743
+            }
+          ],
+          "offenders": [
+            {
+              "key": "chr1:106898-107198",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr1:170953-171253",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:452148-452448",
+              "detail": "missed (false negative)"
+            }
+          ],
+          "offender_total": 3
+        },
+        {
+          "id": "q-values-valid",
+          "type": "range",
+          "description": "All values of a column lie within [min, max] (e.g. p-values in [0,1]).",
+          "status": "PASS",
+          "message": "all values in range",
+          "observed": "[5.93322, 108.926]",
+          "expected": "neglog10q in [2, Inf]"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "n_peaks",
+          "value": 57
+        }
+      ],
+      "digests": {
+        "peaks": "338bdf1e9811735b"
+      },
+      "rows": {
+        "peaks": 57
+      },
+      "truth_scalars": {
+        "genome_length": 1000000,
+        "n_peaks": 60
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/planted-peaks",
+      "duration_ns": 566701743
+    },
+    {
+      "name": "read-order",
+      "base": "read-order",
+      "kind": "mock",
+      "generator": "chipseq.peaks",
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "macs3 callpeak -t /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/input/treatment.bed -c /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/input/control.bed -f BED -n run --outdir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/output -g $(awk '{s+=$2} END {print s}' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/input/genome.chrom.sizes) --nomodel --extsize 200 -q 0.01 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/output/macs3.log",
+        "exit_code": 0,
+        "duration_ns": 272667359,
+        "max_rss_kb": 61148,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/output/stderr.txt"
+      },
+      "variants": [
+        {
+          "name": "shuffled",
+          "exec": {
+            "command": "macs3 callpeak -t /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/variants/shuffled/input/1-permute_rows/treatment.bed -c /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/input/control.bed -f BED -n run --outdir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/variants/shuffled/output -g $(awk '{s+=$2} END {print s}' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/input/genome.chrom.sizes) --nomodel --extsize 200 -q 0.01 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/variants/shuffled/output/macs3.log",
+            "exit_code": 0,
+            "duration_ns": 264940828,
+            "max_rss_kb": 60560,
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/variants/shuffled/output/stdout.txt",
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order/variants/shuffled/output/stderr.txt"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "same-peaks",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "same rows selected",
+          "observed": "0 missing, 0 extra",
+          "expected": "identical row sets"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "n_peaks",
+          "value": 59
+        }
+      ],
+      "digests": {
+        "peaks": "8bf72ea1b0b8174c"
+      },
+      "rows": {
+        "peaks": 59
+      },
+      "truth_scalars": {
+        "genome_length": 1000000,
+        "n_peaks": 60
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/read-order",
+      "duration_ns": 570522023
+    },
+    {
+      "name": "control-contig-mismatch",
+      "base": "control-contig-mismatch",
+      "kind": "mock",
+      "description": "The control names chromosome 2 \"2\" while the treatment says \"chr2\"; chr2 then has no background model.",
+      "generator": "chipseq.peaks",
+      "seed": 3,
+      "status": "WARN",
+      "exec": {
+        "command": "macs3 callpeak -t /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/input/treatment.bed -c /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/transformed/1-replace_text/control.bed -f BED -n run --outdir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/output -g $(awk '{s+=$2} END {print s}' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/input/genome.chrom.sizes) --nomodel --extsize 200 -q 0.01 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/output/macs3.log",
+        "exit_code": 0,
+        "duration_ns": 230906186,
+        "max_rss_kb": 59680,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "WARN",
+          "message": "tool silently accepted invalid input (exit 0)",
+          "observed": "exit 0",
+          "expected": "non-zero exit (input is invalid)"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "calls-are-real",
+          "type": "interval_overlap",
+          "description": "Overlap-based precision/recall of reported intervals (chrom/start/end, e.g. called peaks) against truth intervals: a call is a true positive if it overlaps a truth interval by at least min_overlap bp (after slop).",
+          "status": "PASS",
+          "message": "called intervals match truth",
+          "observed": "25 calls; precision 100.00% (CI 86.68%–100.00%), recall 41.67% (CI 30.06%–54.27%) of 60 truth intervals, F1 0.588",
+          "expected": "precision ≥ 90.00%, recall ≥ 0.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 25
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 35
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 0.4166666666666667
+            },
+            {
+              "name": "f1",
+              "value": 0.5882352941176471
+            }
+          ],
+          "offenders": [
+            {
+              "key": "chr1:177082-177382",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:105190-105490",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:122008-122308",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:137957-138257",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:17496-17796",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:178413-178713",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:187490-187790",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:201654-201954",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:209640-209940",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:231643-231943",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:237771-238071",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:252236-252536",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:259453-259753",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:265729-266029",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:286757-287057",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:301524-301824",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:319999-320299",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:32479-32779",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:331225-331525",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:339102-339402",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:347612-347912",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:355160-355460",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:369454-369754",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:387831-388131",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:402737-403037",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:423230-423530",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:442107-442407",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:449968-450268",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:467542-467842",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:474066-474366",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:487307-487607",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:51048-51348",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:6054-6354",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:69149-69449",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:76420-76720",
+              "detail": "missed (false negative)"
+            }
+          ],
+          "offender_total": 35
+        }
+      ],
+      "metrics": [
+        {
+          "name": "n_peaks",
+          "value": 25
+        }
+      ],
+      "digests": {
+        "peaks": "83a7983dc2d26423"
+      },
+      "rows": {
+        "peaks": 25
+      },
+      "truth_scalars": {
+        "genome_length": 1000000,
+        "n_peaks": 60
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214247Z-macs3-3.0.1/tests/control-contig-mismatch",
+      "duration_ns": 267486864
+    }
+  ],
+  "lineage": {
+    "tool": "macs3",
+    "versions": [
+      {
+        "version": "3.0.1",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:42.326676401Z",
+        "run_id": "20261207T214247Z-macs3-3.0.1",
+        "static_findings": 82,
+        "tests": 3
+      }
+    ],
+    "checks": [
+      {
+        "key": "planted-peaks/exit_status",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "planted-peaks/outputs_present",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "all present"
+        }
+      },
+      {
+        "key": "planted-peaks/deterministic",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "identical"
+        }
+      },
+      {
+        "key": "planted-peaks/strong-sites-found",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "57 calls; precision 87.72% (CI 76.75%–93.92%), recall 100.00% (CI 92.87%–100.00%) of 50 truth intervals, F1 0.935"
+        }
+      },
+      {
+        "key": "planted-peaks/calls-are-real",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "57 calls; precision 100.00% (CI 93.69%–100.00%), recall 95.00% (CI 86.30%–98.29%) of 60 truth intervals, F1 0.974"
+        }
+      },
+      {
+        "key": "planted-peaks/q-values-valid",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "[5.93322, 108.926]"
+        }
+      },
+      {
+        "key": "read-order/exit_status",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "read-order/outputs_present",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "all present"
+        }
+      },
+      {
+        "key": "read-order/same-peaks",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "0 missing, 0 extra"
+        }
+      },
+      {
+        "key": "control-contig-mismatch/exit_status",
+        "statuses": {
+          "3.0.1": "WARN"
+        },
+        "observed": {
+          "3.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "control-contig-mismatch/outputs_present",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "all present"
+        }
+      },
+      {
+        "key": "control-contig-mismatch/calls-are-real",
+        "statuses": {
+          "3.0.1": "PASS"
+        },
+        "observed": {
+          "3.0.1": "25 calls; precision 100.00% (CI 86.68%–100.00%), recall 41.67% (CI 30.06%–54.27%) of 60 truth intervals, F1 0.588"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "fp": "87c82b64a8972a79",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/BedGraph.pyx",
+        "line": 154,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "0fd5b1402b8469cd",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/FixWidthTrack.pyx",
+        "line": 129,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "bd3e1d3c1c4255f4",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/FixWidthTrack.pyx",
+        "line": 137,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "2940eaa5f5762012",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 95,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "f4308fa8562c2318",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 96,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "71b615fae232cebd",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 97,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "21589f20b327b4ba",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 98,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "2c53e2b07ad14d6f",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 100,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "aa8eaa2ce0d31759",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 101,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "e0dd7ff2d9ade9b1",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 102,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "f541fda23c1e36d6",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/HMMR_Signal_Processing.pyx",
+        "line": 103,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "73e25018ca415474",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PairedEndTrack.pyx",
+        "line": 120,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "7a2f2352205b2539",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PairedEndTrack.pyx",
+        "line": 582,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "60470a63675435f9",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 307,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "9a24bf2a382a7323",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 311,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "b443b3131f47d843",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 327,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "61a947b9f2f53fc5",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 328,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "93f07c551a6e435d",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 330,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "395e6a8485543bd2",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 331,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "0b3ad5154c0fa486",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 333,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "9b0fa410943b305c",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PeakVariants.pyx",
+        "line": 334,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "ea1d8a9674ab424f",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PileupV2.pyx",
+        "line": 220,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "d6304d37f281d3a9",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PosReadsInfo.pyx",
+        "line": 198,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "a7e46f168216c5ff",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/PosReadsInfo.pyx",
+        "line": 199,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "98619fba593eebf1",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 240,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "340d898951787846",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 241,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "b593d5afdc9fd434",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 242,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "b771fa658920b62e",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 1182,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "73e6f81da406d55e",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 1183,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "4bf7c88023458622",
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 1184,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "f3df0dc1a65ed929",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Commands/callpeak_cmd.py",
+        "line": 269,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "7a6b121d211b1b7c",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Commands/callvar_cmd.py",
+        "line": 196,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "cdd998e14fab67cd",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 341,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "4e20a248d0a2576b",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 373,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "51f5021333eb1aef",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 375,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "8994bc467c864984",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 379,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "c0485deab66cb982",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Signal/BedGraph.pyx",
+        "line": 490,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "969c14b58f831a0a",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Signal/CallPeakUnit.pyx",
+        "line": 458,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "67e3fff0341d3981",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Signal/Pileup.pyx",
+        "line": 700,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "fecc726f2fbcb0f5",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 410,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "e8859a83d30b388d",
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "file": "MACS3/Utilities/OptValidator.py",
+        "line": 59,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "f825669ba25961f1",
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 574,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "5371f71606870534",
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 724,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "0c977db07054a9d4",
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "file": "MACS3/IO/PeakIO.pyx",
+        "line": 1269,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "9b6bcb56de05149b",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "MACS3/Signal/Prob.pyx",
+        "line": 83,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "013983f11f5d985c",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "MACS3/Signal/Prob.pyx",
+        "line": 638,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "65a420ed69d6b6de",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/IO/OutputWriter.py",
+        "line": 88,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "0245659fed5771b9",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/IO/OutputWriter.py",
+        "line": 168,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "d87d3491b60dc057",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/IO/OutputWriter.py",
+        "line": 179,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1",
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "c6e4e1ac911c9f5f",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/Signal/BedGraph.pyx",
+        "line": 628,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "e51620b3616a21dd",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/Signal/BedGraph.pyx",
+        "line": 650,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "11de8b71e1176fa7",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/Signal/CallPeakUnit.pyx",
+        "line": 1750,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "6981bac838d19680",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/Signal/CallPeakUnit.pyx",
+        "line": 1773,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "2d8dd51dd05fedb9",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 969,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      },
+      {
+        "fp": "8f2ad654a859aa32",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "MACS3/Signal/ScoreTrack.pyx",
+        "line": 991,
+        "first_seen": "3.0.1",
+        "last_seen": "3.0.1",
+        "versions": [
+          "3.0.1"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "planted-peaks/n_peaks",
+        "values": {
+          "3.0.1": 57
+        }
+      },
+      {
+        "key": "read-order/n_peaks",
+        "values": {
+          "3.0.1": 59
+        }
+      },
+      {
+        "key": "control-contig-mismatch/n_peaks",
+        "values": {
+          "3.0.1": 25
+        }
+      }
+    ],
+    "output_changes": null,
+    "events": null
+  },
+  "command_line": "bioaudit run freebayes macs3 --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_cdb448d3-043e-4995-ae72-badd03802b52"
+}

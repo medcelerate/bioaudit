@@ -1,0 +1,635 @@
+{
+  "run_id": "20261207T214216Z-samtools-markdup-1.10",
+  "tool": {
+    "name": "samtools-markdup",
+    "title": "samtools fixmate + markdup",
+    "description": "Duplicate marking of coordinate-sorted paired-end alignments with samtools fixmate -m and markdup.",
+    "homepage": "https://github.com/samtools/samtools",
+    "language": "c",
+    "tags": [
+      "alignment",
+      "duplicates",
+      "dna-seq"
+    ],
+    "command": "samtools sort -n -o {{.OutDir}}/byname.bam {{.In.reads}} \u0026\u0026 samtools fixmate -m {{.OutDir}}/byname.bam {{.OutDir}}/fixmate.bam \u0026\u0026 samtools sort -o {{.OutDir}}/sorted.bam {{.OutDir}}/fixmate.bam \u0026\u0026 samtools markdup -s {{.OutDir}}/sorted.bam {{.OutDir}}/markdup.bam 2\u003e {{.OutDir}}/markdup.log \u0026\u0026 samtools view -h -o {{.Out.alignments}} {{.OutDir}}/markdup.bam"
+  },
+  "version": "1.10",
+  "environment": {
+    "version": "1.10",
+    "detected": "1.10",
+    "kind": "conda",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/samtools-markdup/1.10",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/samtools-markdup/1.10.setup.log"
+  },
+  "started": "2026-12-07T21:42:11.524969741Z",
+  "finished": "2026-12-07T21:42:20.31021802Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "WARN",
+  "verdict_note": "11 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/samtools/samtools (1.10 @ 76877ea)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/samtools-markdup/1.10",
+      "files_scanned": 2,
+      "lines_scanned": 2383,
+      "rules_applied": 37,
+      "findings": [
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "bam_markdup.c",
+          "line": 55,
+          "snippet": "int32_t max_length;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "92127be56a884779",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "bam_markdup.c",
+          "line": 668,
+          "snippet": "static inline int get_coordinate_positions(const char *qname, int *xpos, int *ypos) {",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "2d3e79325ab7e046",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "bam_markdup.c",
+          "line": 670,
+          "snippet": "int pos = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "c41000dd09f937f4",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "bam_markdup.c",
+          "line": 702,
+          "snippet": "int oxpos = 0, oypos = 0, dxpos = 0, dypos = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "f3c02720e6597577",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "bam_markdup.c",
+          "line": 1783,
+          "snippet": "case 'l': param.max_length = atoi(optarg); break;",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "468f57fd8550baa8",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "bam_markdup.c",
+          "line": 1789,
+          "snippet": "case 'd': param.opt_dist = atoi(optarg); break;",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "bf25c9bcb83037ae",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "bam_markdup.c",
+          "line": 677,
+          "snippet": "*xpos = pos + 1;",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "8ab604d169845882",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "bam_markdup.c",
+          "line": 679,
+          "snippet": "*ypos = pos + 1;",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "ecfaf9fad91b599c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "bam_markdup.c",
+          "line": 682,
+          "snippet": "*ypos = pos + 1;",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "ecfaf9fad91b599c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "bam_markdup.c",
+          "line": 684,
+          "snippet": "*xpos = pos + 1;",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "8ab604d169845882",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-001",
+          "title": "Coordinate shift between 0-based and 1-based systems",
+          "severity": "info",
+          "file": "bam_markdup.c",
+          "line": 686,
+          "snippet": "*ypos = pos + 1;",
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "tags": [
+            "coordinates"
+          ],
+          "fingerprint": "ecfaf9fad91b599c",
+          "analyzer": "bioaudit"
+        }
+      ],
+      "by_severity": {
+        "info": 5,
+        "low": 2,
+        "medium": 4
+      },
+      "languages": {
+        "c": 2
+      },
+      "suppressed": 0
+    },
+    "verdict": "WARN",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/samtools-markdup/20261207T214216Z-samtools-markdup-1.10/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "pcr-duplicates",
+      "base": "pcr-duplicates",
+      "kind": "mock",
+      "description": "6,000 pairs plus 10% exact PCR-duplicate pairs. Exactly the duplicate pairs by Picard's definition (both 5' ends equal) must be flagged, and no read may be lost.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30,
+        "duplicate_fraction": 0.1
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "samtools sort -n -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/byname.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/input/reads.sam \u0026\u0026 samtools fixmate -m /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/byname.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/fixmate.bam \u0026\u0026 samtools sort -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/sorted.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/fixmate.bam \u0026\u0026 samtools markdup -s /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/sorted.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/markdup.bam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/markdup.log \u0026\u0026 samtools view -h -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/markdup.sam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/markdup.bam",
+        "exit_code": 0,
+        "duration_ns": 1489701485,
+        "max_rss_kb": 37036,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "no-read-lost",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 13230 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 13230
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "duplicates-flagged",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "1242 rows as expected",
+          "observed": "1242",
+          "expected": "1242"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "duplicates",
+          "value": 1242
+        }
+      ],
+      "digests": {
+        "alignments": "ed0ab637e3320b1c"
+      },
+      "rows": {
+        "alignments": 13230
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 621,
+        "duplicate_reads": 1242,
+        "error_bases": 1183,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 54,
+        "n_hom": 29,
+        "n_indels": 9,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 74,
+        "n_variants": 83,
+        "planted_duplicate_pairs": 615,
+        "total_pairs": 6615
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/pcr-duplicates",
+      "duration_ns": 1883050061
+    },
+    {
+      "name": "no-duplicates",
+      "base": "no-duplicates",
+      "kind": "mock",
+      "description": "Without planted duplicates only coincidental ones may be flagged.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "samtools sort -n -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/byname.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/input/reads.sam \u0026\u0026 samtools fixmate -m /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/byname.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/fixmate.bam \u0026\u0026 samtools sort -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/sorted.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/fixmate.bam \u0026\u0026 samtools markdup -s /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/sorted.bam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/markdup.bam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/markdup.log \u0026\u0026 samtools view -h -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/markdup.sam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/markdup.bam",
+        "exit_code": 0,
+        "duration_ns": 232445956,
+        "max_rss_kb": 51476,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "duplicates-flagged",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "6 rows as expected",
+          "observed": "6",
+          "expected": "6"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "duplicates",
+          "value": 6
+        }
+      ],
+      "digests": {
+        "alignments": "1f7afeecf2509788"
+      },
+      "rows": {
+        "alignments": 12000
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 3,
+        "duplicate_reads": 6,
+        "error_bases": 1197,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 46,
+        "n_hom": 25,
+        "n_indels": 8,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 63,
+        "n_variants": 71,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 6000
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214216Z-samtools-markdup-1.10/tests/no-duplicates",
+      "duration_ns": 319929763
+    }
+  ],
+  "lineage": {
+    "tool": "samtools-markdup",
+    "versions": [
+      {
+        "version": "1.10",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:11.524969741Z",
+        "run_id": "20261207T214216Z-samtools-markdup-1.10",
+        "static_findings": 11,
+        "tests": 2
+      }
+    ],
+    "checks": [
+      {
+        "key": "pcr-duplicates/exit_status",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "exit 0"
+        }
+      },
+      {
+        "key": "pcr-duplicates/outputs_present",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "all present"
+        }
+      },
+      {
+        "key": "pcr-duplicates/deterministic",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "identical"
+        }
+      },
+      {
+        "key": "pcr-duplicates/no-read-lost",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "pcr-duplicates/duplicates-flagged",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "1242"
+        }
+      },
+      {
+        "key": "no-duplicates/exit_status",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "exit 0"
+        }
+      },
+      {
+        "key": "no-duplicates/outputs_present",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "all present"
+        }
+      },
+      {
+        "key": "no-duplicates/duplicates-flagged",
+        "statuses": {
+          "1.10": "PASS"
+        },
+        "observed": {
+          "1.10": "6"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "fp": "92127be56a884779",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "bam_markdup.c",
+        "line": 55,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10"
+        ]
+      },
+      {
+        "fp": "2d3e79325ab7e046",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "bam_markdup.c",
+        "line": 668,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10"
+        ]
+      },
+      {
+        "fp": "c41000dd09f937f4",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "bam_markdup.c",
+        "line": 670,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10"
+        ]
+      },
+      {
+        "fp": "f3c02720e6597577",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "bam_markdup.c",
+        "line": 702,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10"
+        ]
+      },
+      {
+        "fp": "468f57fd8550baa8",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "bam_markdup.c",
+        "line": 1783,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10"
+        ]
+      },
+      {
+        "fp": "bf25c9bcb83037ae",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "bam_markdup.c",
+        "line": 1789,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10"
+        ]
+      },
+      {
+        "fp": "8ab604d169845882",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "bam_markdup.c",
+        "line": 677,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10",
+          "1.10"
+        ]
+      },
+      {
+        "fp": "ecfaf9fad91b599c",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "bam_markdup.c",
+        "line": 679,
+        "first_seen": "1.10",
+        "last_seen": "1.10",
+        "versions": [
+          "1.10",
+          "1.10",
+          "1.10"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "pcr-duplicates/duplicates",
+        "values": {
+          "1.10": 1242
+        }
+      },
+      {
+        "key": "no-duplicates/duplicates",
+        "values": {
+          "1.10": 6
+        }
+      }
+    ],
+    "output_changes": null,
+    "events": null
+  },
+  "command_line": "bioaudit run samtools-markdup picard-markduplicates --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_8aeb76de-0714-44cd-952d-b1e3343455bd"
+}

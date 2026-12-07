@@ -1,0 +1,1242 @@
+{
+  "run_id": "20261207T214328Z-gatk-haplotypecaller-4.5.0.0",
+  "tool": {
+    "name": "gatk-haplotypecaller",
+    "title": "GATK HaplotypeCaller",
+    "description": "Germline short-variant discovery (SNPs and indels) via local de novo assembly of haplotypes.",
+    "homepage": "https://github.com/broadinstitute/gatk",
+    "language": "java",
+    "tags": [
+      "variant-calling",
+      "germline",
+      "gatk"
+    ],
+    "command": "{{.EnvDir}}/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R {{.In.reference}} -I {{.In.reads}} -L {{.In.intervals}} -O {{.Out.calls}}"
+  },
+  "version": "4.5.0.0",
+  "environment": {
+    "version": "4.5.0.0",
+    "kind": "setup",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0",
+    "reused": true
+  },
+  "started": "2026-12-07T21:43:26.956951427Z",
+  "finished": "2026-12-07T21:44:09.796698156Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "PASS",
+  "verdict_note": "0 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/broadinstitute/gatk (4.5.0.0 @ 8317d8b)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/gatk-haplotypecaller/4.5.0.0",
+      "files_scanned": 132,
+      "lines_scanned": 34120,
+      "rules_applied": 35,
+      "findings": null,
+      "by_severity": {},
+      "languages": {
+        "java": 132
+      },
+      "suppressed": 0
+    },
+    "verdict": "PASS",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/gatk-haplotypecaller/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "germline-30x",
+      "base": "germline-30x",
+      "kind": "mock",
+      "description": "Diploid sample at 30x with planted SNPs and indels (35% homozygous).",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x/prepared-output/1-reference/reference.fa -I /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x/prepared-output/2-reads/out/reads.bam -L /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x/input/targets.interval_list -O /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x/output/calls.vcf.gz",
+        "exit_code": 0,
+        "duration_ns": 4282124886,
+        "max_rss_kb": 357672,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x/output/stderr.txt",
+        "stderr_tail": "21:43:33.972 INFO  IntelPairHmm - Flush-to-zero (FTZ) is enabled when running PairHMM\n21:43:33.972 INFO  IntelPairHmm - Available threads: 4\n21:43:33.972 INFO  IntelPairHmm - Requested threads: 4\n21:43:33.972 INFO  PairHMM - Using the OpenMP multi-threaded AVX-accelerated native PairHMM implementation\n21:43:33.995 INFO  ProgressMeter - Starting traversal\n21:43:33.995 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute\n21:43:34.329 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position chr1:677 and possibly subsequent; at least 10 samples must have called genotypes\n21:43:36.479 INFO  HaplotypeCaller - 0 read(s) filtered by: MappingQualityReadFilter \n0 read(s) filtered by: MappingQualityAvailableReadFilter \n0 read(s) filtered by: MappedReadFilter \n0 read(s) filtered by: NotSecondaryAlignmentReadFilter \n0 read(s) filtered by: NotDuplicateReadFilter \n0 read(s) filtered by: PassesVendorQualityCheckReadFilter \n0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter \n0 read(s) filtered by: GoodCigarReadFilter \n0 read(s) filtered by: WellformedReadFilter \n0 total reads filtered out of 12000 reads processed\n21:43:36.482 INFO  ProgressMeter -           chr2:19360              0.0                   213           5138.7\n21:43:36.482 INFO  ProgressMeter - Traversal complete. Processed 213 total regions in 0.0 minutes.\n21:43:36.487 INFO  VectorLoglessPairHMM - Time spent in setup for JNI call : 0.005555347\n21:43:36.487 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 0.259273437\n21:43:36.487 INFO  SmithWatermanAligner - Total compute time in native Smith-Waterman : 0.03 sec\n21:43:36.488 INFO  HaplotypeCaller - Shutting down engine\n[December 7, 2026 at 9:43:36 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.05 minutes.\nRuntime.totalMemory()=185597952"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "snps",
+          "type": "variant_concordance",
+          "description": "Variant calls vs truth by CHROM:POS:REF:ALT: precision/recall per type and genotype concordance of true positives.",
+          "status": "PASS",
+          "message": "calls match the planted variants",
+          "observed": "snp: precision 100.00%, recall 100.00% (CI 95.07%–100.00%), F1 1.000, genotype concordance 100.00%; TP 74 FP 0 FN 0",
+          "expected": "precision ≥ 97.00%, recall ≥ 97.00%, genotypes ≥ 97.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 74
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 0
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 1
+            },
+            {
+              "name": "f1",
+              "value": 1
+            },
+            {
+              "name": "genotype_concordance",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "indels",
+          "type": "variant_concordance",
+          "description": "Variant calls vs truth by CHROM:POS:REF:ALT: precision/recall per type and genotype concordance of true positives.",
+          "status": "PASS",
+          "message": "calls match the planted variants",
+          "observed": "indel: precision 100.00%, recall 100.00% (CI 70.09%–100.00%), F1 1.000, genotype concordance 100.00%; TP 9 FP 0 FN 0",
+          "expected": "precision ≥ 90.00%, recall ≥ 90.00%, genotypes ≥ 90.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 9
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 0
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 1
+            },
+            {
+              "name": "f1",
+              "value": 1
+            },
+            {
+              "name": "genotype_concordance",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "version_swing:calls.QUAL",
+          "type": "version_swing",
+          "description": "calls.QUAL: 4.5.0.0 vs baseline 4.4.0.0",
+          "status": "PASS",
+          "message": "identical to 4.4.0.0",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 83
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "n_calls",
+          "value": 83
+        },
+        {
+          "name": "n_snp_calls",
+          "value": 74
+        },
+        {
+          "name": "n_indel_calls",
+          "value": 9
+        }
+      ],
+      "digests": {
+        "calls": "a958be4607765130"
+      },
+      "rows": {
+        "calls": 83
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 2,
+        "duplicate_reads": 4,
+        "error_bases": 1177,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 54,
+        "n_hom": 29,
+        "n_indels": 9,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 74,
+        "n_variants": 83,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 6000
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-30x",
+      "duration_ns": 13876218802,
+      "baseline_version": "4.4.0.0"
+    },
+    {
+      "name": "germline-10x",
+      "base": "germline-10x",
+      "kind": "mock",
+      "description": "Low coverage: recall may drop, precision should not.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 10
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x/prepared-output/1-reference/reference.fa -I /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x/prepared-output/2-reads/out/reads.bam -L /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x/input/targets.interval_list -O /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x/output/calls.vcf.gz",
+        "exit_code": 0,
+        "duration_ns": 3852407899,
+        "max_rss_kb": 333432,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x/output/stderr.txt",
+        "stderr_tail": "21:43:47.567 INFO  IntelPairHmm - Flush-to-zero (FTZ) is enabled when running PairHMM\n21:43:47.567 INFO  IntelPairHmm - Available threads: 4\n21:43:47.567 INFO  IntelPairHmm - Requested threads: 4\n21:43:47.568 INFO  PairHMM - Using the OpenMP multi-threaded AVX-accelerated native PairHMM implementation\n21:43:47.589 INFO  ProgressMeter - Starting traversal\n21:43:47.589 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute\n21:43:47.872 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position chr1:2387 and possibly subsequent; at least 10 samples must have called genotypes\n21:43:49.591 INFO  HaplotypeCaller - 0 read(s) filtered by: MappingQualityReadFilter \n0 read(s) filtered by: MappingQualityAvailableReadFilter \n0 read(s) filtered by: MappedReadFilter \n0 read(s) filtered by: NotSecondaryAlignmentReadFilter \n0 read(s) filtered by: NotDuplicateReadFilter \n0 read(s) filtered by: PassesVendorQualityCheckReadFilter \n0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter \n0 read(s) filtered by: GoodCigarReadFilter \n0 read(s) filtered by: WellformedReadFilter \n0 total reads filtered out of 4000 reads processed\n21:43:49.591 INFO  ProgressMeter -           chr2:19781              0.0                   210           6296.9\n21:43:49.591 INFO  ProgressMeter - Traversal complete. Processed 210 total regions in 0.0 minutes.\n21:43:49.594 INFO  VectorLoglessPairHMM - Time spent in setup for JNI call : 0.0028979500000000003\n21:43:49.594 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 0.25739110600000004\n21:43:49.595 INFO  SmithWatermanAligner - Total compute time in native Smith-Waterman : 0.02 sec\n21:43:49.595 INFO  HaplotypeCaller - Shutting down engine\n[December 7, 2026 at 9:43:49 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.04 minutes.\nRuntime.totalMemory()=160432128"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "snps",
+          "type": "variant_concordance",
+          "description": "Variant calls vs truth by CHROM:POS:REF:ALT: precision/recall per type and genotype concordance of true positives.",
+          "status": "PASS",
+          "message": "calls match the planted variants",
+          "observed": "snp: precision 100.00%, recall 95.24% (CI 86.91%–98.37%), F1 0.976, genotype concordance 100.00%; TP 60 FP 0 FN 3",
+          "expected": "precision ≥ 95.00%, recall ≥ 85.00%, genotypes ≥ 0.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 60
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 3
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 0.9523809523809523
+            },
+            {
+              "name": "f1",
+              "value": 0.975609756097561
+            },
+            {
+              "name": "genotype_concordance",
+              "value": 1
+            }
+          ],
+          "offenders": [
+            {
+              "key": "chr1:16338:T:G",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr1:17148:G:C",
+              "detail": "missed (false negative)"
+            },
+            {
+              "key": "chr2:17228:G:A",
+              "detail": "missed (false negative)"
+            }
+          ],
+          "offender_total": 3
+        },
+        {
+          "id": "indels",
+          "type": "variant_concordance",
+          "description": "Variant calls vs truth by CHROM:POS:REF:ALT: precision/recall per type and genotype concordance of true positives.",
+          "status": "PASS",
+          "message": "calls match the planted variants",
+          "observed": "indel: precision 100.00%, recall 100.00% (CI 67.56%–100.00%), F1 1.000, genotype concordance 100.00%; TP 8 FP 0 FN 0",
+          "expected": "precision ≥ 90.00%, recall ≥ 60.00%, genotypes ≥ 0.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 8
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 0
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 1
+            },
+            {
+              "name": "f1",
+              "value": 1
+            },
+            {
+              "name": "genotype_concordance",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "version_swing:calls.QUAL",
+          "type": "version_swing",
+          "description": "calls.QUAL: 4.5.0.0 vs baseline 4.4.0.0",
+          "status": "PASS",
+          "message": "identical to 4.4.0.0",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 68
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "n_calls",
+          "value": 68
+        },
+        {
+          "name": "n_snp_calls",
+          "value": 60
+        },
+        {
+          "name": "n_indel_calls",
+          "value": 8
+        }
+      ],
+      "digests": {
+        "calls": "dca3532625be2ba9"
+      },
+      "rows": {
+        "calls": 68
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 0,
+        "duplicate_reads": 0,
+        "error_bases": 416,
+        "genome_length": 40000,
+        "mean_coverage": 10,
+        "n_het": 46,
+        "n_hom": 25,
+        "n_indels": 8,
+        "n_pairs": 2000,
+        "n_reads": 4000,
+        "n_snps": 63,
+        "n_variants": 71,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 2000
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/germline-10x",
+      "duration_ns": 6311312859,
+      "baseline_version": "4.4.0.0"
+    },
+    {
+      "name": "read-order",
+      "base": "read-order",
+      "kind": "mock",
+      "description": "Shuffling the read records (re-sorted by the pre-processor) must give the same calls.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 1,
+        "coverage": 25
+      },
+      "seed": 3,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/prepared-output/1-reference/reference.fa -I /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/prepared-output/2-reads/out/reads.bam -L /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/input/targets.interval_list -O /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/output/calls.vcf.gz",
+        "exit_code": 0,
+        "duration_ns": 3343567577,
+        "max_rss_kb": 331928,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/output/stderr.txt",
+        "stderr_tail": "21:43:53.903 INFO  IntelPairHmm - Flush-to-zero (FTZ) is enabled when running PairHMM\n21:43:53.903 INFO  IntelPairHmm - Available threads: 4\n21:43:53.903 INFO  IntelPairHmm - Requested threads: 4\n21:43:53.903 INFO  PairHMM - Using the OpenMP multi-threaded AVX-accelerated native PairHMM implementation\n21:43:53.923 INFO  ProgressMeter - Starting traversal\n21:43:53.923 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute\n21:43:54.294 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position chr1:1169 and possibly subsequent; at least 10 samples must have called genotypes\n21:43:55.564 INFO  HaplotypeCaller - 0 read(s) filtered by: MappingQualityReadFilter \n0 read(s) filtered by: MappingQualityAvailableReadFilter \n0 read(s) filtered by: MappedReadFilter \n0 read(s) filtered by: NotSecondaryAlignmentReadFilter \n0 read(s) filtered by: NotDuplicateReadFilter \n0 read(s) filtered by: PassesVendorQualityCheckReadFilter \n0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter \n0 read(s) filtered by: GoodCigarReadFilter \n0 read(s) filtered by: WellformedReadFilter \n0 total reads filtered out of 5000 reads processed\n21:43:55.564 INFO  ProgressMeter -           chr1:18169              0.0                   118           4317.1\n21:43:55.565 INFO  ProgressMeter - Traversal complete. Processed 118 total regions in 0.0 minutes.\n21:43:55.571 INFO  VectorLoglessPairHMM - Time spent in setup for JNI call : 0.008384822\n21:43:55.571 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 0.16430075200000002\n21:43:55.571 INFO  SmithWatermanAligner - Total compute time in native Smith-Waterman : 0.02 sec\n21:43:55.572 INFO  HaplotypeCaller - Shutting down engine\n[December 7, 2026 at 9:43:55 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.03 minutes.\nRuntime.totalMemory()=161480704"
+      },
+      "variants": [
+        {
+          "name": "shuffled",
+          "exec": {
+            "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/variants/shuffled/prepared-output/1-reference/reference.fa -I /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/variants/shuffled/prepared-output/2-reads/out/reads.bam -L /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/input/targets.interval_list -O /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/variants/shuffled/output/calls.vcf.gz",
+            "exit_code": 0,
+            "duration_ns": 3462613211,
+            "max_rss_kb": 352340,
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/variants/shuffled/output/stdout.txt",
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order/variants/shuffled/output/stderr.txt",
+            "stderr_tail": "21:43:59.871 INFO  IntelPairHmm - Flush-to-zero (FTZ) is enabled when running PairHMM\n21:43:59.871 INFO  IntelPairHmm - Available threads: 4\n21:43:59.871 INFO  IntelPairHmm - Requested threads: 4\n21:43:59.871 INFO  PairHMM - Using the OpenMP multi-threaded AVX-accelerated native PairHMM implementation\n21:43:59.891 INFO  ProgressMeter - Starting traversal\n21:43:59.892 INFO  ProgressMeter -        Current Locus  Elapsed Minutes     Regions Processed   Regions/Minute\n21:44:00.301 WARN  InbreedingCoeff - InbreedingCoeff will not be calculated at position chr1:1169 and possibly subsequent; at least 10 samples must have called genotypes\n21:44:01.536 INFO  HaplotypeCaller - 0 read(s) filtered by: MappingQualityReadFilter \n0 read(s) filtered by: MappingQualityAvailableReadFilter \n0 read(s) filtered by: MappedReadFilter \n0 read(s) filtered by: NotSecondaryAlignmentReadFilter \n0 read(s) filtered by: NotDuplicateReadFilter \n0 read(s) filtered by: PassesVendorQualityCheckReadFilter \n0 read(s) filtered by: NonZeroReferenceLengthAlignmentReadFilter \n0 read(s) filtered by: GoodCigarReadFilter \n0 read(s) filtered by: WellformedReadFilter \n0 total reads filtered out of 5000 reads processed\n21:44:01.536 INFO  ProgressMeter -           chr1:18169              0.0                   118           4306.6\n21:44:01.536 INFO  ProgressMeter - Traversal complete. Processed 118 total regions in 0.0 minutes.\n21:44:01.542 INFO  VectorLoglessPairHMM - Time spent in setup for JNI call : 0.003733858\n21:44:01.542 INFO  PairHMM - Total compute time in PairHMM computeLogLikelihoods() : 0.201245803\n21:44:01.542 INFO  SmithWatermanAligner - Total compute time in native Smith-Waterman : 0.02 sec\n21:44:01.543 INFO  HaplotypeCaller - Shutting down engine\n[December 7, 2026 at 9:44:01 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.03 minutes.\nRuntime.totalMemory()=174063616"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "same-calls",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "same rows selected",
+          "observed": "0 missing, 0 extra",
+          "expected": "identical row sets"
+        },
+        {
+          "id": "same-qual",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 47 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 47
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "QUAL: base vs variant \"shuffled\"",
+              "x_label": "base",
+              "y_label": "shuffled",
+              "x": [
+                428.64,
+                1348.06,
+                1213.06,
+                294.64,
+                517.64,
+                497.64,
+                424.6,
+                618.64,
+                417.64,
+                422.64,
+                949.06,
+                168.64,
+                557.64,
+                341.64,
+                603.64,
+                395.64,
+                581.64,
+                487.6,
+                135.64,
+                864.06,
+                312.64,
+                402.64,
+                1199.06,
+                599.06,
+                920.06,
+                303.64,
+                389.64,
+                352.64,
+                582.64,
+                341.64,
+                571.02,
+                417.64,
+                833.06,
+                954.06,
+                473.64,
+                682.64,
+                911.06,
+                726.06,
+                981.06,
+                278.64,
+                382.64,
+                502.64,
+                393.64,
+                313.64,
+                536.64,
+                439.64,
+                897.06
+              ],
+              "y": [
+                428.64,
+                1348.06,
+                1213.06,
+                294.64,
+                517.64,
+                497.64,
+                424.6,
+                618.64,
+                417.64,
+                422.64,
+                949.06,
+                168.64,
+                557.64,
+                341.64,
+                603.64,
+                395.64,
+                581.64,
+                487.6,
+                135.64,
+                864.06,
+                312.64,
+                402.64,
+                1199.06,
+                599.06,
+                920.06,
+                303.64,
+                389.64,
+                352.64,
+                582.64,
+                341.64,
+                571.02,
+                417.64,
+                833.06,
+                954.06,
+                473.64,
+                682.64,
+                911.06,
+                726.06,
+                981.06,
+                278.64,
+                382.64,
+                502.64,
+                393.64,
+                313.64,
+                536.64,
+                439.64,
+                897.06
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:calls.QUAL",
+          "type": "version_swing",
+          "description": "calls.QUAL: 4.5.0.0 vs baseline 4.4.0.0",
+          "status": "PASS",
+          "message": "identical to 4.4.0.0",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 47
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "n_calls",
+          "value": 47
+        },
+        {
+          "name": "n_snp_calls",
+          "value": 44
+        },
+        {
+          "name": "n_indel_calls",
+          "value": 3
+        }
+      ],
+      "digests": {
+        "calls": "1eeddd87da64e3e5"
+      },
+      "rows": {
+        "calls": 47
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 2,
+        "duplicate_reads": 4,
+        "error_bases": 478,
+        "genome_length": 20000,
+        "mean_coverage": 25,
+        "n_het": 33,
+        "n_hom": 14,
+        "n_indels": 3,
+        "n_pairs": 2500,
+        "n_reads": 5000,
+        "n_snps": 44,
+        "n_variants": 47,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 2500
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/read-order",
+      "duration_ns": 11818053756,
+      "baseline_version": "4.4.0.0"
+    },
+    {
+      "name": "missing-read-groups",
+      "base": "missing-read-groups",
+      "kind": "mock",
+      "description": "GATK requires read groups; reads without them must be rejected.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 5000,
+        "chroms": 1,
+        "coverage": 10,
+        "read_groups": false
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups/prepared-output/1-reference/reference.fa -I /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups/prepared-output/2-reads/out/reads.bam -L /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups/input/targets.interval_list -O /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups/output/calls.vcf.gz",
+        "exit_code": 3,
+        "duration_ns": 1704861417,
+        "max_rss_kb": 268988,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups/output/stderr.txt",
+        "stderr_tail": "21:44:05.649 INFO  NativeLibraryLoader - Loading libgkl_utils.so from jar:file:/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/gatk/gatk-package-4.5.0.0-local.jar!/com/intel/gkl/native/libgkl_utils.so\n21:44:05.650 INFO  NativeLibraryLoader - Loading libgkl_smithwaterman.so from jar:file:/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/gatk/gatk-package-4.5.0.0-local.jar!/com/intel/gkl/native/libgkl_smithwaterman.so\n21:44:05.651 INFO  IntelSmithWaterman - Using CPU-supported AVX-512 instructions\n21:44:05.651 INFO  SmithWatermanAligner - Using AVX accelerated SmithWaterman implementation\n21:44:05.653 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output\n21:44:05.654 INFO  HaplotypeCaller - Shutting down engine\n[December 7, 2026 at 9:44:05 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.00 minutes.\nRuntime.totalMemory()=126877696\njava.lang.IllegalStateException: the sample list cannot be null or empty\n\tat org.broadinstitute.hellbender.utils.Utils.validate(Utils.java:814)\n\tat org.broadinstitute.hellbender.tools.walkers.genotyper.GenotypingEngine.\u003cinit\u003e(GenotypingEngine.java:70)\n\tat org.broadinstitute.hellbender.tools.walkers.genotyper.MinimalGenotypingEngine.\u003cinit\u003e(MinimalGenotypingEngine.java:46)\n\tat org.broadinstitute.hellbender.tools.walkers.genotyper.MinimalGenotypingEngine.\u003cinit\u003e(MinimalGenotypingEngine.java:35)\n\tat org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCallerEngine.initializeActiveRegionEvaluationGenotyperEngine(HaplotypeCallerEngine.java:445)\n\tat org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCallerEngine.initialize(HaplotypeCallerEngine.java:296)\n\tat org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCallerEngine.\u003cinit\u003e(HaplotypeCallerEngine.java:253)\n\tat org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller.buildHaplotypeCallerEngine(HaplotypeCaller.java:275)\n\tat org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller.onTraversalStart(HaplotypeCaller.java:266)\n\tat org.broadinstitute.hellbender.engine.GATKTool.doWork(GATKTool.java:1096)\n\tat org.broadinstitute.hellbender.cmdline.CommandLineProgram.runTool(CommandLineProgram.java:149)\n\tat org.broadinstitute.hellbender.cmdline.CommandLineProgram.instanceMainPostParseArgs(CommandLineProgram.java:198)\n\tat org.broadinstitute.hellbender.cmdline.CommandLineProgram.instanceMain(CommandLineProgram.java:217)\n\tat org.broadinstitute.hellbender.Main.runCommandLineProgram(Main.java:166)\n\tat org.broadinstitute.hellbender.Main.mainEntry(Main.java:209)\n\tat org.broadinstitute.hellbender.Main.main(Main.java:306)"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool rejected invalid input",
+          "observed": "exit 3",
+          "expected": "non-zero exit (input is invalid)"
+        }
+      ],
+      "truth_scalars": {
+        "duplicate_pairs": 0,
+        "duplicate_reads": 0,
+        "error_bases": 47,
+        "genome_length": 5000,
+        "mean_coverage": 10,
+        "n_het": 7,
+        "n_hom": 3,
+        "n_indels": 1,
+        "n_pairs": 250,
+        "n_reads": 500,
+        "n_snps": 9,
+        "n_variants": 10,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 250
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/missing-read-groups",
+      "duration_ns": 4116324490
+    },
+    {
+      "name": "contig-name-mismatch",
+      "base": "contig-name-mismatch",
+      "kind": "mock",
+      "description": "Reads call the contig \"1\", the reference \"chr1\".",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 5000,
+        "chroms": 1,
+        "coverage": 10
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/bin/gatk --java-options \"-Xmx2g\" HaplotypeCaller -R /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/prepared-output/1-reference/reference.fa -I /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/prepared-output/2-reads/out/reads.bam -L /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/input/targets.interval_list -O /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/output/calls.vcf.gz",
+        "exit_code": 2,
+        "duration_ns": 1657660700,
+        "max_rss_kb": 305660,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/output/stderr.txt",
+        "stderr_tail": "21:44:09.611 INFO  HaplotypeCaller - HTSJDK Version: 4.1.0\n21:44:09.611 INFO  HaplotypeCaller - Picard Version: 3.1.1\n21:44:09.611 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0\n21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2\n21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false\n21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true\n21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false\n21:44:09.611 INFO  HaplotypeCaller - Deflater: IntelDeflater\n21:44:09.612 INFO  HaplotypeCaller - Inflater: IntelInflater\n21:44:09.612 INFO  HaplotypeCaller - GCS max retries/reopens: 20\n21:44:09.612 INFO  HaplotypeCaller - Requester pays: disabled\n21:44:09.612 INFO  HaplotypeCaller - Initializing engine\n21:44:09.732 INFO  FeatureManager - Using codec IntervalListCodec to read file file:///home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/input/targets.interval_list\n21:44:09.749 INFO  IntervalArgumentCollection - Processing 4800 bp from intervals\n21:44:09.754 INFO  HaplotypeCaller - Shutting down engine\n[December 7, 2026 at 9:44:09 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.01 minutes.\nRuntime.totalMemory()=154140672\n***********************************************************************\n\nA USER ERROR has occurred: Input files reference and reads have incompatible contigs: No overlapping contigs found.\n  reference contigs = [chr1]\n  reads contigs = [1]\n\n***********************************************************************\nSet the system property GATK_STACKTRACE_ON_USER_EXCEPTION (--java-options '-DGATK_STACKTRACE_ON_USER_EXCEPTION=true') to print the stack trace."
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool rejected invalid input",
+          "observed": "exit 2",
+          "expected": "non-zero exit (input is invalid)"
+        }
+      ],
+      "truth_scalars": {
+        "duplicate_pairs": 0,
+        "duplicate_reads": 0,
+        "error_bases": 47,
+        "genome_length": 5000,
+        "mean_coverage": 10,
+        "n_het": 7,
+        "n_hom": 3,
+        "n_indels": 1,
+        "n_pairs": 250,
+        "n_reads": 500,
+        "n_snps": 9,
+        "n_variants": 10,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 250
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch",
+      "duration_ns": 4083208977
+    }
+  ],
+  "lineage": {
+    "tool": "gatk-haplotypecaller",
+    "versions": [
+      {
+        "version": "4.4.0.0",
+        "verdict": "PASS",
+        "time": "2026-12-07T21:42:26.254354286Z",
+        "run_id": "20261207T214231Z-gatk-haplotypecaller-4.4.0.0",
+        "static_findings": 0,
+        "tests": 5
+      },
+      {
+        "version": "4.5.0.0",
+        "verdict": "PASS",
+        "time": "2026-12-07T21:43:26.956951427Z",
+        "run_id": "20261207T214328Z-gatk-haplotypecaller-4.5.0.0",
+        "static_findings": 0,
+        "tests": 5
+      },
+      {
+        "version": "4.6.1.0",
+        "verdict": "PASS",
+        "time": "2026-12-07T19:50:12.086595456Z",
+        "run_id": "20261207T195013Z-gatk-haplotypecaller-4.6.1.0",
+        "static_findings": 0,
+        "tests": 5
+      }
+    ],
+    "checks": [
+      {
+        "key": "germline-30x/exit_status",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "exit 0",
+          "4.5.0.0": "exit 0",
+          "4.6.1.0": "exit 0"
+        }
+      },
+      {
+        "key": "germline-30x/outputs_present",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "all present",
+          "4.5.0.0": "all present",
+          "4.6.1.0": "all present"
+        }
+      },
+      {
+        "key": "germline-30x/deterministic",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "identical",
+          "4.5.0.0": "identical",
+          "4.6.1.0": "identical"
+        }
+      },
+      {
+        "key": "germline-30x/snps",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "snp: precision 100.00%, recall 100.00% (CI 95.07%–100.00%), F1 1.000, genotype concordance 100.00%; TP 74 FP 0 FN 0",
+          "4.5.0.0": "snp: precision 100.00%, recall 100.00% (CI 95.07%–100.00%), F1 1.000, genotype concordance 100.00%; TP 74 FP 0 FN 0",
+          "4.6.1.0": "snp: precision 100.00%, recall 100.00% (CI 95.07%–100.00%), F1 1.000, genotype concordance 100.00%; TP 74 FP 0 FN 0"
+        }
+      },
+      {
+        "key": "germline-30x/indels",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "indel: precision 100.00%, recall 100.00% (CI 70.09%–100.00%), F1 1.000, genotype concordance 100.00%; TP 9 FP 0 FN 0",
+          "4.5.0.0": "indel: precision 100.00%, recall 100.00% (CI 70.09%–100.00%), F1 1.000, genotype concordance 100.00%; TP 9 FP 0 FN 0",
+          "4.6.1.0": "indel: precision 100.00%, recall 100.00% (CI 70.09%–100.00%), F1 1.000, genotype concordance 100.00%; TP 9 FP 0 FN 0"
+        }
+      },
+      {
+        "key": "germline-10x/exit_status",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "exit 0",
+          "4.5.0.0": "exit 0",
+          "4.6.1.0": "exit 0"
+        }
+      },
+      {
+        "key": "germline-10x/outputs_present",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "all present",
+          "4.5.0.0": "all present",
+          "4.6.1.0": "all present"
+        }
+      },
+      {
+        "key": "germline-10x/snps",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "snp: precision 100.00%, recall 95.24% (CI 86.91%–98.37%), F1 0.976, genotype concordance 100.00%; TP 60 FP 0 FN 3",
+          "4.5.0.0": "snp: precision 100.00%, recall 95.24% (CI 86.91%–98.37%), F1 0.976, genotype concordance 100.00%; TP 60 FP 0 FN 3",
+          "4.6.1.0": "snp: precision 100.00%, recall 95.24% (CI 86.91%–98.37%), F1 0.976, genotype concordance 100.00%; TP 60 FP 0 FN 3"
+        }
+      },
+      {
+        "key": "germline-10x/indels",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "indel: precision 100.00%, recall 100.00% (CI 67.56%–100.00%), F1 1.000, genotype concordance 100.00%; TP 8 FP 0 FN 0",
+          "4.5.0.0": "indel: precision 100.00%, recall 100.00% (CI 67.56%–100.00%), F1 1.000, genotype concordance 100.00%; TP 8 FP 0 FN 0",
+          "4.6.1.0": "indel: precision 100.00%, recall 100.00% (CI 67.56%–100.00%), F1 1.000, genotype concordance 100.00%; TP 8 FP 0 FN 0"
+        }
+      },
+      {
+        "key": "read-order/exit_status",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "exit 0",
+          "4.5.0.0": "exit 0",
+          "4.6.1.0": "exit 0"
+        }
+      },
+      {
+        "key": "read-order/outputs_present",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "all present",
+          "4.5.0.0": "all present",
+          "4.6.1.0": "all present"
+        }
+      },
+      {
+        "key": "read-order/same-calls",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "0 missing, 0 extra",
+          "4.5.0.0": "0 missing, 0 extra",
+          "4.6.1.0": "0 missing, 0 extra"
+        }
+      },
+      {
+        "key": "read-order/same-qual",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "0 of 47 rows violate \"equal\"",
+          "4.5.0.0": "0 of 47 rows violate \"equal\"",
+          "4.6.1.0": "0 of 47 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "missing-read-groups/exit_status",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "exit 3",
+          "4.5.0.0": "exit 3",
+          "4.6.1.0": "exit 3"
+        }
+      },
+      {
+        "key": "contig-name-mismatch/exit_status",
+        "statuses": {
+          "4.4.0.0": "PASS",
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.4.0.0": "exit 2",
+          "4.5.0.0": "exit 2",
+          "4.6.1.0": "exit 2"
+        }
+      },
+      {
+        "key": "germline-30x/version_swing:calls.QUAL",
+        "statuses": {
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.5.0.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "4.6.1.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "germline-10x/version_swing:calls.QUAL",
+        "statuses": {
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.5.0.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "4.6.1.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "read-order/version_swing:calls.QUAL",
+        "statuses": {
+          "4.5.0.0": "PASS",
+          "4.6.1.0": "PASS"
+        },
+        "observed": {
+          "4.5.0.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "4.6.1.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      }
+    ],
+    "findings": null,
+    "metrics": [
+      {
+        "key": "germline-30x/n_calls",
+        "values": {
+          "4.4.0.0": 83,
+          "4.5.0.0": 83,
+          "4.6.1.0": 83
+        }
+      },
+      {
+        "key": "germline-30x/n_indel_calls",
+        "values": {
+          "4.4.0.0": 9,
+          "4.5.0.0": 9,
+          "4.6.1.0": 9
+        }
+      },
+      {
+        "key": "germline-30x/n_snp_calls",
+        "values": {
+          "4.4.0.0": 74,
+          "4.5.0.0": 74,
+          "4.6.1.0": 74
+        }
+      },
+      {
+        "key": "germline-10x/n_calls",
+        "values": {
+          "4.4.0.0": 68,
+          "4.5.0.0": 68,
+          "4.6.1.0": 68
+        }
+      },
+      {
+        "key": "germline-10x/n_indel_calls",
+        "values": {
+          "4.4.0.0": 8,
+          "4.5.0.0": 8,
+          "4.6.1.0": 8
+        }
+      },
+      {
+        "key": "germline-10x/n_snp_calls",
+        "values": {
+          "4.4.0.0": 60,
+          "4.5.0.0": 60,
+          "4.6.1.0": 60
+        }
+      },
+      {
+        "key": "read-order/n_snp_calls",
+        "values": {
+          "4.4.0.0": 44,
+          "4.5.0.0": 44,
+          "4.6.1.0": 44
+        }
+      },
+      {
+        "key": "read-order/n_calls",
+        "values": {
+          "4.4.0.0": 47,
+          "4.5.0.0": 47,
+          "4.6.1.0": 47
+        }
+      },
+      {
+        "key": "read-order/n_indel_calls",
+        "values": {
+          "4.4.0.0": 3,
+          "4.5.0.0": 3,
+          "4.6.1.0": 3
+        }
+      }
+    ],
+    "output_changes": null,
+    "events": null
+  },
+  "command_line": "bioaudit run gatk-haplotypecaller --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_0ee210a7-c3ee-46c0-88ce-e5a6df0704a7"
+}

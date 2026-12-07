@@ -1,0 +1,694 @@
+{
+  "run_id": "20261207T214306Z-picard-markduplicates-2.27.5",
+  "tool": {
+    "name": "picard-markduplicates",
+    "title": "Picard MarkDuplicates",
+    "description": "Duplicate marking of coordinate-sorted paired-end alignments with Picard MarkDuplicates, including its metrics file.",
+    "homepage": "https://github.com/broadinstitute/picard",
+    "language": "java",
+    "tags": [
+      "alignment",
+      "duplicates",
+      "dna-seq"
+    ],
+    "command": "picard -Xmx2g MarkDuplicates I={{.In.reads}} O={{.Out.alignments}} M={{.Out.metrics}} VALIDATION_STRINGENCY=LENIENT 2\u003e {{.OutDir}}/picard.log"
+  },
+  "version": "2.27.5",
+  "environment": {
+    "version": "2.27.5",
+    "kind": "conda",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/picard-markduplicates/2.27.5",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/picard-markduplicates/2.27.5.setup.log"
+  },
+  "started": "2026-12-07T21:43:00.177734604Z",
+  "finished": "2026-12-07T21:43:19.428142394Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "WARN",
+  "verdict_note": "10 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/broadinstitute/picard (2.27.5 @ 533e880)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/picard-markduplicates/2.27.5",
+      "files_scanned": 37,
+      "lines_scanned": 7525,
+      "rules_applied": 37,
+      "findings": [
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+          "line": 217,
+          "snippet": "int position = minIdenticalBases + hashNumber;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "665216bb3d2137d1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+          "line": 233,
+          "snippet": "private int compareTails(byte[] read1, byte[] read2, int start, int stop) {",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "023e7bf402e9f8cc",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+          "line": 234,
+          "snippet": "int position = skippedBases + i;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "c5794f8694e51a51",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+          "line": 313,
+          "snippet": "int length = this.in.readInt();",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "a061b2ba71605ebb",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+          "line": 422,
+          "snippet": "final int sizeInBytes;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "5ee4d2a80d3a9d2a",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/MarkDuplicates.java",
+          "line": 487,
+          "snippet": "final int sizeInBytes;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "98142be861c0eb87",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+          "line": 270,
+          "snippet": "final int startingOffset = !rec.getReadNegativeStrandFlag() ? 0 : bases.length;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "6c28dd423d81eec0",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+          "line": 271,
+          "snippet": "final int endOffset = !rec.getReadNegativeStrandFlag() ? bases.length : 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "854bc510928e00cb",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/util/OpticalDuplicateFinder.java",
+          "line": 122,
+          "snippet": "final int length = list.size();",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "1fdd6b96a6133b78",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/main/java/picard/sam/markduplicates/util/OpticalDuplicateFinder.java",
+          "line": 163,
+          "snippet": "final int length = list.size();",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "1fdd6b96a6133b78",
+          "analyzer": "bioaudit"
+        }
+      ],
+      "by_severity": {
+        "medium": 10
+      },
+      "languages": {
+        "java": 37
+      },
+      "suppressed": 0
+    },
+    "verdict": "WARN",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/picard-markduplicates/20261207T214306Z-picard-markduplicates-2.27.5/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "pcr-duplicates",
+      "base": "pcr-duplicates",
+      "kind": "mock",
+      "description": "6,000 pairs plus 10% exact PCR-duplicate pairs. Exactly the duplicate pairs by Picard's definition (both 5' ends equal) must be flagged and reported in the metrics, and no read may be lost.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30,
+        "duplicate_fraction": 0.1
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "picard -Xmx2g MarkDuplicates I=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates/input/reads.sam O=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates/output/markdup.sam M=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates/output/markdup_metrics.txt VALIDATION_STRINGENCY=LENIENT 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates/output/picard.log",
+        "exit_code": 0,
+        "duration_ns": 6690588860,
+        "max_rss_kb": 776632,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "no-read-lost",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 13230 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 13230
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "duplicates-flagged",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "1242 rows as expected",
+          "observed": "1242",
+          "expected": "1242"
+        },
+        {
+          "id": "metrics-duplicate-pairs",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value matches",
+          "observed": "READ_PAIR_DUPLICATES = 621",
+          "expected": "621"
+        },
+        {
+          "id": "metrics-pairs-examined",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value matches",
+          "observed": "READ_PAIRS_EXAMINED = 6615",
+          "expected": "6615"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "duplicates",
+          "value": 1242
+        },
+        {
+          "name": "read_pair_duplicates",
+          "value": 621
+        }
+      ],
+      "digests": {
+        "alignments": "f1314d339d355586",
+        "metrics": "05ead5686c4ca6d4"
+      },
+      "rows": {
+        "alignments": 13230,
+        "metrics": 1
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 621,
+        "duplicate_reads": 1242,
+        "error_bases": 1183,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 54,
+        "n_hom": 29,
+        "n_indels": 9,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 74,
+        "n_variants": 83,
+        "planted_duplicate_pairs": 615,
+        "total_pairs": 6615
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/pcr-duplicates",
+      "duration_ns": 8193305365
+    },
+    {
+      "name": "no-duplicates",
+      "base": "no-duplicates",
+      "kind": "mock",
+      "description": "Without planted duplicates only coincidental ones may be flagged.",
+      "generator": "genome.variants",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "picard -Xmx2g MarkDuplicates I=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates/input/reads.sam O=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates/output/markdup.sam M=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates/output/markdup_metrics.txt VALIDATION_STRINGENCY=LENIENT 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates/output/picard.log",
+        "exit_code": 0,
+        "duration_ns": 1369272120,
+        "max_rss_kb": 770044,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "duplicates-flagged",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "6 rows as expected",
+          "observed": "6",
+          "expected": "6"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "duplicates",
+          "value": 6
+        },
+        {
+          "name": "read_pair_duplicates",
+          "value": 3
+        }
+      ],
+      "digests": {
+        "alignments": "ab2ccba81e96d452",
+        "metrics": "16be408214cc9891"
+      },
+      "rows": {
+        "alignments": 12000,
+        "metrics": 1
+      },
+      "truth_scalars": {
+        "duplicate_pairs": 3,
+        "duplicate_reads": 6,
+        "error_bases": 1197,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 46,
+        "n_hom": 25,
+        "n_indels": 8,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 63,
+        "n_variants": 71,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 6000
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214306Z-picard-markduplicates-2.27.5/tests/no-duplicates",
+      "duration_ns": 1452006674
+    }
+  ],
+  "lineage": {
+    "tool": "picard-markduplicates",
+    "versions": [
+      {
+        "version": "2.27.5",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:43:00.177734604Z",
+        "run_id": "20261207T214306Z-picard-markduplicates-2.27.5",
+        "static_findings": 10,
+        "tests": 2
+      }
+    ],
+    "checks": [
+      {
+        "key": "pcr-duplicates/exit_status",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "exit 0"
+        }
+      },
+      {
+        "key": "pcr-duplicates/outputs_present",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "all present"
+        }
+      },
+      {
+        "key": "pcr-duplicates/deterministic",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "identical"
+        }
+      },
+      {
+        "key": "pcr-duplicates/no-read-lost",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "pcr-duplicates/duplicates-flagged",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "1242"
+        }
+      },
+      {
+        "key": "pcr-duplicates/metrics-duplicate-pairs",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "READ_PAIR_DUPLICATES = 621"
+        }
+      },
+      {
+        "key": "pcr-duplicates/metrics-pairs-examined",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "READ_PAIRS_EXAMINED = 6615"
+        }
+      },
+      {
+        "key": "no-duplicates/exit_status",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "exit 0"
+        }
+      },
+      {
+        "key": "no-duplicates/outputs_present",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "all present"
+        }
+      },
+      {
+        "key": "no-duplicates/duplicates-flagged",
+        "statuses": {
+          "2.27.5": "PASS"
+        },
+        "observed": {
+          "2.27.5": "6"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "fp": "665216bb3d2137d1",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+        "line": 217,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "023e7bf402e9f8cc",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+        "line": 233,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "c5794f8694e51a51",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+        "line": 234,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "a061b2ba71605ebb",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+        "line": 313,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "5ee4d2a80d3a9d2a",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+        "line": 422,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "98142be861c0eb87",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/MarkDuplicates.java",
+        "line": 487,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "6c28dd423d81eec0",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+        "line": 270,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "854bc510928e00cb",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+        "line": 271,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5"
+        ]
+      },
+      {
+        "fp": "1fdd6b96a6133b78",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/main/java/picard/sam/markduplicates/util/OpticalDuplicateFinder.java",
+        "line": 122,
+        "first_seen": "2.27.5",
+        "last_seen": "2.27.5",
+        "versions": [
+          "2.27.5",
+          "2.27.5"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "pcr-duplicates/duplicates",
+        "values": {
+          "2.27.5": 1242
+        }
+      },
+      {
+        "key": "pcr-duplicates/read_pair_duplicates",
+        "values": {
+          "2.27.5": 621
+        }
+      },
+      {
+        "key": "no-duplicates/duplicates",
+        "values": {
+          "2.27.5": 6
+        }
+      },
+      {
+        "key": "no-duplicates/read_pair_duplicates",
+        "values": {
+          "2.27.5": 3
+        }
+      }
+    ],
+    "output_changes": null,
+    "events": null
+  },
+  "command_line": "bioaudit run samtools-markdup picard-markduplicates --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_8aeb76de-0714-44cd-952d-b1e3343455bd"
+}

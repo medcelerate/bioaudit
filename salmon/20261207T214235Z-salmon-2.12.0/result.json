@@ -1,0 +1,4486 @@
+{
+  "run_id": "20261207T214235Z-salmon-2.12.0",
+  "tool": {
+    "name": "salmon",
+    "title": "Salmon quant (selective alignment)",
+    "description": "Transcript abundance estimation from paired-end RNA-seq with Salmon, automatic library-type detection.",
+    "homepage": "https://github.com/COMBINE-lab/salmon",
+    "language": "cpp",
+    "tags": [
+      "rna-seq",
+      "quantification"
+    ],
+    "command": "salmon quant -p 2 -i {{.In.salmon_index}} -l A -1 {{.In.reads_1}} -2 {{.In.reads_2}} -o {{.OutDir}}/quant 2\u003e {{.OutDir}}/salmon.log \u0026\u0026 cp {{.OutDir}}/quant/quant.sf {{.Out.quant}} \u0026\u0026 cp {{.OutDir}}/quant/lib_format_counts.json {{.Out.libtype}}"
+  },
+  "version": "2.12.0",
+  "environment": {
+    "version": "2.12.0",
+    "detected": "2.12.0",
+    "kind": "conda",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/salmon/2.12.0",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/salmon/2.12.0.setup.log"
+  },
+  "started": "2026-12-07T21:42:31.21041063Z",
+  "finished": "2026-12-07T21:42:39.038425274Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "WARN",
+  "verdict_note": "0 static finding(s); 6 test(s): 0 failing, 1 warning, 0 error check(s)",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/COMBINE-lab/salmon (v2.12.0 @ d71d133)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/salmon/v2.12.0",
+      "files_scanned": 0,
+      "lines_scanned": 0,
+      "rules_applied": 37,
+      "findings": null,
+      "by_severity": {},
+      "languages": {},
+      "suppressed": 0
+    },
+    "verdict": "PASS",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/salmon/20261207T214235Z-salmon-2.12.0/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "isoforms-stranded",
+      "base": "isoforms-stranded",
+      "kind": "mock",
+      "description": "60,000 reverse-stranded pairs from 24 genes, half with an exon-skipping second isoform. Estimated counts must track the true fragments per transcript, and the library must be detected as ISR.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "isoform_fraction": 0.5,
+        "pairs": 60000,
+        "strandedness": "reverse"
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/input/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/lib_format_counts.json",
+        "exit_code": 0,
+        "duration_ns": 119954520,
+        "max_rss_kb": 161532,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "library-type-detected",
+          "type": "expression",
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 1 rows violate (0.00%)",
+          "expected": "expected_format == 'ISR'"
+        },
+        {
+          "id": "all-fragments-assigned",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value within bounds",
+          "observed": "num_assigned = 60000",
+          "expected": "[59000, Inf]"
+        },
+        {
+          "id": "every-transcript-reported",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 35 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 35
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "counts-track-truth",
+          "type": "correlation",
+          "description": "Pearson/Spearman correlation between a column and truth (or another column) is at least `min`.",
+          "status": "PASS",
+          "message": "correlation acceptable",
+          "observed": "pearson r = 1.0000 (n=35)",
+          "expected": "≥ 0.99",
+          "stats": [
+            {
+              "name": "pearson",
+              "value": 0.9999829648266455
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "NumReads vs truth.true_count",
+              "x_label": "truth.true_count",
+              "y_label": "NumReads",
+              "x": [
+                433,
+                1011,
+                1919,
+                0,
+                0,
+                577,
+                917,
+                284,
+                519,
+                5724,
+                5374,
+                5358,
+                6624,
+                183,
+                3651,
+                235,
+                0,
+                4003,
+                1056,
+                616,
+                7031,
+                3959,
+                249,
+                129,
+                0,
+                0,
+                560,
+                186,
+                0,
+                0,
+                193,
+                44,
+                2841,
+                2335,
+                3989
+              ],
+              "y": [
+                402.898,
+                1041.102,
+                1919,
+                0,
+                0,
+                574.17,
+                919.83,
+                259.597,
+                543.403,
+                5724,
+                5374,
+                5371.477,
+                6610.523,
+                183,
+                3651,
+                235,
+                0,
+                4003,
+                1057.507,
+                614.493,
+                6997.561,
+                3992.439,
+                250.014,
+                127.986,
+                0,
+                0,
+                560,
+                186,
+                0,
+                0,
+                192.025,
+                44.975,
+                2841,
+                2335,
+                3989
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "counts-vs-truth",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 35 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 25 + 0.1·|truth| for ≥ 95.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 35
+            },
+            {
+              "name": "rmse",
+              "value": 12.679999623704377
+            },
+            {
+              "name": "mae",
+              "value": 6.156971428571431
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "NumReads vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "NumReads",
+              "x": [
+                433,
+                1011,
+                1919,
+                0,
+                0,
+                577,
+                917,
+                284,
+                519,
+                5724,
+                5374,
+                5358,
+                6624,
+                183,
+                3651,
+                235,
+                0,
+                4003,
+                1056,
+                616,
+                7031,
+                3959,
+                249,
+                129,
+                0,
+                0,
+                560,
+                186,
+                0,
+                0,
+                193,
+                44,
+                2841,
+                2335,
+                3989
+              ],
+              "y": [
+                402.898,
+                1041.102,
+                1919,
+                0,
+                0,
+                574.17,
+                919.83,
+                259.597,
+                543.403,
+                5724,
+                5374,
+                5371.477,
+                6610.523,
+                183,
+                3651,
+                235,
+                0,
+                4003,
+                1057.507,
+                614.493,
+                6997.561,
+                3992.439,
+                250.014,
+                127.986,
+                0,
+                0,
+                560,
+                186,
+                0,
+                0,
+                192.025,
+                44.975,
+                2841,
+                2335,
+                3989
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:quant.NumReads",
+          "type": "version_swing",
+          "description": "quant.NumReads: 2.12.0 vs baseline 2.0.1",
+          "status": "PASS",
+          "message": "small, consistent changes since 2.0.1",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9994, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 35
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 0.9994353472614342
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 5.887375015829383
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "2.12.0 vs 2.0.1 (red: swings / sign flips)",
+              "x_label": "2.0.1",
+              "y_label": "2.12.0",
+              "x": [
+                406.768,
+                1037.232,
+                1919,
+                0,
+                0,
+                578.504,
+                915.496,
+                262.234,
+                540.766,
+                5724,
+                5374,
+                5431.29,
+                6550.71,
+                183,
+                3651,
+                235,
+                0,
+                4003,
+                1074.169,
+                597.831,
+                7051.224,
+                3938.776,
+                250.064,
+                127.936,
+                0,
+                0,
+                560,
+                186,
+                0,
+                0,
+                192.855,
+                44.145,
+                2841,
+                2335,
+                3989
+              ],
+              "y": [
+                402.898,
+                1041.102,
+                1919,
+                0,
+                0,
+                574.17,
+                919.83,
+                259.597,
+                543.403,
+                5724,
+                5374,
+                5371.477,
+                6610.523,
+                183,
+                3651,
+                235,
+                0,
+                4003,
+                1057.507,
+                614.493,
+                6997.561,
+                3992.439,
+                250.014,
+                127.986,
+                0,
+                0,
+                560,
+                186,
+                0,
+                0,
+                192.025,
+                44.975,
+                2841,
+                2335,
+                3989
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:libtype",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"libtype\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "assigned",
+          "value": 60000
+        }
+      ],
+      "digests": {
+        "libtype": "74ad52aba6754791",
+        "quant": "40793590ce14dbe8"
+      },
+      "rows": {
+        "libtype": 1,
+        "quant": 35
+      },
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 93,
+        "n_pairs": 60000,
+        "n_reads": 120000,
+        "n_spliced_reads": 41969,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/isoforms-stranded",
+      "duration_ns": 1014560085,
+      "baseline_version": "2.0.1"
+    },
+    {
+      "name": "small-library-libtype",
+      "base": "small-library-libtype",
+      "kind": "mock",
+      "description": "The same reverse-stranded library with 20,000 pairs. With `-l A`, Salmon needs about 50,000 fragments to decide the library type; below that it quantifies the sample as unstranded (IU) without a warning, so reads from an antisense-overlapping gene would be counted on the wrong strand.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "seed": 5,
+      "status": "PASS",
+      "exec": {
+        "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/input/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/lib_format_counts.json",
+        "exit_code": 0,
+        "duration_ns": 65742600,
+        "max_rss_kb": 161532,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "library-type-detected",
+          "type": "expression",
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 1 rows violate (0.00%)",
+          "expected": "expected_format == 'ISR'"
+        },
+        {
+          "id": "version_swing:quant.NumReads",
+          "type": "version_swing",
+          "description": "quant.NumReads: 2.12.0 vs baseline 2.0.1",
+          "status": "PASS",
+          "message": "identical to 2.0.1",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 24
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:libtype",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"libtype\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "assigned",
+          "value": 20000
+        }
+      ],
+      "digests": {
+        "libtype": "79e55aaf75c0d7fc",
+        "quant": "c5c0901c21e84fd6"
+      },
+      "rows": {
+        "libtype": 1,
+        "quant": 24
+      },
+      "truth_scalars": {
+        "genome_length": 95112,
+        "n_genes": 24,
+        "n_junctions": 70,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14525,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/small-library-libtype",
+      "duration_ns": 390023606,
+      "baseline_version": "2.0.1"
+    },
+    {
+      "name": "single-isoform",
+      "base": "single-isoform",
+      "kind": "mock",
+      "description": "Without alternative isoforms there is no ambiguity, so counts must be near exact.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/input/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/lib_format_counts.json",
+        "exit_code": 0,
+        "duration_ns": 58808540,
+        "max_rss_kb": 161532,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "counts-vs-truth",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 5 + 0.02·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "NumReads vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "NumReads",
+              "x": [
+                768,
+                759,
+                301,
+                367,
+                675,
+                722,
+                787,
+                310,
+                357,
+                69,
+                1098,
+                208,
+                936,
+                168,
+                0,
+                792,
+                394,
+                313,
+                46,
+                174,
+                9493,
+                253,
+                219,
+                791
+              ],
+              "y": [
+                768,
+                759,
+                301,
+                367,
+                675,
+                722,
+                787,
+                310,
+                357,
+                69,
+                1098,
+                208,
+                936,
+                168,
+                0,
+                792,
+                394,
+                313,
+                46,
+                174,
+                9493,
+                253,
+                219,
+                791
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:quant.NumReads",
+          "type": "version_swing",
+          "description": "quant.NumReads: 2.12.0 vs baseline 2.0.1",
+          "status": "PASS",
+          "message": "identical to 2.0.1",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 24
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:libtype",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"libtype\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "assigned",
+          "value": 20000
+        }
+      ],
+      "digests": {
+        "libtype": "79e55aaf75c0d7fc",
+        "quant": "f51a4f27bd8c118f"
+      },
+      "rows": {
+        "libtype": 1,
+        "quant": 24
+      },
+      "truth_scalars": {
+        "genome_length": 114294,
+        "n_genes": 24,
+        "n_junctions": 83,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14597,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/single-isoform",
+      "duration_ns": 389409363,
+      "baseline_version": "2.0.1"
+    },
+    {
+      "name": "unstranded",
+      "base": "unstranded",
+      "kind": "mock",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "isoform_fraction": 0.5,
+        "pairs": 15000,
+        "strandedness": "unstranded"
+      },
+      "seed": 3,
+      "status": "WARN",
+      "exec": {
+        "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/input/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/lib_format_counts.json",
+        "exit_code": 0,
+        "duration_ns": 54392950,
+        "max_rss_kb": 161532,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "library-type-detected",
+          "type": "expression",
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 1 rows violate (0.00%)",
+          "expected": "expected_format == 'IU'"
+        },
+        {
+          "id": "counts-track-truth",
+          "type": "correlation",
+          "description": "Pearson/Spearman correlation between a column and truth (or another column) is at least `min`.",
+          "status": "PASS",
+          "message": "correlation acceptable",
+          "observed": "pearson r = 1.0000 (n=36)",
+          "expected": "≥ 0.99",
+          "stats": [
+            {
+              "name": "pearson",
+              "value": 0.9999754281921306
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "NumReads vs truth.true_count",
+              "x_label": "truth.true_count",
+              "y_label": "NumReads",
+              "x": [
+                0,
+                32,
+                330,
+                140,
+                172,
+                31,
+                1681,
+                210,
+                40,
+                35,
+                73,
+                411,
+                93,
+                312,
+                466,
+                575,
+                277,
+                44,
+                62,
+                76,
+                88,
+                200,
+                4288,
+                102,
+                137,
+                515,
+                128,
+                33,
+                49,
+                41,
+                302,
+                615,
+                0,
+                455,
+                1156,
+                1831
+              ],
+              "y": [
+                0,
+                32,
+                308.909,
+                161.091,
+                169.779,
+                33.221,
+                1681,
+                207.234,
+                42.766,
+                33.474,
+                74.526,
+                412.281,
+                91.719,
+                316.597,
+                461.403,
+                577.601,
+                274.399,
+                44,
+                59.744,
+                78.256,
+                88,
+                200,
+                4288,
+                104.256,
+                134.744,
+                515,
+                125.626,
+                35.374,
+                49.167,
+                40.833,
+                307.615,
+                609.385,
+                0,
+                455,
+                1156,
+                1831
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:quant.NumReads",
+          "type": "version_swing",
+          "description": "quant.NumReads: 2.12.0 vs baseline 2.0.1",
+          "status": "WARN",
+          "message": "results changed since 2.0.1: 1 material swings, 0 significance calls changed",
+          "observed": "0 sign flips, 1 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9990, KS p=0.999324, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 36
+            },
+            {
+              "name": "swings",
+              "value": 1
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 0.9989702664435577
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 12.544156703278677
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 1.0820000000000007
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "offenders": [
+            {
+              "key": "GENE0003.t2",
+              "detail": "swing: 2.0.1 = 140.968 → 2.12.0 = 161.091 (robust z = 12.5)"
+            }
+          ],
+          "offender_total": 1,
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "2.12.0 vs 2.0.1 (red: swings / sign flips)",
+              "x_label": "2.0.1",
+              "y_label": "2.12.0",
+              "x": [
+                0,
+                32,
+                329.032,
+                140.968,
+                171.906,
+                31.094,
+                1681,
+                207.441,
+                42.559,
+                34.575,
+                73.425,
+                418.994,
+                85.006,
+                330.498,
+                447.502,
+                595.373,
+                256.627,
+                44,
+                61.813,
+                76.187,
+                88,
+                200,
+                4288,
+                107.757,
+                131.243,
+                515,
+                126.689,
+                34.311,
+                49.208,
+                40.792,
+                319.521,
+                597.479,
+                0,
+                455,
+                1156,
+                1831
+              ],
+              "y": [
+                0,
+                32,
+                308.909,
+                161.091,
+                169.779,
+                33.221,
+                1681,
+                207.234,
+                42.766,
+                33.474,
+                74.526,
+                412.281,
+                91.719,
+                316.597,
+                461.403,
+                577.601,
+                274.399,
+                44,
+                59.744,
+                78.256,
+                88,
+                200,
+                4288,
+                104.256,
+                134.744,
+                515,
+                125.626,
+                35.374,
+                49.167,
+                40.833,
+                307.615,
+                609.385,
+                0,
+                455,
+                1156,
+                1831
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:libtype",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"libtype\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "assigned",
+          "value": 15000
+        }
+      ],
+      "digests": {
+        "libtype": "9203610cbd6d323c",
+        "quant": "4a34e7486c17940a"
+      },
+      "rows": {
+        "libtype": 1,
+        "quant": 36
+      },
+      "truth_scalars": {
+        "genome_length": 90828,
+        "n_genes": 24,
+        "n_junctions": 83,
+        "n_pairs": 15000,
+        "n_reads": 30000,
+        "n_spliced_reads": 10455,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/unstranded",
+      "duration_ns": 316942559,
+      "baseline_version": "2.0.1"
+    },
+    {
+      "name": "invariances",
+      "base": "invariances",
+      "kind": "mock",
+      "description": "Shuffling read order changes the order of Salmon's online EM phase; between exon-skipping isoforms that share most of their sequence the estimates may move slightly, but not by more than a few percent.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "isoform_fraction": 0.5,
+        "pairs": 10000,
+        "strandedness": "reverse"
+      },
+      "seed": 4,
+      "status": "PASS",
+      "exec": {
+        "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/input/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/lib_format_counts.json",
+        "exit_code": 0,
+        "duration_ns": 51711415,
+        "max_rss_kb": 161532,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/output/stderr.txt"
+      },
+      "variants": [
+        {
+          "name": "reads-shuffled",
+          "exec": {
+            "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/input/1-permute_fastq_pairs/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/input/1-permute_fastq_pairs/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/lib_format_counts.json",
+            "exit_code": 0,
+            "duration_ns": 44692063,
+            "max_rss_kb": 161532,
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/stdout.txt",
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances/variants/reads-shuffled/output/stderr.txt"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "independent-of-read-order",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 36 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 36
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "NumReads: base vs variant \"reads-shuffled\"",
+              "x_label": "base",
+              "y_label": "reads-shuffled",
+              "x": [
+                0,
+                376,
+                200.317,
+                127.683,
+                0,
+                0,
+                253,
+                154,
+                613.05,
+                207.95,
+                2233,
+                372,
+                434.319,
+                485.681,
+                48,
+                38.905,
+                37.095,
+                167,
+                34.701,
+                49.299,
+                509,
+                255,
+                29.758,
+                84.242,
+                56.969,
+                17.031,
+                582.13,
+                188.87,
+                70.776,
+                38.224,
+                0,
+                0,
+                460,
+                166,
+                1298.941,
+                411.059
+              ],
+              "y": [
+                0,
+                376,
+                200.317,
+                127.683,
+                0,
+                0,
+                253,
+                154,
+                613.05,
+                207.95,
+                2233,
+                372,
+                434.319,
+                485.681,
+                48,
+                38.905,
+                37.095,
+                167,
+                34.701,
+                49.299,
+                509,
+                255,
+                29.758,
+                84.242,
+                56.969,
+                17.031,
+                582.13,
+                188.87,
+                70.776,
+                38.224,
+                0,
+                0,
+                460,
+                166,
+                1298.941,
+                411.059
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:quant.NumReads",
+          "type": "version_swing",
+          "description": "quant.NumReads: 2.12.0 vs baseline 2.0.1",
+          "status": "PASS",
+          "message": "small, consistent changes since 2.0.1",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9990, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 36
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 0.9989677419354839
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 10.773611467288141
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 1.626999999999999
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "2.12.0 vs 2.0.1 (red: swings / sign flips)",
+              "x_label": "2.0.1",
+              "y_label": "2.12.0",
+              "x": [
+                0,
+                376,
+                206.075,
+                121.925,
+                0,
+                0,
+                253,
+                154,
+                630.01,
+                190.99,
+                2233,
+                372,
+                456.744,
+                463.256,
+                48,
+                42.899,
+                33.101,
+                167,
+                34.711,
+                49.289,
+                509,
+                255,
+                33.545,
+                80.455,
+                63.683,
+                10.317,
+                585.823,
+                185.177,
+                74.02,
+                34.98,
+                0,
+                0,
+                460,
+                166,
+                1324.929,
+                385.071
+              ],
+              "y": [
+                0,
+                376,
+                200.317,
+                127.683,
+                0,
+                0,
+                253,
+                154,
+                613.05,
+                207.95,
+                2233,
+                372,
+                434.319,
+                485.681,
+                48,
+                38.905,
+                37.095,
+                167,
+                34.701,
+                49.299,
+                509,
+                255,
+                29.758,
+                84.242,
+                56.969,
+                17.031,
+                582.13,
+                188.87,
+                70.776,
+                38.224,
+                0,
+                0,
+                460,
+                166,
+                1298.941,
+                411.059
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:libtype",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"libtype\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "assigned",
+          "value": 10000
+        }
+      ],
+      "digests": {
+        "libtype": "6ee46fad37b72e3b",
+        "quant": "797f703b4f362de4"
+      },
+      "rows": {
+        "libtype": 1,
+        "quant": 36
+      },
+      "truth_scalars": {
+        "genome_length": 105814,
+        "n_genes": 24,
+        "n_junctions": 97,
+        "n_pairs": 10000,
+        "n_reads": 20000,
+        "n_spliced_reads": 7085,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/invariances",
+      "duration_ns": 372657127,
+      "baseline_version": "2.0.1"
+    },
+    {
+      "name": "mates-out-of-sync",
+      "base": "mates-out-of-sync",
+      "kind": "mock",
+      "description": "Read 2 is missing records, so mates no longer pair up.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 3000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "salmon quant -p 2 -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/prepared-output/1-salmon_index -l A -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/transformed/1-drop_fastq_records/reads_2.fq -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/quant 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/salmon.log \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/quant/quant.sf /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/quant.tsv \u0026\u0026 cp /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/quant/lib_format_counts.json /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/lib_format_counts.json",
+        "exit_code": 1,
+        "duration_ns": 11949119,
+        "max_rss_kb": 161532,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool rejected invalid input",
+          "observed": "exit 1",
+          "expected": "non-zero exit (input is invalid)"
+        }
+      ],
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 3000,
+        "n_reads": 6000,
+        "n_spliced_reads": 2174,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214235Z-salmon-2.12.0/tests/mates-out-of-sync",
+      "duration_ns": 121696766
+    }
+  ],
+  "known_issues": [
+    {
+      "ID": "SALMON-AUTO-LIBTYPE-50K",
+      "Title": "With -l A, libraries of fewer than ~50,000 fragments are silently quantified as unstranded (IU) instead of the detected type; nothing in the log says detection did not happen",
+      "Checks": [
+        "small-library-libtype/library-type-detected"
+      ],
+      "URL": "",
+      "Versions": [
+        "1.5.2",
+        "1.10.3"
+      ],
+      "Notes": "Found by bioaudit: 49,000 stranded pairs → IU, 51,000 → ISR (Salmon 1.10.3). Salmon 2.x detects the type on the same 20,000 pairs. With 1.x, pass the library type explicitly (e.g. -l ISR) for small libraries."
+    }
+  ],
+  "lineage": {
+    "tool": "salmon",
+    "versions": [
+      {
+        "version": "1.5.2",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:41:53.339061659Z",
+        "run_id": "20261207T214159Z-salmon-1.5.2",
+        "static_findings": 144,
+        "tests": 6
+      },
+      {
+        "version": "1.10.3",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:07.325961897Z",
+        "run_id": "20261207T214214Z-salmon-1.10.3",
+        "static_findings": 135,
+        "tests": 6
+      },
+      {
+        "version": "2.0.1",
+        "verdict": "PASS",
+        "time": "2026-12-07T21:42:22.002033084Z",
+        "run_id": "20261207T214226Z-salmon-2.0.1",
+        "static_findings": 0,
+        "tests": 6
+      },
+      {
+        "version": "2.12.0",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:31.21041063Z",
+        "run_id": "20261207T214235Z-salmon-2.12.0",
+        "static_findings": 0,
+        "tests": 6
+      }
+    ],
+    "checks": [
+      {
+        "key": "isoforms-stranded/exit_status",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "exit 0",
+          "1.5.2": "exit 0",
+          "2.0.1": "exit 0",
+          "2.12.0": "exit 0"
+        }
+      },
+      {
+        "key": "isoforms-stranded/outputs_present",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "all present",
+          "1.5.2": "all present",
+          "2.0.1": "all present",
+          "2.12.0": "all present"
+        }
+      },
+      {
+        "key": "isoforms-stranded/library-type-detected",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 of 1 rows violate (0.00%)",
+          "1.5.2": "0 of 1 rows violate (0.00%)",
+          "2.0.1": "0 of 1 rows violate (0.00%)",
+          "2.12.0": "0 of 1 rows violate (0.00%)"
+        }
+      },
+      {
+        "key": "isoforms-stranded/all-fragments-assigned",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "num_assigned = 60000",
+          "1.5.2": "num_assigned = 60000",
+          "2.0.1": "num_assigned = 60000",
+          "2.12.0": "num_assigned = 60000"
+        }
+      },
+      {
+        "key": "isoforms-stranded/every-transcript-reported",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 missing, 0 unexpected, 0 duplicated",
+          "1.5.2": "0 missing, 0 unexpected, 0 duplicated",
+          "2.0.1": "0 missing, 0 unexpected, 0 duplicated",
+          "2.12.0": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "isoforms-stranded/counts-track-truth",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "pearson r = 1.0000 (n=35)",
+          "1.5.2": "pearson r = 0.9999 (n=35)",
+          "2.0.1": "pearson r = 1.0000 (n=35)",
+          "2.12.0": "pearson r = 1.0000 (n=35)"
+        }
+      },
+      {
+        "key": "isoforms-stranded/counts-vs-truth",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 of 35 outside tolerance (0.00%)",
+          "1.5.2": "0 of 35 outside tolerance (0.00%)",
+          "2.0.1": "0 of 35 outside tolerance (0.00%)",
+          "2.12.0": "0 of 35 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "small-library-libtype/exit_status",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "exit 0",
+          "1.5.2": "exit 0",
+          "2.0.1": "exit 0",
+          "2.12.0": "exit 0"
+        }
+      },
+      {
+        "key": "small-library-libtype/outputs_present",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "all present",
+          "1.5.2": "all present",
+          "2.0.1": "all present",
+          "2.12.0": "all present"
+        }
+      },
+      {
+        "key": "small-library-libtype/library-type-detected",
+        "statuses": {
+          "1.10.3": "XFAIL",
+          "1.5.2": "XFAIL",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "1 of 1 rows violate (100.00%)",
+          "1.5.2": "1 of 1 rows violate (100.00%)",
+          "2.0.1": "0 of 1 rows violate (0.00%)",
+          "2.12.0": "0 of 1 rows violate (0.00%)"
+        },
+        "fixed": "2.0.1",
+        "present_since": "1.5.2"
+      },
+      {
+        "key": "single-isoform/exit_status",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "exit 0",
+          "1.5.2": "exit 0",
+          "2.0.1": "exit 0",
+          "2.12.0": "exit 0"
+        }
+      },
+      {
+        "key": "single-isoform/outputs_present",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "all present",
+          "1.5.2": "all present",
+          "2.0.1": "all present",
+          "2.12.0": "all present"
+        }
+      },
+      {
+        "key": "single-isoform/counts-vs-truth",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 of 24 outside tolerance (0.00%)",
+          "1.5.2": "0 of 24 outside tolerance (0.00%)",
+          "2.0.1": "0 of 24 outside tolerance (0.00%)",
+          "2.12.0": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "unstranded/exit_status",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "exit 0",
+          "1.5.2": "exit 0",
+          "2.0.1": "exit 0",
+          "2.12.0": "exit 0"
+        }
+      },
+      {
+        "key": "unstranded/outputs_present",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "all present",
+          "1.5.2": "all present",
+          "2.0.1": "all present",
+          "2.12.0": "all present"
+        }
+      },
+      {
+        "key": "unstranded/library-type-detected",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 of 1 rows violate (0.00%)",
+          "1.5.2": "0 of 1 rows violate (0.00%)",
+          "2.0.1": "0 of 1 rows violate (0.00%)",
+          "2.12.0": "0 of 1 rows violate (0.00%)"
+        }
+      },
+      {
+        "key": "unstranded/counts-track-truth",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "pearson r = 0.9999 (n=36)",
+          "1.5.2": "pearson r = 0.9999 (n=36)",
+          "2.0.1": "pearson r = 0.9999 (n=36)",
+          "2.12.0": "pearson r = 1.0000 (n=36)"
+        }
+      },
+      {
+        "key": "invariances/exit_status",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "exit 0",
+          "1.5.2": "exit 0",
+          "2.0.1": "exit 0",
+          "2.12.0": "exit 0"
+        }
+      },
+      {
+        "key": "invariances/outputs_present",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "all present",
+          "1.5.2": "all present",
+          "2.0.1": "all present",
+          "2.12.0": "all present"
+        }
+      },
+      {
+        "key": "invariances/independent-of-read-order",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 of 36 rows violate \"equal\"",
+          "1.5.2": "0 of 36 rows violate \"equal\"",
+          "2.0.1": "0 of 36 rows violate \"equal\"",
+          "2.12.0": "0 of 36 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "mates-out-of-sync/exit_status",
+        "statuses": {
+          "1.10.3": "WARN",
+          "1.5.2": "WARN",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "exit 0",
+          "1.5.2": "exit 0",
+          "2.0.1": "exit 1",
+          "2.12.0": "exit 1"
+        }
+      },
+      {
+        "key": "mates-out-of-sync/outputs_present",
+        "statuses": {
+          "1.10.3": "PASS",
+          "1.5.2": "PASS"
+        },
+        "observed": {
+          "1.10.3": "all present",
+          "1.5.2": "all present"
+        }
+      },
+      {
+        "key": "isoforms-stranded/version_swing:quant.NumReads",
+        "statuses": {
+          "1.10.3": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.12.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9994, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "isoforms-stranded/version_swing:libtype",
+        "statuses": {
+          "1.10.3": "SKIP",
+          "2.0.1": "SKIP",
+          "2.12.0": "SKIP"
+        },
+        "observed": {
+          "1.10.3": "",
+          "2.0.1": "",
+          "2.12.0": ""
+        }
+      },
+      {
+        "key": "small-library-libtype/version_swing:quant.NumReads",
+        "statuses": {
+          "1.10.3": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.12.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "small-library-libtype/version_swing:libtype",
+        "statuses": {
+          "1.10.3": "SKIP",
+          "2.0.1": "SKIP",
+          "2.12.0": "SKIP"
+        },
+        "observed": {
+          "1.10.3": "",
+          "2.0.1": "",
+          "2.12.0": ""
+        }
+      },
+      {
+        "key": "single-isoform/version_swing:quant.NumReads",
+        "statuses": {
+          "1.10.3": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.12.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "single-isoform/version_swing:libtype",
+        "statuses": {
+          "1.10.3": "SKIP",
+          "2.0.1": "SKIP",
+          "2.12.0": "SKIP"
+        },
+        "observed": {
+          "1.10.3": "",
+          "2.0.1": "",
+          "2.12.0": ""
+        }
+      },
+      {
+        "key": "unstranded/version_swing:quant.NumReads",
+        "statuses": {
+          "1.10.3": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "WARN"
+        },
+        "observed": {
+          "1.10.3": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9987, KS p=1, +0/−0 rows",
+          "2.12.0": "0 sign flips, 1 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9990, KS p=0.999324, +0/−0 rows"
+        }
+      },
+      {
+        "key": "unstranded/version_swing:libtype",
+        "statuses": {
+          "1.10.3": "SKIP",
+          "2.0.1": "SKIP",
+          "2.12.0": "SKIP"
+        },
+        "observed": {
+          "1.10.3": "",
+          "2.0.1": "",
+          "2.12.0": ""
+        }
+      },
+      {
+        "key": "invariances/version_swing:quant.NumReads",
+        "statuses": {
+          "1.10.3": "PASS",
+          "2.0.1": "PASS",
+          "2.12.0": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9995, KS p=1, +0/−0 rows",
+          "2.0.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9985, KS p=1, +0/−0 rows",
+          "2.12.0": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 0.9990, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "invariances/version_swing:libtype",
+        "statuses": {
+          "1.10.3": "SKIP",
+          "2.0.1": "SKIP",
+          "2.12.0": "SKIP"
+        },
+        "observed": {
+          "1.10.3": "",
+          "2.0.1": "",
+          "2.12.0": ""
+        }
+      },
+      {
+        "key": "mates-out-of-sync/version_swing:quant.NumReads",
+        "statuses": {
+          "1.10.3": "PASS"
+        },
+        "observed": {
+          "1.10.3": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "mates-out-of-sync/version_swing:libtype",
+        "statuses": {
+          "1.10.3": "SKIP"
+        },
+        "observed": {
+          "1.10.3": ""
+        }
+      }
+    ],
+    "findings": [
+      {
+        "fp": "601ff98dce3577d1",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/AlignmentModel.hpp",
+        "line": 57,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "7d06487478f2f0fe",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/DistributionUtils.hpp",
+        "line": 89,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "d09e871047689fb1",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/EffectiveLengthStats.hpp",
+        "line": 15,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "b6dd63ed55445c47",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/GenomicFeature.hpp",
+        "line": 59,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "b663cbf12131b0b9",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/KmerContext.hpp",
+        "line": 38,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "29fee524e467fdaf",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/OutputUnmappedFilter.hpp",
+        "line": 42,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "11aec80a3bab567e",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/ReadExperiment.hpp",
+        "line": 301,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "0190cceb94303b70",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/ReadExperiment.hpp",
+        "line": 364,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2722abd809571e2d",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/ReadKmerDist.hpp",
+        "line": 46,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5d4079abe73992be",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/ReadKmerDist.hpp",
+        "line": 47,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5aa8f9164c171146",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SBModel.hpp",
+        "line": 60,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "f8371ed273445731",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SBModel.hpp",
+        "line": 61,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "4a583b1687b1d429",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SBModel.hpp",
+        "line": 69,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5d180ad8295b0358",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonOpts.hpp",
+        "line": 152,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "eef0c3bdffd6a712",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonUtils.hpp",
+        "line": 289,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "c7b58b2450647843",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonUtils.hpp",
+        "line": 292,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "b82c5f22c9bebc95",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonUtils.hpp",
+        "line": 296,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "cf8fb5fb84a26be0",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonUtils.hpp",
+        "line": 305,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "a91ec1adb56334f4",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonUtils.hpp",
+        "line": 307,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "21404dbf3efac601",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonUtils.hpp",
+        "line": 308,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "7c4f7ab465061370",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 30,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "0b9ef69924d2f205",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 37,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "d8d9216d25ef3489",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 44,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "ac1ba737e5df53d7",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 50,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "924d07dd3864de7d",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 59,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "1736fe1c5c774718",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 65,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "11f5103aee4f2e89",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SequenceBiasModel.hpp",
+        "line": 68,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "21771659c3e15705",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SimplePosBias.hpp",
+        "line": 19,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "6987cbe4d253c875",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SufficientStatisticsQueue.hpp",
+        "line": 18,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "f28ed06e620b61f7",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SufficientStatisticsQueue.hpp",
+        "line": 106,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "cb3bb888fc0aaaae",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/Transcript.hpp",
+        "line": 698,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2c9b05e2e33ba1d9",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "include/ezETAProgressBar.hpp",
+        "line": 130,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "f21922ed13812632",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/json.hpp",
+        "line": 5284,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2",
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "7483dba31c3eafbb",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/json.hpp",
+        "line": 5373,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2",
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "e9bea4e9e71d7c5f",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/json.hpp",
+        "line": 5684,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.5.2",
+          "1.5.2",
+          "1.5.2",
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "035b90482e4f42d5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/json.hpp",
+        "line": 13624,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "c3245544c662ad55",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/json.hpp",
+        "line": 13736,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "7451843d01dcbbe9",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/AlevinUtils.cpp",
+        "line": 354,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "70df620746ce2e00",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/DistributionUtils.cpp",
+        "line": 151,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "1f3fbd6133170192",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/EffectiveLengthStats.cpp",
+        "line": 14,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "888fa5595c2789cc",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "src/FASTAParser.cpp",
+        "line": 97,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5cbdce7ef778ee6f",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SBModel.cpp",
+        "line": 228,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "a6ae3f9988748eab",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SBModel.cpp",
+        "line": 300,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "4eac13771f3f0642",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SBModel.cpp",
+        "line": 301,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "a44a37e885988505",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SBModel.cpp",
+        "line": 311,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "40cd6631391a1b33",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SBModel.cpp",
+        "line": 317,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "9934488eeba6ee7a",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SGSmooth.cpp",
+        "line": 68,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "344f2e72c3598b11",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SGSmooth.cpp",
+        "line": 69,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "74373605124466e1",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "src/SGSmooth.cpp",
+        "line": 77,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "ac92a5d50bfa3a5c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SGSmooth.cpp",
+        "line": 383,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "89d0eb8989cf080a",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SGSmooth.cpp",
+        "line": 403,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "00f24ecd3f97cdc5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SGSmooth.cpp",
+        "line": 410,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "82972df410680ed8",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonAlevin.cpp",
+        "line": 477,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "0790614bae9eecaf",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonAlevin.cpp",
+        "line": 478,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "39849c7930b71cd7",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonAlevin.cpp",
+        "line": 489,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "6d3e97da4fde49d5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonAlevin.cpp",
+        "line": 516,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "2705762d1cc2122f",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonAlevin.cpp",
+        "line": 754,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2",
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "fffe90c12179ef29",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonAlevin.cpp",
+        "line": 824,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "adb3850c200d2a6d",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 625,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "23980bb4e390775c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 626,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "54e401ca6d6bf570",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 644,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "585df12fca689ba4",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 663,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "881eaa4b3ad01693",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 683,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "d6677c9fa895d428",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1324,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5a4e51588dce1098",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1326,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "941cc4118b3dedfd",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1329,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2c418047e1c53cd9",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1331,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "f25cea9a649fb0ef",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1402,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "157a048125f7545b",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1403,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "eb3c9c05e6fc271f",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1808,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "66e4a049ed4bdbee",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantify.cpp",
+        "line": 1817,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "46a5466bf6ec06f6",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 644,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "ca0fde0ca47147cb",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 646,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5995fd0164431b1a",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 649,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "07ed4cc6af53df44",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 651,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "b1e5c32036425788",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 768,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "632845b451233b15",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 769,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "f0ff0d632e0e3db1",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 787,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "26fc522261ddcc07",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 813,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "6fe1cc3726f0755e",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonQuantifyAlignments.cpp",
+        "line": 838,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "00c7f3472160f9ed",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 135,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "fcd264a904dad3d6",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 147,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "28d09267d993c188",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 191,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "094b12fb1abdeb89",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 534,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "9fd27da27b92b68b",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 581,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "694b0cac9ad1914a",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 582,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "e96f5aab7134e51e",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 641,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "aa45a5c3fe41d7d3",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 1303,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "331a92e3b61249e8",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 1334,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "86db2a2006dbd24d",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SalmonUtils.cpp",
+        "line": 2668,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2cf3e8b994ea6efd",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 30,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "69befa7dc199a2c9",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 46,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2daccf71ec175e4c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 68,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "1a86d596464b834f",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 104,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "9b137b99966b6769",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 156,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "8baf0ef1f24e739d",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 160,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "e8ad3c5f94e4e8ae",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 184,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "dbfa79f686fee5b0",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 213,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2672f5853faaf1f5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SequenceBiasModel.cpp",
+        "line": 214,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "8024bcf7844c18a0",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SimplePosBias.cpp",
+        "line": 19,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "0961889a2f3192c8",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/SimplePosBias.cpp",
+        "line": 22,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2e3f4eabc8b6d544",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/edlib.cpp",
+        "line": 187,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.5.2",
+          "1.10.3",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "ac7d42e7915eceba",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/edlib.cpp",
+        "line": 360,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "bdb61360946d1d28",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/edlib.cpp",
+        "line": 701,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "118e8c1711e906ee",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/edlib.cpp",
+        "line": 1859,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "8f1b5f7b635d41f2",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "include/GenomicFeature.hpp",
+        "line": 100,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "feb0863e16b10564",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "include/GenomicFeature.hpp",
+        "line": 104,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "1dca837d21c3ca7c",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "include/GenomicFeature.hpp",
+        "line": 108,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "ba8e4490ae1f4337",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 136,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "06539ebc43bb5559",
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "file": "include/ezETAProgressBar.hpp",
+        "line": 130,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "0ed25f59006b5c1b",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "include/ezETAProgressBar.hpp",
+        "line": 144,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "4121dc68865a8821",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/Alevin.cpp",
+        "line": 417,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "20bcfa8ab17d10a1",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/AlevinUtils.cpp",
+        "line": 731,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "4466168424e53bac",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/GZipWriter.cpp",
+        "line": 1734,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "8f858a3c106299e3",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/GenomicFeature.cpp",
+        "line": 63,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "735dfc46c9d9fe62",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/GenomicFeature.cpp",
+        "line": 66,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "261c817c80d683ad",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/GenomicFeature.cpp",
+        "line": 69,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "d49848911037347b",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/SGSmooth.cpp",
+        "line": 260,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "0d0f547f4544a661",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/SalmonUtils.cpp",
+        "line": 2098,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "e84302a04bc9a9f7",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/SBModel.hpp",
+        "line": 61,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "51939f9fcebf9f9b",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/httplib.hpp",
+        "line": 2735,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "28d5867ff7f77728",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/json.hpp",
+        "line": 9178,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "b8f073da210d0c03",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/json.hpp",
+        "line": 10891,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "7b8610fe8a6b0f84",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/json.hpp",
+        "line": 10897,
+        "first_seen": "1.5.2",
+        "last_seen": "1.5.2",
+        "versions": [
+          "1.5.2"
+        ],
+        "gone_in": "1.10.3"
+      },
+      {
+        "fp": "54443e27d1cec464",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/json.hpp",
+        "line": 10898,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "ebf7cdb0caae23c9",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/pcg_extras.hpp",
+        "line": 558,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "8c9f5776102ecca4",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "src/SBModel.cpp",
+        "line": 301,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "2c994e4d7b07adae",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "src/edlib.cpp",
+        "line": 1607,
+        "first_seen": "1.5.2",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.5.2",
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "94522ed5aee3ab0c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 474,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "e2b05baf17759136",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 475,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "57be0d01944023d1",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 510,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "190a4ab91e951e64",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 511,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "c95d82d38990a2f8",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 656,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "5325c66d4759910c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 685,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "b219aeaab63375c7",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 958,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "bd69e7320d1f80de",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "include/kseq++.hpp",
+        "line": 102,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "8d7e9a00668d6572",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "include/SalmonMappingUtils.hpp",
+        "line": 148,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      },
+      {
+        "fp": "a61c913c281e13bc",
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "file": "include/json.hpp",
+        "line": 13286,
+        "first_seen": "1.10.3",
+        "last_seen": "1.10.3",
+        "versions": [
+          "1.10.3"
+        ],
+        "gone_in": "2.0.1"
+      }
+    ],
+    "metrics": [
+      {
+        "key": "isoforms-stranded/assigned",
+        "values": {
+          "1.10.3": 60000,
+          "1.5.2": 60000,
+          "2.0.1": 60000,
+          "2.12.0": 60000
+        }
+      },
+      {
+        "key": "small-library-libtype/assigned",
+        "values": {
+          "1.10.3": 20000,
+          "1.5.2": 20000,
+          "2.0.1": 20000,
+          "2.12.0": 20000
+        }
+      },
+      {
+        "key": "single-isoform/assigned",
+        "values": {
+          "1.10.3": 20000,
+          "1.5.2": 20000,
+          "2.0.1": 20000,
+          "2.12.0": 20000
+        }
+      },
+      {
+        "key": "unstranded/assigned",
+        "values": {
+          "1.10.3": 15000,
+          "1.5.2": 15000,
+          "2.0.1": 15000,
+          "2.12.0": 15000
+        }
+      },
+      {
+        "key": "invariances/assigned",
+        "values": {
+          "1.10.3": 10000,
+          "1.5.2": 10000,
+          "2.0.1": 10000,
+          "2.12.0": 10000
+        }
+      },
+      {
+        "key": "mates-out-of-sync/assigned",
+        "values": {
+          "1.10.3": 2990,
+          "1.5.2": 2990
+        }
+      }
+    ],
+    "output_changes": [
+      {
+        "Test": "invariances",
+        "Output": "libtype",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "invariances",
+        "Output": "quant",
+        "From": "1.5.2",
+        "To": "1.10.3"
+      },
+      {
+        "Test": "invariances",
+        "Output": "quant",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "invariances",
+        "Output": "quant",
+        "From": "2.0.1",
+        "To": "2.12.0"
+      },
+      {
+        "Test": "isoforms-stranded",
+        "Output": "quant",
+        "From": "1.5.2",
+        "To": "1.10.3"
+      },
+      {
+        "Test": "isoforms-stranded",
+        "Output": "quant",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "isoforms-stranded",
+        "Output": "quant",
+        "From": "2.0.1",
+        "To": "2.12.0"
+      },
+      {
+        "Test": "single-isoform",
+        "Output": "libtype",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "single-isoform",
+        "Output": "quant",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "single-isoform",
+        "Output": "quant",
+        "From": "2.0.1",
+        "To": "2.12.0"
+      },
+      {
+        "Test": "small-library-libtype",
+        "Output": "libtype",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "small-library-libtype",
+        "Output": "quant",
+        "From": "1.5.2",
+        "To": "1.10.3"
+      },
+      {
+        "Test": "small-library-libtype",
+        "Output": "quant",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "small-library-libtype",
+        "Output": "quant",
+        "From": "2.0.1",
+        "To": "2.12.0"
+      },
+      {
+        "Test": "unstranded",
+        "Output": "quant",
+        "From": "1.5.2",
+        "To": "1.10.3"
+      },
+      {
+        "Test": "unstranded",
+        "Output": "quant",
+        "From": "1.10.3",
+        "To": "2.0.1"
+      },
+      {
+        "Test": "unstranded",
+        "Output": "quant",
+        "From": "2.0.1",
+        "To": "2.12.0"
+      }
+    ],
+    "events": [
+      "FIXED small-library-libtype/library-type-detected: fails in 1.10.3, passes in 2.0.1",
+      "PRESENT SINCE OLDEST TESTED VERSION 1.5.2: small-library-libtype/library-type-detected"
+    ]
+  },
+  "command_line": "bioaudit run salmon kallisto --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_996524a1-9b75-46ce-9fd5-9eb3982a796b"
+}

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · gatk-haplotypecaller 4.5.0.0 · PASS</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>GATK HaplotypeCaller <span class="muted">v4.5.0.0</span></h1>
+    <p class="muted small">Germline short-variant discovery (SNPs and indels) via local de novo assembly of haplotypes.</p>
+    <div class="small muted">Run <code>20261207T214328Z-gatk-haplotypecaller-4.5.0.0</code> · 2026-12-07 21:43 UTC · 43s · bioaudit bc4cb8c · repo bc4cb8c</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big pass">PASS</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">0 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">5</div>
+    <div class="d">5 pass · 0 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">18</div>
+    <div class="d">18 pass · 0 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    <div class="v">0</div><div class="d"></div>
+    </div>
+  <div class="card"><div class="k">Version lineage</div>
+    <div class="v">3</div><div class="d">versions on record · 0 event(s)</div>
+    </div>
+</div>
+
+
+
+<h2>Key findings</h2>
+<div class="callout ok">No failing checks, warnings or high-severity static findings.</div>
+
+
+<h2>1. Static analysis</h2>
+
+<div class="meta">
+  <div>Source</div><div class="mono">https://github.com/broadinstitute/gatk (4.5.0.0 @ 8317d8b)</div>
+  <div>Scanned</div><div>132 files, 34120 lines, 35 rules (java: 132 )</div>
+  
+  <div>Verdict</div><div><span class="badge pass">PASS</span> <span class="muted small">(fails at severity ≥ none)</span></div>
+</div>
+<div class="callout ok">No findings.</div>
+
+
+<h2>2. Dynamic analysis</h2>
+<div class="meta">
+  <div>Environment</div><div>setup · <code>/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0</code> (cached)</div>
+  
+  <div>Command</div><div class="mono">{{.EnvDir}}/bin/gatk --java-options &#34;-Xmx2g&#34; HaplotypeCaller -R {{.In.reference}} -I {{.In.reads}} -L {{.In.intervals}} -O {{.Out.calls}}</div>
+</div>
+
+
+<div class="test">
+  <div class="hd"><h3>germline-30x <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Diploid sample at 30x with planted SNPs and indels (35% homozygous).</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=2, coverage=30</div>
+      <div>Execution</div><div>exit 0 · 4.28s · peak 349 MB</div>
+      <div>Compared with</div><div>version 4.4.0.0 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_calls=83  n_snp_calls=74  n_indel_calls=9  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">snps</td>
+        <td>snp: precision 100.00%, recall 100.00% (CI 95.07%–100.00%), F1 1.000, genotype concordance 100.00%; TP 74 FP 0 FN 0<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 97.00%, recall ≥ 97.00%, genotypes ≥ 97.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">indels</td>
+        <td>indel: precision 100.00%, recall 100.00% (CI 70.09%–100.00%), F1 1.000, genotype concordance 100.00%; TP 9 FP 0 FN 0<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 90.00%, recall ≥ 90.00%, genotypes ≥ 90.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:calls.QUAL</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 4.4.0.0</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>germline-10x <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Low coverage: recall may drop, precision should not.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=2, coverage=10</div>
+      <div>Execution</div><div>exit 0 · 3.85s · peak 326 MB</div>
+      <div>Compared with</div><div>version 4.4.0.0 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_calls=68  n_snp_calls=60  n_indel_calls=8  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">snps</td>
+        <td>snp: precision 100.00%, recall 95.24% (CI 86.91%–98.37%), F1 0.976, genotype concordance 100.00%; TP 60 FP 0 FN 3<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 95.00%, recall ≥ 85.00%, genotypes ≥ 0.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">indels</td>
+        <td>indel: precision 100.00%, recall 100.00% (CI 67.56%–100.00%), F1 1.000, genotype concordance 100.00%; TP 8 FP 0 FN 0<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 90.00%, recall ≥ 60.00%, genotypes ≥ 0.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:calls.QUAL</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 4.4.0.0</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>read-order <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Shuffling the read records (re-sorted by the pre-processor) must give the same calls.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=1, coverage=25</div>
+      <div>Execution</div><div>exit 0 · 3.34s · peak 324 MB</div>
+      <div>Compared with</div><div>version 4.4.0.0 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_calls=47  n_snp_calls=44  n_indel_calls=3  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">same-calls</td>
+        <td>0 missing, 0 extra<br><span class="small muted">same rows selected</span>
+          </td>
+        <td class="small">identical row sets</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">same-qual</td>
+        <td>0 of 47 rows violate &#34;equal&#34;<br><span class="small muted">relation &#34;equal&#34; holds</span>
+          </td>
+        <td class="small">≤ 0 violations</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:calls.QUAL</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 4.4.0.0</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+    </table>
+    <div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="QUAL: base vs variant &#34;shuffled&#34;"><text x="58" y="16" class="pt">QUAL: base vs variant &#34;shuffled&#34;</text><line x1="199.3" y1="258.0" x2="199.3" y2="26.0" class="grid"/><text x="199.3" y="272.0" class="tk" text-anchor="middle">500</text><line x1="370.3" y1="258.0" x2="370.3" y2="26.0" class="grid"/><text x="370.3" y="272.0" class="tk" text-anchor="middle">1000</text><line x1="58.0" y1="184.9" x2="506.0" y2="184.9" class="grid"/><text x="53.0" y="187.9" class="tk" text-anchor="end">500</text><line x1="58.0" y1="96.3" x2="506.0" y2="96.3" class="grid"/><text x="53.0" y="99.3" class="tk" text-anchor="end">1000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">base</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">shuffled</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="174.8" cy="197.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="443.2" cy="58.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="129.0" cy="221.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="205.3" cy="181.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="198.4" cy="185.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="173.5" cy="198.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="239.8" cy="163.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="171.1" cy="199.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="172.8" cy="198.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="352.9" cy="105.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="85.9" cy="243.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="219.0" cy="174.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="145.1" cy="212.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="234.7" cy="166.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="163.5" cy="203.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="227.2" cy="170.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="195.0" cy="187.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="323.8" cy="120.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="135.2" cy="218.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="165.9" cy="202.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="438.4" cy="61.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="233.1" cy="167.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="343.0" cy="110.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="132.1" cy="219.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="161.5" cy="204.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="148.8" cy="211.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="227.5" cy="170.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="145.1" cy="212.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="223.6" cy="172.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="171.1" cy="199.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="313.2" cy="125.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="354.6" cy="104.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="190.2" cy="189.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="261.7" cy="152.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="339.9" cy="112.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="276.6" cy="144.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="363.8" cy="99.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="123.5" cy="224.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="159.1" cy="205.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="200.2" cy="184.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="162.9" cy="203.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="135.5" cy="217.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="211.8" cy="178.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="178.6" cy="195.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="335.1" cy="114.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> same-qual</div></div></div>
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>missing-read-groups <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">GATK requires read groups; reads without them must be rejected.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=5000, chroms=1, coverage=10, read_groups=false</div>
+      <div>Execution</div><div>exit 3 · 1.7s · peak 263 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 3<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    <p class="small muted">stderr (tail):</p><pre>21:44:05.649 INFO  NativeLibraryLoader - Loading libgkl_utils.so from jar:file:/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/gatk/gatk-package-4.5.0.0-local.jar!/com/intel/gkl/native/libgkl_utils.so
+21:44:05.650 INFO  NativeLibraryLoader - Loading libgkl_smithwaterman.so from jar:file:/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/gatk-haplotypecaller/4.5.0.0/gatk/gatk-package-4.5.0.0-local.jar!/com/intel/gkl/native/libgkl_smithwaterman.so
+21:44:05.651 INFO  IntelSmithWaterman - Using CPU-supported AVX-512 instructions
+21:44:05.651 INFO  SmithWatermanAligner - Using AVX accelerated SmithWaterman implementation
+21:44:05.653 INFO  HaplotypeCallerEngine - Disabling physical phasing, which is supported only for reference-model confidence output
+21:44:05.654 INFO  HaplotypeCaller - Shutting down engine
+[December 7, 2026 at 9:44:05 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.00 minutes.
+Runtime.totalMemory()=126877696
+java.lang.IllegalStateException: the sample list cannot be null or empty
+	at org.broadinstitute.hellbender.utils.Utils.validate(Utils.java:814)
+	at org.broadinstitute.hellbender.tools.walkers.genotyper.GenotypingEngine.&lt;init&gt;(GenotypingEngine.java:70)
+	at org.broadinstitute.hellbender.tools.walkers.genotyper.MinimalGenotypingEngine.&lt;init&gt;(MinimalGenotypingEngine.java:46)
+	at org.broadinstitute.hellbender.tools.walkers.genotyper.MinimalGenotypingEngine.&lt;init&gt;(MinimalGenotypingEngine.java:35)
+	at org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCallerEngine.initializeActiveRegionEvaluationGenotyperEngine(HaplotypeCallerEngine.java:445)
+	at org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCallerEngine.initialize(HaplotypeCallerEngine.java:296)
+	at org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCallerEngine.&lt;init&gt;(HaplotypeCallerEngine.java:253)
+	at org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller.buildHaplotypeCallerEngine(HaplotypeCaller.java:275)
+	at org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller.onTraversalStart(HaplotypeCaller.java:266)
+	at org.broadinstitute.hellbender.engine.GATKTool.doWork(GATKTool.java:1096)
+	at org.broadinstitute.hellbender.cmdline.CommandLineProgram.runTool(CommandLineProgram.java:149)
+	at org.broadinstitute.hellbender.cmdline.CommandLineProgram.instanceMainPostParseArgs(CommandLineProgram.java:198)
+	at org.broadinstitute.hellbender.cmdline.CommandLineProgram.instanceMain(CommandLineProgram.java:217)
+	at org.broadinstitute.hellbender.Main.runCommandLineProgram(Main.java:166)
+	at org.broadinstitute.hellbender.Main.mainEntry(Main.java:209)
+	at org.broadinstitute.hellbender.Main.main(Main.java:306)</pre>
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>contig-name-mismatch <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Reads call the contig &#34;1&#34;, the reference &#34;chr1&#34;.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=5000, chroms=1, coverage=10</div>
+      <div>Execution</div><div>exit 2 · 1.66s · peak 298 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 2<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    <p class="small muted">stderr (tail):</p><pre>21:44:09.611 INFO  HaplotypeCaller - HTSJDK Version: 4.1.0
+21:44:09.611 INFO  HaplotypeCaller - Picard Version: 3.1.1
+21:44:09.611 INFO  HaplotypeCaller - Built for Spark Version: 3.5.0
+21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.COMPRESSION_LEVEL : 2
+21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_READ_FOR_SAMTOOLS : false
+21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_SAMTOOLS : true
+21:44:09.611 INFO  HaplotypeCaller - HTSJDK Defaults.USE_ASYNC_IO_WRITE_FOR_TRIBBLE : false
+21:44:09.611 INFO  HaplotypeCaller - Deflater: IntelDeflater
+21:44:09.612 INFO  HaplotypeCaller - Inflater: IntelInflater
+21:44:09.612 INFO  HaplotypeCaller - GCS max retries/reopens: 20
+21:44:09.612 INFO  HaplotypeCaller - Requester pays: disabled
+21:44:09.612 INFO  HaplotypeCaller - Initializing engine
+21:44:09.732 INFO  FeatureManager - Using codec IntervalListCodec to read file file:///home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/tests/contig-name-mismatch/input/targets.interval_list
+21:44:09.749 INFO  IntervalArgumentCollection - Processing 4800 bp from intervals
+21:44:09.754 INFO  HaplotypeCaller - Shutting down engine
+[December 7, 2026 at 9:44:09 PM UTC] org.broadinstitute.hellbender.tools.walkers.haplotypecaller.HaplotypeCaller done. Elapsed time: 0.01 minutes.
+Runtime.totalMemory()=154140672
+***********************************************************************
+
+A USER ERROR has occurred: Input files reference and reads have incompatible contigs: No overlapping contigs found.
+  reference contigs = [chr1]
+  reads contigs = [1]
+
+***********************************************************************
+Set the system property GATK_STACKTRACE_ON_USER_EXCEPTION (--java-options &#39;-DGATK_STACKTRACE_ON_USER_EXCEPTION=true&#39;) to print the stack trace.</pre>
+  </div>
+</div>
+
+
+<h2>3. Version lineage</h2>
+
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+<tr><td class="mono">4.4.0.0</td><td><span class="badge pass">PASS</span></td><td>0</td><td>5</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">4.5.0.0</td><td><span class="badge pass">PASS</span></td><td>0</td><td>5</td><td class="small">2026-12-07 21:43</td></tr><tr><td class="mono">4.6.1.0</td><td><span class="badge pass">PASS</span></td><td>0</td><td>5</td><td class="small">2026-12-07 19:50</td></tr>
+</table>
+
+
+<p><b>Metrics across versions</b> (red: statistically unusual change)</p><div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-30x/n_calls"><text x="58" y="16" class="pt">germline-30x/n_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">82</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">83</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">84</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-30x/n_indel_calls"><text x="58" y="16" class="pt">germline-30x/n_indel_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">8</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">9</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">10</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-30x/n_snp_calls"><text x="58" y="16" class="pt">germline-30x/n_snp_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">73</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">74</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">75</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-10x/n_calls"><text x="58" y="16" class="pt">germline-10x/n_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">67</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">68</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">69</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-10x/n_indel_calls"><text x="58" y="16" class="pt">germline-10x/n_indel_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">7</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">8</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">9</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-10x/n_snp_calls"><text x="58" y="16" class="pt">germline-10x/n_snp_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">59</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">60</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">61</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="read-order/n_snp_calls"><text x="58" y="16" class="pt">read-order/n_snp_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">43</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">44</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">45</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="read-order/n_calls"><text x="58" y="16" class="pt">read-order/n_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">46</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">47</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">48</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="read-order/n_indel_calls"><text x="58" y="16" class="pt">read-order/n_indel_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">2</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">3</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">4</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">4.4.0.0</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">4.5.0.0</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">4.6.1.0</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div></div>
+
+
+
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">bioaudit run gatk-haplotypecaller --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_0ee210a7-c3ee-46c0-88ce-e5a6df0704a7</div>
+  <div>Host</div><div>runnervm5g69j · linux/amd64</div>
+  <div>Run folder</div><div class="mono">20261207T214328Z-gatk-haplotypecaller-4.5.0.0</div>
+  <div>Tool homepage</div><div><a href="https://github.com/broadinstitute/gatk">https://github.com/broadinstitute/gatk</a></div>
+</div>
+
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated 2026-12-07 21:44 UTC by bioaudit bc4cb8c — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

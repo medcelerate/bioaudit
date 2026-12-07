@@ -1,0 +1,4982 @@
+{
+  "bioaudit_version": "bc4cb8c",
+  "command_line": "bioaudit run hisat2 --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_0eafb6d7-ef57-4110-b2a0-0b5526a0722e",
+  "environment": {
+    "detected": "2.2.1",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/hisat2/2.2.1",
+    "kind": "conda",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/hisat2/2.2.1.setup.log",
+    "version": "2.2.1"
+  },
+  "finished": "2026-12-07T21:42:57.678396356Z",
+  "host": "runnervm5g69j",
+  "lineage": {
+    "checks": [
+      {
+        "key": "stranded-pe/exit_status",
+        "observed": {
+          "2.1.0": "exit 0",
+          "2.2.0": "exit 0",
+          "2.2.1": "exit 0"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/outputs_present",
+        "observed": {
+          "2.1.0": "all present",
+          "2.2.0": "all present",
+          "2.2.1": "all present"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/deterministic",
+        "observed": {
+          "2.1.0": "identical",
+          "2.2.0": "identical",
+          "2.2.1": "identical"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/all-pairs-read",
+        "observed": {
+          "2.1.0": "pairs = 20000",
+          "2.2.0": "pairs = 20000",
+          "2.2.1": "pairs = 20000"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/alignment-rate",
+        "observed": {
+          "2.1.0": "overall_rate = 100",
+          "2.2.0": "overall_rate = 100",
+          "2.2.1": "overall_rate = 100"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/one-primary-record-per-read",
+        "observed": {
+          "2.1.0": "0 missing, 0 unexpected, 0 duplicated",
+          "2.2.0": "0 missing, 0 unexpected, 0 duplicated",
+          "2.2.1": "0 missing, 0 unexpected, 0 duplicated"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/read-placement",
+        "observed": {
+          "2.1.0": "69 of 40000 rows violate (0.17%)",
+          "2.2.0": "69 of 40000 rows violate (0.17%)",
+          "2.2.1": "69 of 40000 rows violate (0.17%)"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/spliced-reads-spliced",
+        "observed": {
+          "2.1.0": "31 of 14437 rows violate (0.21%)",
+          "2.2.0": "31 of 14437 rows violate (0.21%)",
+          "2.2.1": "31 of 14437 rows violate (0.21%)"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "read-order/exit_status",
+        "observed": {
+          "2.1.0": "exit 0",
+          "2.2.0": "exit 0",
+          "2.2.1": "exit 0"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "read-order/outputs_present",
+        "observed": {
+          "2.1.0": "all present",
+          "2.2.0": "all present",
+          "2.2.1": "all present"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "read-order/same-alignment-rate",
+        "observed": {
+          "2.1.0": "0 of 1 rows violate \"equal\"",
+          "2.2.0": "0 of 1 rows violate \"equal\"",
+          "2.2.1": "0 of 1 rows violate \"equal\""
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "truncated-fastq/exit_status",
+        "observed": {
+          "2.1.0": "exit 134",
+          "2.2.0": "exit 134",
+          "2.2.1": "exit 134"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "mates-out-of-sync/exit_status",
+        "observed": {
+          "2.1.0": "exit 134",
+          "2.2.0": "exit 134",
+          "2.2.1": "exit 134"
+        },
+        "statuses": {
+          "2.1.0": "PASS",
+          "2.2.0": "PASS",
+          "2.2.1": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/version_swing:log",
+        "observed": {
+          "2.2.0": "",
+          "2.2.1": ""
+        },
+        "statuses": {
+          "2.2.0": "SKIP",
+          "2.2.1": "SKIP"
+        }
+      },
+      {
+        "key": "read-order/version_swing:log",
+        "observed": {
+          "2.2.0": "",
+          "2.2.1": ""
+        },
+        "statuses": {
+          "2.2.0": "SKIP",
+          "2.2.1": "SKIP"
+        }
+      }
+    ],
+    "events": null,
+    "findings": [
+      {
+        "file": "aligner_cache.h",
+        "first_seen": "2.1.0",
+        "fp": "605624f2b166008f",
+        "last_seen": "2.2.1",
+        "line": 180,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_result.cpp",
+        "first_seen": "2.1.0",
+        "fp": "fc5a73865e6811d8",
+        "last_seen": "2.2.1",
+        "line": 151,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_result.h",
+        "first_seen": "2.1.0",
+        "fp": "243aaacc12f3d8d2",
+        "last_seen": "2.2.1",
+        "line": 1413,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_result.h",
+        "first_seen": "2.1.0",
+        "fp": "09dc946f568ac96e",
+        "last_seen": "2.2.1",
+        "line": 1677,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_result.h",
+        "first_seen": "2.1.0",
+        "fp": "916336a5197e20ce",
+        "last_seen": "2.2.1",
+        "line": 1853,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.cpp",
+        "first_seen": "2.1.0",
+        "fp": "e7e83b5d5e26a367",
+        "last_seen": "2.2.1",
+        "line": 100,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.h",
+        "first_seen": "2.1.0",
+        "fp": "5e7cf6391b483bff",
+        "last_seen": "2.2.1",
+        "line": 323,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.h",
+        "first_seen": "2.1.0",
+        "fp": "eba83e1d05eeba1b",
+        "last_seen": "2.2.1",
+        "line": 1051,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.h",
+        "first_seen": "2.1.0",
+        "fp": "11e39528340aff8c",
+        "last_seen": "2.2.1",
+        "line": 1411,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.h",
+        "first_seen": "2.1.0",
+        "fp": "a240655acfedfcab",
+        "last_seen": "2.2.1",
+        "line": 1620,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.h",
+        "first_seen": "2.1.0",
+        "fp": "d80b3f7d0da3a0fc",
+        "last_seen": "2.2.1",
+        "line": 1654,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed.h",
+        "first_seen": "2.1.0",
+        "fp": "7fc959ea91c1a4ec",
+        "last_seen": "2.2.1",
+        "line": 1683,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_sw.cpp",
+        "first_seen": "2.1.0",
+        "fp": "c04f24423905a91b",
+        "last_seen": "2.2.1",
+        "line": 192,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_sw_driver.h",
+        "first_seen": "2.1.0",
+        "fp": "2b714ebfa590197a",
+        "last_seen": "2.2.1",
+        "line": 344,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_swsse_ee_i16.cpp",
+        "first_seen": "2.1.0",
+        "fp": "010d7ecadd36b7d9",
+        "last_seen": "2.2.1",
+        "line": 1388,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_swsse_ee_u8.cpp",
+        "first_seen": "2.1.0",
+        "fp": "6ed2e73715af30fa",
+        "last_seen": "2.2.1",
+        "line": 1373,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_swsse_loc_i16.cpp",
+        "first_seen": "2.1.0",
+        "fp": "79881f60ef4ad803",
+        "last_seen": "2.2.1",
+        "line": 1739,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_swsse_loc_u8.cpp",
+        "first_seen": "2.1.0",
+        "fp": "76c05cb12b5a50ed",
+        "last_seen": "2.2.1",
+        "line": 1743,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "diff_sample.h",
+        "first_seen": "2.1.0",
+        "fp": "b5ba90781f44ae3c",
+        "last_seen": "2.2.1",
+        "line": 607,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "ds.h",
+        "first_seen": "2.1.0",
+        "fp": "81b43a37e4449b7f",
+        "last_seen": "2.2.1",
+        "line": 3634,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "edit.h",
+        "first_seen": "2.1.0",
+        "fp": "8a4c238f3e40ee9b",
+        "last_seen": "2.2.1",
+        "line": 368,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "edit.h",
+        "first_seen": "2.1.0",
+        "fp": "c239217445e586b9",
+        "last_seen": "2.2.1",
+        "line": 369,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "filebuf.h",
+        "first_seen": "2.1.0",
+        "fp": "e8a2f4afc3d34578",
+        "last_seen": "2.2.1",
+        "line": 222,
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "9374b61143f628b2",
+        "last_seen": "2.2.1",
+        "line": 60,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "20d2297e3f1ca1ab",
+        "last_seen": "2.2.1",
+        "line": 132,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "0f2a931351493377",
+        "last_seen": "2.2.1",
+        "line": 1608,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "7811b1111396073a",
+        "last_seen": "2.2.1",
+        "line": 1609,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "937168d44f031179",
+        "last_seen": "2.2.1",
+        "line": 1663,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "a52114fefc5da7f3",
+        "last_seen": "2.2.1",
+        "line": 2939,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "89af2f73e4b7ea4b",
+        "last_seen": "2.2.1",
+        "line": 2949,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "9f71374f564e5bb4",
+        "last_seen": "2.2.1",
+        "line": 3575,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "166e8bfd8901890d",
+        "last_seen": "2.2.1",
+        "line": 3578,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "4f6745ff309a358d",
+        "last_seen": "2.2.1",
+        "line": 3588,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hier_idx_common.h",
+        "first_seen": "2.1.0",
+        "fp": "27b79d816fd644de",
+        "last_seen": "2.2.1",
+        "line": 24,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "ival_list.cpp",
+        "first_seen": "2.1.0",
+        "fp": "40e72206ac6ce971",
+        "last_seen": "2.2.1",
+        "line": 104,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "ival_list.cpp",
+        "first_seen": "2.1.0",
+        "fp": "7d55bbb82bf81775",
+        "last_seen": "2.2.1",
+        "line": 105,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "pat.h",
+        "first_seen": "2.1.0",
+        "fp": "6a4f1a5ebd105c10",
+        "last_seen": "2.2.1",
+        "line": 1013,
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "pe.cpp",
+        "first_seen": "2.1.0",
+        "fp": "39c3993410414468",
+        "last_seen": "2.2.1",
+        "line": 856,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "pe.cpp",
+        "first_seen": "2.1.0",
+        "fp": "7cd3fd9e92d78d22",
+        "last_seen": "2.2.1",
+        "line": 886,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "radix_sort.h",
+        "first_seen": "2.1.0",
+        "fp": "c95a75d59ebdfbfd",
+        "last_seen": "2.2.1",
+        "line": 57,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "radix_sort.h",
+        "first_seen": "2.1.0",
+        "fp": "9d30952af6a9f75e",
+        "last_seen": "2.2.1",
+        "line": 67,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "radix_sort.h",
+        "first_seen": "2.1.0",
+        "fp": "503387163346dfa0",
+        "last_seen": "2.2.1",
+        "line": 80,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_bt.cpp",
+        "first_seen": "2.1.0",
+        "fp": "4e123e29e87bddf0",
+        "last_seen": "2.2.1",
+        "line": 1204,
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_driver.cpp",
+        "first_seen": "2.1.0",
+        "fp": "5b8dfc944505b9eb",
+        "last_seen": "2.2.1",
+        "line": 34,
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hisat2.cpp",
+        "first_seen": "2.1.0",
+        "fp": "bff0fa203469fcee",
+        "last_seen": "2.2.1",
+        "line": 3757,
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hisat2.cpp",
+        "first_seen": "2.1.0",
+        "fp": "e585b9a165c4e7dc",
+        "last_seen": "2.2.1",
+        "line": 3764,
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hisat2.cpp",
+        "first_seen": "2.1.0",
+        "fp": "52678124d9ffef89",
+        "last_seen": "2.2.1",
+        "line": 3765,
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "pat.cpp",
+        "first_seen": "2.1.0",
+        "fp": "d2bb7167d6128a6b",
+        "last_seen": "2.2.1",
+        "line": 1008,
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "read_qseq.cpp",
+        "first_seen": "2.1.0",
+        "fp": "3eee638513a814f1",
+        "last_seen": "2.2.1",
+        "line": 156,
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "scoring.cpp",
+        "first_seen": "2.1.0",
+        "fp": "45a1394e3e277692",
+        "last_seen": "2.2.1",
+        "line": 33,
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site.cpp",
+        "first_seen": "2.1.0",
+        "fp": "3573d5ec0624a9bf",
+        "last_seen": "2.2.1",
+        "line": 576,
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_result.cpp",
+        "first_seen": "2.1.0",
+        "fp": "e44f8451157d3bfc",
+        "last_seen": "2.2.1",
+        "line": 1070,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_seed2.cpp",
+        "first_seen": "2.1.0",
+        "fp": "5e3d1c865f5ceb43",
+        "last_seen": "2.2.1",
+        "line": 674,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "aligner_sw.cpp",
+        "first_seen": "2.1.0",
+        "fp": "fcf2c86fd063989d",
+        "last_seen": "2.2.1",
+        "line": 204,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "ds.h",
+        "first_seen": "2.1.0",
+        "fp": "4da91a40fa272b9f",
+        "last_seen": "2.2.1",
+        "line": 2918,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "edit.cpp",
+        "first_seen": "2.1.0",
+        "fp": "f0c8d1407ba4755a",
+        "last_seen": "2.2.1",
+        "line": 77,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "gbwt_graph.h",
+        "first_seen": "2.1.0",
+        "fp": "32b3679c5ccb63b0",
+        "last_seen": "2.2.1",
+        "line": 391,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "gbwt_graph.h",
+        "first_seen": "2.1.0",
+        "fp": "b4d8c920ce7fbcd6",
+        "last_seen": "2.2.1",
+        "line": 393,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "gbwt_graph.h",
+        "first_seen": "2.1.0",
+        "fp": "7b313139c287fa07",
+        "last_seen": "2.2.1",
+        "line": 743,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "bdd99c20dff3afbb",
+        "last_seen": "2.2.1",
+        "line": 959,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "968c7f01bc9203bd",
+        "last_seen": "2.2.1",
+        "line": 964,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "6bb5b943244e5eef",
+        "last_seen": "2.2.1",
+        "line": 1041,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "f6a42a469d56b573",
+        "last_seen": "2.2.1",
+        "line": 2362,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "75263cf2cfcd0cc9",
+        "last_seen": "2.2.1",
+        "line": 2784,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "2941ee3cdde290de",
+        "last_seen": "2.2.1",
+        "line": 2915,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "3ed6d7f0ddef785c",
+        "last_seen": "2.2.1",
+        "line": 3294,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "b4832f71761a0079",
+        "last_seen": "2.2.1",
+        "line": 3407,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "3740d4498767793f",
+        "last_seen": "2.2.1",
+        "line": 3679,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "ival_list.cpp",
+        "first_seen": "2.1.0",
+        "fp": "56ca370d5ba8ab86",
+        "last_seen": "2.2.1",
+        "line": 105,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "ival_list.h",
+        "first_seen": "2.1.0",
+        "fp": "27fdc3b71674e5c4",
+        "last_seen": "2.2.1",
+        "line": 180,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "multikey_qsort.h",
+        "first_seen": "2.1.0",
+        "fp": "9ecca01e68597fa3",
+        "last_seen": "2.2.1",
+        "line": 230,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "multikey_qsort.h",
+        "first_seen": "2.1.0",
+        "fp": "9b0e882caeb0c5a4",
+        "last_seen": "2.2.1",
+        "line": 905,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "multikey_qsort.h",
+        "first_seen": "2.1.0",
+        "fp": "235668010e14808e",
+        "last_seen": "2.2.1",
+        "line": 910,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "multikey_qsort.h",
+        "first_seen": "2.1.0",
+        "fp": "32e2a29fba7fcbb0",
+        "last_seen": "2.2.1",
+        "line": 912,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "multikey_qsort.h",
+        "first_seen": "2.1.0",
+        "fp": "c1be764ff2374b70",
+        "last_seen": "2.2.1",
+        "line": 1055,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "sam.h",
+        "first_seen": "2.1.0",
+        "fp": "b56841d0da336576",
+        "last_seen": "2.2.1",
+        "line": 582,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "sam.h",
+        "first_seen": "2.1.0",
+        "fp": "5c3e395512ceab70",
+        "last_seen": "2.2.1",
+        "line": 987,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site.cpp",
+        "first_seen": "2.1.0",
+        "fp": "e48709527d222ada",
+        "last_seen": "2.2.1",
+        "line": 378,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site.cpp",
+        "first_seen": "2.1.0",
+        "fp": "af568610185fcf68",
+        "last_seen": "2.2.1",
+        "line": 382,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site.cpp",
+        "first_seen": "2.1.0",
+        "fp": "18c48e6d02e5dd51",
+        "last_seen": "2.2.1",
+        "line": 517,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site_new.cpp",
+        "first_seen": "2.1.0",
+        "fp": "c0a0dec4373063de",
+        "last_seen": "2.2.1",
+        "line": 405,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site_new.cpp",
+        "first_seen": "2.1.0",
+        "fp": "5f3a5c221e25c55a",
+        "last_seen": "2.2.1",
+        "line": 406,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "splice_site_new.cpp",
+        "first_seen": "2.1.0",
+        "fp": "0257508f99a7d628",
+        "last_seen": "2.2.1",
+        "line": 861,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "spliced_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "e492b29c8f32c4a4",
+        "last_seen": "2.2.1",
+        "line": 310,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "spliced_aligner.h",
+        "first_seen": "2.1.0",
+        "fp": "70b7de9f253f25ec",
+        "last_seen": "2.2.1",
+        "line": 311,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.1.0",
+          "2.1.0",
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hi_aligner.h",
+        "first_seen": "2.2.0",
+        "fp": "53ec29099fe1eac2",
+        "last_seen": "2.2.1",
+        "line": 1246,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "331a9052f6e5464d",
+        "last_seen": "2.2.1",
+        "line": 321,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "b7b3780896a5d924",
+        "last_seen": "2.2.1",
+        "line": 322,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "21540198fbae6426",
+        "last_seen": "2.2.1",
+        "line": 415,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "4544a93da5b5359b",
+        "last_seen": "2.2.1",
+        "line": 561,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "509579caeafb9096",
+        "last_seen": "2.2.1",
+        "line": 584,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "f348f30eeff6b932",
+        "last_seen": "2.2.1",
+        "line": 660,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "342676cd47262833",
+        "last_seen": "2.2.1",
+        "line": 867,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "30e47cf6868e79e0",
+        "last_seen": "2.2.1",
+        "line": 872,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "a08a8f95f32d10da",
+        "last_seen": "2.2.1",
+        "line": 1428,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "e0f3f58920492a97",
+        "last_seen": "2.2.1",
+        "line": 2250,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "33a9c43e49ecedeb",
+        "last_seen": "2.2.1",
+        "line": 2251,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "1bc55bb78753a217",
+        "last_seen": "2.2.1",
+        "line": 2252,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "5642b3aa3e008a0f",
+        "last_seen": "2.2.1",
+        "line": 2374,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "3c5d24d3e7d82920",
+        "last_seen": "2.2.1",
+        "line": 2375,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "8d71daae067bd75c",
+        "last_seen": "2.2.1",
+        "line": 2923,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "ffee702e5f19b482",
+        "last_seen": "2.2.1",
+        "line": 3065,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "ec213ea991e8b8a1",
+        "last_seen": "2.2.1",
+        "line": 3395,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "3b5bc82c4c41b18a",
+        "last_seen": "2.2.1",
+        "line": 3425,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "303a4988e3e79028",
+        "last_seen": "2.2.1",
+        "line": 3552,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "31bdf3d316c71fd2",
+        "last_seen": "2.2.1",
+        "line": 4633,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "9881366852f259c5",
+        "last_seen": "2.2.1",
+        "line": 4652,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.h",
+        "first_seen": "2.2.0",
+        "fp": "1c7b07d4ba940ebe",
+        "last_seen": "2.2.1",
+        "line": 378,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.h",
+        "first_seen": "2.2.0",
+        "fp": "d668c3dd0c6394a6",
+        "last_seen": "2.2.1",
+        "line": 391,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.h",
+        "first_seen": "2.2.0",
+        "fp": "1e623074bda321b6",
+        "last_seen": "2.2.1",
+        "line": 426,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "gfm.h",
+        "first_seen": "2.2.0",
+        "fp": "e56291c3847edeb3",
+        "last_seen": "2.2.1",
+        "line": 1680,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "hisat2_repeat.cpp",
+        "first_seen": "2.2.0",
+        "fp": "a2365a271dfb3984",
+        "last_seen": "2.2.1",
+        "line": 323,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.2.0",
+          "2.2.0",
+          "2.2.1",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "1b558ff17a1227ab",
+        "last_seen": "2.2.1",
+        "line": 339,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "111d6283cd83583f",
+        "last_seen": "2.2.1",
+        "line": 747,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "d9ee9e984d031fd9",
+        "last_seen": "2.2.1",
+        "line": 748,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      },
+      {
+        "file": "repeat_builder.cpp",
+        "first_seen": "2.2.0",
+        "fp": "b4c76e8201e7ccc4",
+        "last_seen": "2.2.1",
+        "line": 2374,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "2.2.0",
+          "2.2.1"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "stranded-pe/overall_rate",
+        "swings": {},
+        "values": {
+          "2.1.0": 100,
+          "2.2.0": 100,
+          "2.2.1": 100
+        }
+      },
+      {
+        "key": "read-order/overall_rate",
+        "swings": {},
+        "values": {
+          "2.1.0": 100,
+          "2.2.0": 100,
+          "2.2.1": 100
+        }
+      }
+    ],
+    "output_changes": null,
+    "tool": "hisat2",
+    "versions": [
+      {
+        "run_id": "20261207T214200Z-hisat2-2.1.0",
+        "static_findings": 107,
+        "tests": 4,
+        "time": "2026-12-07T21:41:52.603202723Z",
+        "verdict": "WARN",
+        "version": "2.1.0"
+      },
+      {
+        "run_id": "20261207T214227Z-hisat2-2.2.0",
+        "static_findings": 142,
+        "tests": 4,
+        "time": "2026-12-07T21:42:18.976899907Z",
+        "verdict": "WARN",
+        "version": "2.2.0"
+      },
+      {
+        "run_id": "20261207T214246Z-hisat2-2.2.1",
+        "static_findings": 142,
+        "tests": 4,
+        "time": "2026-12-07T21:42:38.44512223Z",
+        "verdict": "WARN",
+        "version": "2.2.1"
+      }
+    ]
+  },
+  "platform": "linux/amd64",
+  "repo_commit": "bc4cb8c",
+  "run_id": "20261207T214246Z-hisat2-2.2.1",
+  "started": "2026-12-07T21:42:38.44512223Z",
+  "static": {
+    "fail_on": "none",
+    "ran": true,
+    "result": {
+      "by_severity": {
+        "info": 51,
+        "low": 12,
+        "medium": 79
+      },
+      "files_scanned": 145,
+      "findings": [
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_cache.h",
+          "fingerprint": "605624f2b166008f",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 180,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t len; // length of sequence",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_result.cpp",
+          "fingerprint": "fc5a73865e6811d8",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 151,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int                seedlen,         // seed length",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_result.h",
+          "fingerprint": "243aaacc12f3d8d2",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1443,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen,",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_result.h",
+          "fingerprint": "09dc946f568ac96e",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1724,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int                seedlen      = -1,// seed length",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_result.h",
+          "fingerprint": "916336a5197e20ce",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1904,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int          seedlen_;      // length of seed",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.cpp",
+          "fingerprint": "e7e83b5d5e26a367",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 100,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen = len;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "5e7cf6391b483bff",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 323,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int len;             // length of a seed",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "eba83e1d05eeba1b",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1051,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "index_t fewestEditsEE(bool fw, int seedlen, int per) const {",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "11e39528340aff8c",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1411,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int len,          // seed length",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "11e39528340aff8c",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1615,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int len,          // seed length",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "a240655acfedfcab",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1620,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen = len;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "d80b3f7d0da3a0fc",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1654,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int len = seeds[0].len; // assume they're all the same length",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed.h",
+          "fingerprint": "7fc959ea91c1a4ec",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1683,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen = seeds[0].len;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw.cpp",
+          "fingerprint": "c04f24423905a91b",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 192,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int offset = refs.getStretch(",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw.cpp",
+          "fingerprint": "c04f24423905a91b",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 325,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int offset = refs.getStretch(",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw_driver.h",
+          "fingerprint": "2b714ebfa590197a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 344,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen,                 // length of seed",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw_driver.h",
+          "fingerprint": "2b714ebfa590197a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 395,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen,                 // length of seed",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw_driver.h",
+          "fingerprint": "2b714ebfa590197a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1290,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen,                 // length of seed",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw_driver.h",
+          "fingerprint": "2b714ebfa590197a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1927,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int seedlen,                 // length of seed",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_swsse_ee_i16.cpp",
+          "fingerprint": "010d7ecadd36b7d9",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1388,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int offsetsc = -0x7fff;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_swsse_ee_u8.cpp",
+          "fingerprint": "6ed2e73715af30fa",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1373,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int offsetsc = -0xff;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_swsse_loc_i16.cpp",
+          "fingerprint": "79881f60ef4ad803",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1739,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int offsetsc = 0x8000;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_swsse_loc_u8.cpp",
+          "fingerprint": "76c05cb12b5a50ed",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1743,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int offsetsc = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "diff_sample.h",
+          "fingerprint": "b5ba90781f44ae3c",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 607,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t tlenModV = this-\u003emodv(tlen);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ds.h",
+          "fingerprint": "81b43a37e4449b7f",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3679,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t len_;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "edit.h",
+          "fingerprint": "8a4c238f3e40ee9b",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 370,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t pos;  // position w/r/t search root",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "edit.h",
+          "fingerprint": "c239217445e586b9",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 371,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t pos2; // Second int to take into account when sorting.  Useful for",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "filebuf.h",
+          "fingerprint": "e8a2f4afc3d34578",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "line": 222,
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "rule_id": "C-003",
+          "severity": "medium",
+          "snippet": "size_t gets(char *buf, size_t len) {",
+          "tags": [
+            "memory"
+          ],
+          "title": "Unbounded string copy"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "9374b61143f628b2",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 60,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t expected_intron_len = maxIntronLen;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "9374b61143f628b2",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 82,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t expected_intron_len = maxIntronLen;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "20d2297e3f1ca1ab",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 132,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t len,",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "53ec29099fe1eac2",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1246,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int offset = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "0f2a931351493377",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1743,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int inslen = (ins ? rddif - refdif : 0);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "7811b1111396073a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1744,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int dellen = (del ? refdif - rddif : 0);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "937168d44f031179",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1798,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t shorter_anchor_len = min\u003cuint32_t\u003e(maxscorei + 1, len - maxscorei - 1);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "a52114fefc5da7f3",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3115,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int next_rflen = rf_i + 1, next_rdlen = rd_i + 1;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "89af2f73e4b7ea4b",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3125,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int add_len = next_rdlen + 10 - next_rflen;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "9f71374f564e5bb4",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3751,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int left_anchor_len = _rdoff + edit.pos;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "166e8bfd8901890d",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3754,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int right_anchor_len = rdlen - left_anchor_len;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "4f6745ff309a358d",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3764,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int shorter_anchor_len = min\u003cint\u003e(left_anchor_len, right_anchor_len);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hier_idx_common.h",
+          "fingerprint": "27b79d816fd644de",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 24,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "static const uint32_t local_index_size = (1 \u003c\u003c 16) - (1 \u003c\u003c 13);  // 1 \u003c\u003c 5 is necessary for eftab index",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.cpp",
+          "fingerprint": "40e72206ac6ce971",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 104,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t start = rnd.nextU32() % max_width/2;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.cpp",
+          "fingerprint": "7d55bbb82bf81775",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 105,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t end = (rnd.nextU32() % (max_width - start - 1) + start)+1;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.cpp",
+          "fingerprint": "40e72206ac6ce971",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 135,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t start = rnd.nextU32() % max_width/2;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.cpp",
+          "fingerprint": "7d55bbb82bf81775",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 136,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t end = (rnd.nextU32() % (max_width - start - 1) + start)+1;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "pat.h",
+          "fingerprint": "6a4f1a5ebd105c10",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "line": 1013,
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "rule_id": "C-003",
+          "severity": "medium",
+          "snippet": "size_t rd = filebuf.gets(buf, buflen);",
+          "tags": [
+            "memory"
+          ],
+          "title": "Unbounded string copy"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "pe.cpp",
+          "fingerprint": "39c3993410414468",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 856,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int mate2lens[] = {            50,             50,             51,            100,             101,             1,             50,             50,             51 };",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "pe.cpp",
+          "fingerprint": "7cd3fd9e92d78d22",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 886,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int mate1lens[] = {            50,             49,             51,            100,             101,             1,             50,             50,             51 };",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "radix_sort.h",
+          "fingerprint": "c95a75d59ebdfbfd",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 57,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int         log_size;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "radix_sort.h",
+          "fingerprint": "9d30952af6a9f75e",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 67,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int     log_size    = params-\u003elog_size;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "radix_sort.h",
+          "fingerprint": "503387163346dfa0",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 80,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int log_size = sizeof(maxv) * 8;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "radix_sort.h",
+          "fingerprint": "503387163346dfa0",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 192,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int log_size = sizeof(maxv) * 8;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "331a9052f6e5464d",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 321,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t last_edit_pos = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "b7b3780896a5d924",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 322,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t len = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "21540198fbae6426",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 415,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int pos = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "4544a93da5b5359b",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 561,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = left_gaps[j].second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "509579caeafb9096",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 584,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = right_gaps[j].second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "f348f30eeff6b932",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 660,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = gaps[g].second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "342676cd47262833",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 867,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = seed.left_gaps.back().second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "30e47cf6868e79e0",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 872,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = seed.right_gaps.back().second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "a08a8f95f32d10da",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1428,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "a08a8f95f32d10da",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1459,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "342676cd47262833",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1935,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = seed.left_gaps.back().second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "30e47cf6868e79e0",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 1944,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = seed.right_gaps.back().second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "e0f3f58920492a97",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 2250,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int query_len = right - left;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "33a9c43e49ecedeb",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 2251,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int consensus_len = consensus_approx_right - consensus_approx_left;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "1bc55bb78753a217",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 2252,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "const int abs_gap_len = max\u003cint\u003e(abs(consensus_len - query_len), 5);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "5642b3aa3e008a0f",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 2374,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int ref_len = right - left + 1;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "3c5d24d3e7d82920",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 2375,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int query_len = j - i + 1;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "8d71daae067bd75c",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 2923,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int head_len = len / 2;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "ffee702e5f19b482",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3065,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int max_match_len = 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "ec213ea991e8b8a1",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3395,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int spos = seqs[s].find(query);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "3b5bc82c4c41b18a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3425,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int spos = seqs[s].find(rc_query);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "303a4988e3e79028",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 3552,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int pos = repeat.consensus().find(query);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "31bdf3d316c71fd2",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 4633,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int pos = repeat.seq.find(query);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "9881366852f259c5",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 4652,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int pos = repeat.seq.find(rc_query);",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.h",
+          "fingerprint": "1c7b07d4ba940ebe",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 378,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = left_gaps[i].second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.h",
+          "fingerprint": "d668c3dd0c6394a6",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 391,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int gap_len = right_gaps[i].second;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.h",
+          "fingerprint": "1e623074bda321b6",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 426,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "uint32_t curr_ext_len;  //",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_bt.cpp",
+          "fingerprint": "4e123e29e87bddf0",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "line": 1204,
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "rule_id": "C-004",
+          "severity": "low",
+          "snippet": "assert_leq((int64_t)score_st_, (int64_t)prob.qrylen_ * match);",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "title": "Floating-point value truncated into an integer coordinate"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_driver.cpp",
+          "fingerprint": "5b8dfc944505b9eb",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "line": 34,
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "rule_id": "C-004",
+          "severity": "low",
+          "snippet": "interval = (int)(interval * 1.2 + 0.5);",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "title": "Floating-point value truncated into an integer coordinate"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hisat2.cpp",
+          "fingerprint": "bff0fa203469fcee",
+          "line": 3962,
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "rule_id": "GEN-002",
+          "severity": "low",
+          "snippet": "if(refname.find(\"chr\") == 0) {",
+          "tags": [
+            "identifiers"
+          ],
+          "title": "Hard-coded chromosome naming convention"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hisat2.cpp",
+          "fingerprint": "e585b9a165c4e7dc",
+          "line": 3969,
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "rule_id": "GEN-002",
+          "severity": "low",
+          "snippet": "if(refname.find(\"chr\") != 0) {",
+          "tags": [
+            "identifiers"
+          ],
+          "title": "Hard-coded chromosome naming convention"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hisat2.cpp",
+          "fingerprint": "52678124d9ffef89",
+          "line": 3970,
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "rule_id": "GEN-002",
+          "severity": "low",
+          "snippet": "refname = string(\"chr\") + refname;",
+          "tags": [
+            "identifiers"
+          ],
+          "title": "Hard-coded chromosome naming convention"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "pat.cpp",
+          "fingerprint": "d2bb7167d6128a6b",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "line": 1008,
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "rule_id": "C-002",
+          "severity": "low",
+          "snippet": "char c = intToPhred33(atoi(qualToks_[j].c_str()), solQuals_);",
+          "tags": [
+            "parsing"
+          ],
+          "title": "Unchecked string to number conversion"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "pat.cpp",
+          "fingerprint": "d2bb7167d6128a6b",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "line": 1461,
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "rule_id": "C-002",
+          "severity": "low",
+          "snippet": "char c = intToPhred33(atoi(qualToks_[j].c_str()), solQuals_);",
+          "tags": [
+            "parsing"
+          ],
+          "title": "Unchecked string to number conversion"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "read_qseq.cpp",
+          "fingerprint": "3eee638513a814f1",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "line": 156,
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "rule_id": "C-002",
+          "severity": "low",
+          "snippet": "char c = intToPhred33(atoi(qualToks_[j].c_str()), solQuals_);",
+          "tags": [
+            "parsing"
+          ],
+          "title": "Unchecked string to number conversion"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "scoring.cpp",
+          "fingerprint": "45a1394e3e277692",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "line": 33,
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "rule_id": "C-004",
+          "severity": "low",
+          "snippet": "int64_t sc = (int64_t)(rdlen * match(30));",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "title": "Floating-point value truncated into an integer coordinate"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "scoring.cpp",
+          "fingerprint": "45a1394e3e277692",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "line": 48,
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "rule_id": "C-004",
+          "severity": "low",
+          "snippet": "int64_t sc = (int64_t)(rdlen * match(30));",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "title": "Floating-point value truncated into an integer coordinate"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "scoring.cpp",
+          "fingerprint": "45a1394e3e277692",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "line": 79,
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "rule_id": "C-004",
+          "severity": "low",
+          "snippet": "int64_t sc = (int64_t)(rdlen * match(30));",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "title": "Floating-point value truncated into an integer coordinate"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site.cpp",
+          "fingerprint": "3573d5ec0624a9bf",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "line": 576,
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "rule_id": "C-004",
+          "severity": "low",
+          "snippet": "uint32_t numreads_cutoff2 = (uint32_t)(numsplicesites / 100000);",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "title": "Floating-point value truncated into an integer coordinate"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_result.cpp",
+          "fingerprint": "e44f8451157d3bfc",
+          "line": 1072,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "right = left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_result.cpp",
+          "fingerprint": "e44f8451157d3bfc",
+          "line": 1123,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "right = left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed2.cpp",
+          "fingerprint": "5e3d1c865f5ceb43",
+          "line": 674,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "beg = seq.length() - beg - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_seed2.cpp",
+          "fingerprint": "5e3d1c865f5ceb43",
+          "line": 756,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "beg = seq.length() - beg - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw.cpp",
+          "fingerprint": "fcf2c86fd063989d",
+          "line": 204,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "rf_[i+leftNs-1] = rf_[i-1];",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "aligner_sw.cpp",
+          "fingerprint": "fcf2c86fd063989d",
+          "line": 337,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "rf_[i+leftNs-1] = rf_[i-1];",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ds.h",
+          "fingerprint": "4da91a40fa272b9f",
+          "line": 2963,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "size_t parent = (pos-1) \u003e\u003e 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "edit.cpp",
+          "fingerprint": "f0c8d1407ba4755a",
+          "line": 92,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "edits[i].pos = (uint32_t)(sz - edits[i].pos - 1);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "gbwt_graph.h",
+          "fingerprint": "32b3679c5ccb63b0",
+          "line": 391,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "range.first = alt.pos \u003e left_relax ? alt.pos - left_relax - 1 : 0;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "gbwt_graph.h",
+          "fingerprint": "b4d8c920ce7fbcd6",
+          "line": 393,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "range.second = alt.pos + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "gbwt_graph.h",
+          "fingerprint": "7b313139c287fa07",
+          "line": 743,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "edges.back().to = alt.pos + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "gfm.h",
+          "fingerprint": "e56291c3847edeb3",
+          "line": 1696,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(!checkPosToSzs(szs, szs_idx, left - 1)",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "bdd99c20dff3afbb",
+          "line": 989,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "assert_lt(edit.pos + 1, _len);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "968c7f01bc9203bd",
+          "line": 994,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "assert_leq(edit.pos + 1, _len);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "6bb5b943244e5eef",
+          "line": 1071,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "rightanchor = _len - edit.pos - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "f6a42a469d56b573",
+          "line": 2505,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "ssOffs.back().first = alt.right - alt.left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "75263cf2cfcd0cc9",
+          "line": 2960,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "diff = joinedOff - alt.pos - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "2941ee3cdde290de",
+          "line": 3091,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "index_t intronLen = alt.right - alt.left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "2941ee3cdde290de",
+          "line": 3119,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "index_t intronLen = alt.right - alt.left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "2941ee3cdde290de",
+          "line": 3437,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "index_t intronLen = alt.right - alt.left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "3ed6d7f0ddef785c",
+          "line": 3470,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "next_joinedOff = alt.pos + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "2941ee3cdde290de",
+          "line": 3480,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "index_t intronLen = alt.right - alt.left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "b4832f71761a0079",
+          "line": 3583,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "int l = edit.pos - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hi_aligner.h",
+          "fingerprint": "3740d4498767793f",
+          "line": 3855,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "(*_edits)[i-1].pos + 1 == edit.pos) {",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hisat2_repeat.cpp",
+          "fingerprint": "a2365a271dfb3984",
+          "line": 323,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "max_len = parseNumber\u003cTIndexOffU\u003e(tok.substr(pos + 1).c_str(), 1, \"max-repeat-length must be at least 1\");",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "hisat2_repeat.cpp",
+          "fingerprint": "a2365a271dfb3984",
+          "line": 326,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "max_len = parseNumber\u003cTIndexOffU\u003e(tok.substr(pos + 1).c_str(), 1, \"max-repeat-length must be at least 1\");",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.cpp",
+          "fingerprint": "56ca370d5ba8ab86",
+          "line": 105,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "uint32_t end = (rnd.nextU32() % (max_width - start - 1) + start)+1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.cpp",
+          "fingerprint": "56ca370d5ba8ab86",
+          "line": 136,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "uint32_t end = (rnd.nextU32() % (max_width - start - 1) + start)+1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "ival_list.h",
+          "fingerprint": "27fdc3b71674e5c4",
+          "line": 180,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "return sorted_[beg-1].contains(loc);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "multikey_qsort.h",
+          "fingerprint": "9ecca01e68597fa3",
+          "line": 230,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if     (ch(begin+1, depth) == 1 || ch(begin+1, depth) == 2) a = begin+1; \\",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "multikey_qsort.h",
+          "fingerprint": "9b0e882caeb0c5a4",
+          "line": 905,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "assert_gt(end, begin+1);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "multikey_qsort.h",
+          "fingerprint": "235668010e14808e",
+          "line": 910,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "size_t off = dc.tieBreakOff(s[begin], s[begin+1]);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "multikey_qsort.h",
+          "fingerprint": "32e2a29fba7fcbb0",
+          "line": 912,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "off + s[begin+1] \u003e= hlen)",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "multikey_qsort.h",
+          "fingerprint": "c1be764ff2374b70",
+          "line": 1055,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(end \u003c= begin + 1) { // 1-element list already sorted",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "1b558ff17a1227ab",
+          "line": 339,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "last_edit_pos = edits[i].pos + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "111d6283cd83583f",
+          "line": 747,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "size_t idx = positions.bsearchLoBound(left - 1);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "d9ee9e984d031fd9",
+          "line": 748,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(idx \u003c positions.size() \u0026\u0026 positions[idx] == left - 1)",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "repeat_builder.cpp",
+          "fingerprint": "b4c76e8201e7ccc4",
+          "line": 2374,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "int ref_len = right - left + 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "sam.h",
+          "fingerprint": "b56841d0da336576",
+          "line": 602,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "res.ned()[i+1].pos == res.ned()[i].pos+1 \u0026\u0026",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "sam.h",
+          "fingerprint": "5c3e395512ceab70",
+          "line": 1008,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "pos -= (res.ned()[j-1].pos + 1);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site.cpp",
+          "fingerprint": "e48709527d222ada",
+          "line": 378,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "assert_geq(left + 1, range);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site.cpp",
+          "fingerprint": "af568610185fcf68",
+          "line": 382,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(cur != NULL) getSpliceSites_recur(cur, left + 1 - range, left, spliceSites);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site.cpp",
+          "fingerprint": "18c48e6d02e5dd51",
+          "line": 517,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "Exon e(ref, left + 1, 0, true);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site_new.cpp",
+          "fingerprint": "c0a0dec4373063de",
+          "line": 405,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "assert_geq(left + 1, range);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site_new.cpp",
+          "fingerprint": "5f3a5c221e25c55a",
+          "line": 406,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "uint32_t begin = left + 1 - range, end = left;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site_new.cpp",
+          "fingerprint": "c0a0dec4373063de",
+          "line": 857,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "assert_geq(left + 1, range);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "splice_site_new.cpp",
+          "fingerprint": "0257508f99a7d628",
+          "line": 861,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(cur != NULL) getSpliceSites_recur(cur, ref, left + 1 - range, left, spliceSites);",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "spliced_aligner.h",
+          "fingerprint": "e492b29c8f32c4a4",
+          "line": 437,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(fragoff + ss.right() \u003c left + 1) continue;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "spliced_aligner.h",
+          "fingerprint": "70b7de9f253f25ec",
+          "line": 438,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "index_t readoff = fragoff + ss.right() - left - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "spliced_aligner.h",
+          "fingerprint": "e492b29c8f32c4a4",
+          "line": 701,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "if(fragoff + ss.right() \u003c left + 1) continue;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "spliced_aligner.h",
+          "fingerprint": "70b7de9f253f25ec",
+          "line": 702,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "index_t readoff = fragoff + ss.right() - left - 1;",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        }
+      ],
+      "languages": {
+        "c": 86,
+        "cpp": 59
+      },
+      "lines_scanned": 126037,
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/hisat2/v2.2.1",
+      "rules_applied": 37,
+      "suppressed": 0
+    },
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/hisat2/20261207T214246Z-hisat2-2.2.1/static.sarif",
+    "source": "https://github.com/DaehwanKimLab/hisat2 (v2.2.1 @ 4a411a9)",
+    "verdict": "WARN"
+  },
+  "tests": [
+    {
+      "base": "stranded-pe",
+      "baseline_version": "2.2.0",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "identical outputs on rerun",
+          "id": "deterministic",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "status": "PASS",
+          "type": "deterministic"
+        },
+        {
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "expected": "20000",
+          "id": "all-pairs-read",
+          "message": "value matches",
+          "observed": "pairs = 20000",
+          "status": "PASS",
+          "type": "scalar"
+        },
+        {
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "expected": "[98, Inf]",
+          "id": "alignment-rate",
+          "message": "value within bounds",
+          "observed": "overall_rate = 100",
+          "status": "PASS",
+          "type": "scalar"
+        },
+        {
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "expected": "all 40000 IDs exactly once",
+          "id": "one-primary-record-per-read",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 40000
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "ids_preserved"
+        },
+        {
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "expected": "RNAME == truth.chrom and POS == truth.pos for ≥ 98.00% of rows",
+          "id": "read-placement",
+          "message": "assertion holds",
+          "observed": "69 of 40000 rows violate (0.17%)",
+          "offender_total": 69,
+          "offenders": [
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0000133/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0000542/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0000997/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0001197/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0001343/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0001636/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0001993/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0002237/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0002864/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0003042/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0003977/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0004632/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0004678/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0004787/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0004881/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0004959/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0004986/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0005253/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0005960/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0005977/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0006064/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0006071/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0006146/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0006187/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0006455/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0007093/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0007160/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0007969/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008012/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008045/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008173/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008318/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008362/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008682/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0008853/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0009046/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0009688/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0009759/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0010066/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0010819/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0010858/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0011255/2"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0011441/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0011473/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0011661/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0012583/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0013116/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0013126/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0013830/1"
+            },
+            {
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos",
+              "key": "p0014063/1"
+            }
+          ],
+          "status": "PASS",
+          "type": "expression"
+        },
+        {
+          "description": "Reads that truly span a junction must be aligned with an N operation, at the right place.",
+          "expected": "contains(CIGAR, 'N') and POS == truth.pos for ≥ 97.00% of rows",
+          "id": "spliced-reads-spliced",
+          "message": "assertion holds",
+          "observed": "31 of 14437 rows violate (0.21%)",
+          "offender_total": 31,
+          "offenders": [
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0000997/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0001197/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0001636/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0001993/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0003042/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0004632/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0004678/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0004787/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0006146/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0008045/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0008173/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0008362/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0009046/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0009688/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0011255/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0011441/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0011661/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0013116/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0014063/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0014316/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0014925/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0015451/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0015597/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0015888/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0015977/1"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0016302/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0016780/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0017989/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0018289/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0018299/2"
+            },
+            {
+              "detail": "violates contains(CIGAR, 'N') and POS == truth.pos",
+              "key": "p0019273/1"
+            }
+          ],
+          "status": "PASS",
+          "type": "expression"
+        },
+        {
+          "id": "version_swing:log",
+          "message": "output \"log\" has no key column; set `key:` to compare versions row by row",
+          "status": "SKIP",
+          "type": "version_swing"
+        }
+      ],
+      "description": "20,000 reverse-stranded pairs from 24 genes (about a third of reads span a splice junction). Primary alignments must start at the simulated position, and spliced reads must carry the right strand (XS) tag.",
+      "digests": {
+        "alignments": "14e7c9882d9dcf78",
+        "log": "c2df931324c97a41"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe",
+      "duration_ns": 3222477444,
+      "exec": {
+        "command": "hisat2 -p 2 --rna-strandness RF -x /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/prepared-output/1-hisat2_index/genome -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/input/reads_2.fq -S /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/output/aligned.sam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/output/hisat2.log",
+        "duration_ns": 257056012,
+        "exit_code": 0,
+        "max_rss_kb": 226328,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/output/stderr.txt",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/stranded-pe/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "overall_rate",
+          "value": 100
+        }
+      ],
+      "name": "stranded-pe",
+      "params": {
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "rows": {
+        "alignments": 40000,
+        "log": 1
+      },
+      "seed": 1,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14437,
+        "star_sa_index_nbases": 7
+      }
+    },
+    {
+      "base": "read-order",
+      "baseline_version": "2.2.0",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "expected": "≤ 0 violations",
+          "id": "same-alignment-rate",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 1 rows violate \"equal\"",
+          "plots": [
+            {
+              "highlight": [
+                false
+              ],
+              "kind": "scatter",
+              "ref_line": "identity",
+              "title": "overall_rate: base vs variant \"reads-shuffled\"",
+              "x": [
+                100
+              ],
+              "x_label": "base",
+              "y": [
+                100
+              ],
+              "y_label": "reads-shuffled"
+            }
+          ],
+          "stats": [
+            {
+              "name": "rows",
+              "value": 1
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": null
+            }
+          ],
+          "status": "PASS",
+          "type": "metamorphic"
+        },
+        {
+          "id": "version_swing:log",
+          "message": "output \"log\" has no key column; set `key:` to compare versions row by row",
+          "status": "SKIP",
+          "type": "version_swing"
+        }
+      ],
+      "digests": {
+        "alignments": "978131827ea81310",
+        "log": "0b002317d0a88a0b"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order",
+      "duration_ns": 2540100676,
+      "exec": {
+        "command": "hisat2 -p 2 --rna-strandness RF -x /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/prepared-output/1-hisat2_index/genome -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/input/reads_2.fq -S /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/output/aligned.sam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/output/hisat2.log",
+        "duration_ns": 154879345,
+        "exit_code": 0,
+        "max_rss_kb": 279152,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/output/stderr.txt",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "overall_rate",
+          "value": 100
+        }
+      ],
+      "name": "read-order",
+      "params": {
+        "pairs": 8000,
+        "strandedness": "reverse"
+      },
+      "rows": {
+        "alignments": 16000,
+        "log": 1
+      },
+      "seed": 2,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 114294,
+        "n_genes": 24,
+        "n_junctions": 83,
+        "n_pairs": 8000,
+        "n_reads": 16000,
+        "n_spliced_reads": 5847,
+        "star_sa_index_nbases": 7
+      },
+      "variants": [
+        {
+          "exec": {
+            "command": "hisat2 -p 2 --rna-strandness RF -x /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/prepared-output/1-hisat2_index/genome -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/input/1-permute_fastq_pairs/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/input/1-permute_fastq_pairs/reads_2.fq -S /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/output/aligned.sam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/output/hisat2.log",
+            "duration_ns": 153959875,
+            "exit_code": 0,
+            "max_rss_kb": 279152,
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/output/stderr.txt",
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/read-order/variants/reads-shuffled/output/stdout.txt"
+          },
+          "name": "reads-shuffled"
+        }
+      ]
+    },
+    {
+      "base": "truncated-fastq",
+      "checks": [
+        {
+          "expected": "non-zero exit (input is invalid)",
+          "id": "exit_status",
+          "message": "tool rejected invalid input",
+          "observed": "exit 134",
+          "status": "PASS",
+          "type": "process"
+        }
+      ],
+      "digests": {},
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq",
+      "duration_ns": 1358661082,
+      "exec": {
+        "command": "hisat2 -p 2 --rna-strandness RF -x /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/prepared-output/1-hisat2_index/genome -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/transformed/1-truncate/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/input/reads_2.fq -S /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/output/aligned.sam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/output/hisat2.log",
+        "duration_ns": 277543036,
+        "exit_code": 134,
+        "max_rss_kb": 279152,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/output/stderr.txt",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/truncated-fastq/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "name": "truncated-fastq",
+      "params": {
+        "pairs": 3000
+      },
+      "rows": {},
+      "seed": 1,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 3000,
+        "n_reads": 6000,
+        "n_spliced_reads": 2174,
+        "star_sa_index_nbases": 7
+      }
+    },
+    {
+      "base": "mates-out-of-sync",
+      "checks": [
+        {
+          "expected": "non-zero exit (input is invalid)",
+          "id": "exit_status",
+          "message": "tool rejected invalid input",
+          "observed": "exit 134",
+          "status": "PASS",
+          "type": "process"
+        }
+      ],
+      "digests": {},
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync",
+      "duration_ns": 1442321697,
+      "exec": {
+        "command": "hisat2 -p 2 --rna-strandness RF -x /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/prepared-output/1-hisat2_index/genome -1 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/input/reads_1.fq -2 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/transformed/1-drop_fastq_records/reads_2.fq -S /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/output/aligned.sam 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/output/hisat2.log",
+        "duration_ns": 329281064,
+        "exit_code": 134,
+        "max_rss_kb": 279152,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/output/stderr.txt",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214246Z-hisat2-2.2.1/tests/mates-out-of-sync/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "name": "mates-out-of-sync",
+      "params": {
+        "pairs": 3000
+      },
+      "rows": {},
+      "seed": 1,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 3000,
+        "n_reads": 6000,
+        "n_spliced_reads": 2174,
+        "star_sa_index_nbases": 7
+      }
+    }
+  ],
+  "tool": {
+    "command": "hisat2 -p 2 --rna-strandness {{pick (param \"strandedness\" \"reverse\") \"reverse=RF\" \"forward=FR\" \"unstranded=unstranded\"}} -x {{.In.hisat2_index}}/genome -1 {{.In.reads_1}} -2 {{.In.reads_2}} -S {{.Out.alignments}} 2\u003e {{.Out.log}}",
+    "description": "Splice-aware paired-end RNA-seq alignment with HISAT2 using annotated splice sites.",
+    "homepage": "https://github.com/DaehwanKimLab/hisat2",
+    "language": "cpp",
+    "name": "hisat2",
+    "tags": [
+      "rna-seq",
+      "alignment"
+    ],
+    "title": "HISAT2 spliced alignment"
+  },
+  "verdict": "WARN",
+  "verdict_note": "142 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "version": "2.2.1"
+}

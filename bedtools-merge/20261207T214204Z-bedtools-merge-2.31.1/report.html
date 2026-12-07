@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · bedtools-merge 2.31.1 · WARN</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>bedtools merge <span class="muted">v2.31.1</span></h1>
+    <p class="muted small">Merges overlapping or book-ended BED intervals into single intervals.</p>
+    <div class="small muted">Run <code>20261207T214204Z-bedtools-merge-2.31.1</code> · 2026-12-07 21:42 UTC · 4s · bioaudit bc4cb8c · repo bc4cb8c</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big warn">WARN</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">103 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">5</div>
+    <div class="d">5 pass · 0 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">22</div>
+    <div class="d">22 pass · 0 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    <div class="v">103</div><div class="d">36 medium · 67 low</div>
+    </div>
+  <div class="card"><div class="k">Version lineage</div>
+    <div class="v">1</div><div class="d">versions on record · 0 event(s)</div>
+    </div>
+</div>
+
+
+
+<h2>Key findings</h2>
+<div class="callout ok">No failing checks, warnings or high-severity static findings.</div>
+
+
+<h2>1. Static analysis</h2>
+
+<div class="meta">
+  <div>Source</div><div class="mono">https://github.com/arq5x/bedtools2 (v2.31.1 @ 705ccfd)</div>
+  <div>Scanned</div><div>301 files, 42544 lines, 36 rules (c: 133 cpp: 167 python: 1 )</div>
+  
+  <div>Verdict</div><div><span class="badge warn">WARN</span> <span class="muted small">(fails at severity ≥ none)</span></div>
+</div>
+
+<table>
+<tr><th style="width:62px">Severity</th><th style="width:86px">Rule</th><th>Location</th><th>Finding</th></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/bamToBed/bamToBed.cpp:596</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start1, start2, end1, end2;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/bedToBam/bedToBam.cpp:329</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int size = genome.getChromSize(*genomeItr);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/bedpeToBam/bedpeToBam.cpp:315</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int size = genome.getChromSize(*genomeItr);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/expand/expand.cpp:204</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int prev_size = -1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/groupBy/groupBy.cpp:39</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int startNum = (int)str2chrPos(rangeElems.getElem(0));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/groupBy/groupBy.cpp:40</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int endNum = (int)str2chrPos(rangeElems.getElem(1));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/multiBamCov/multiBamCov.cpp:170</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int al_end = al.GetEndPosition(false, false);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/regressTest/RegressTest.cpp:623</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = strlen(sLine);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/subtractFile/subtractFile.cpp:87</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int startIdx = max(keyStart, hitStart) - keyStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/subtractFile/subtractFile.cpp:88</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int endIdx = min(keyEnd, hitEnd) - keyStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/BamTools/include/BamAlignment.hpp:154</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t len = bam_cigar_oplen(cigar[i]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/BamTools/include/BamAlignment.hpp:244</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>BamAlignment(const std::string&amp; filename, const bam1_t* bam, uint32_t size = 0) :</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/BamTools/include/BamAlignment.hpp:282</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void operator ()(const std::string filename, const bam1_t* bam, uint32_t size = 0, bool copy = true)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/BamTools/include/BamReader.hpp:115</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t size;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/BlockedIntervals/BlockedIntervals.cpp:111</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int total_size = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/Fasta/Fasta.cpp:56</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int chrom_len = faidx_seq_len(faidx, chrom_name); // TODO: update to faidx_seq_len64 when htslib is updated.</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/Fasta/Fasta.cpp:102</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/Fasta/Fasta.cpp:126</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">src/utils/Fasta/split.cpp:21</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(cstr, s.c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp:98</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int startPos = _delimPositions[fieldNum] &#43;1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp:99</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int endPos = _delimPositions[fieldNum&#43;1];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/Records/BamRecord.cpp:128</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void BamRecord::print(string &amp;outBuf, int start, int end, RecordKeyVector *keyList) const</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/Records/BamRecord.cpp:312</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/Records/BamRecord.h:45</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>virtual void print(string &amp;outBuf, int start, int end, RecordKeyVector *keyList) const;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/Records/BlockMgr.cpp:62</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int sizeCount = _blockSizeTokens.tokenize(keyRecord-&gt;getBlockSizes(), &#39;,&#39;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/Records/BlockMgr.cpp:63</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int startCount = _blockStartTokens.tokenize(keyRecord-&gt;getBlockStarts(), &#39;,&#39;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/FileRecordTools/Records/Record.h:41</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int required_size = vsnprintf(current_buffer, current_buffer_size, fmt, ap_copy);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/GenomeFile/GenomeFile.cpp:24</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = genome[i].RefLength;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/VectorOps/VectorOps.h:92</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t _size;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/bedFile/bedFile.h:336</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = s.length();</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/utils/stringUtilities/stringUtilities.h:16</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = s.length();</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/windowMaker/windowMaker.cpp:14</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>WindowMaker::WindowMaker(string &amp;fileName, ID_METHOD id_method, INPUT_FILE_TYPE input_file_type, uint32_t size, uint32_t step, bool reverse)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/windowMaker/windowMaker.cpp:92</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>for (uint32_t start = interval.start; start &lt;= interval.end; start &#43;= _step, &#43;&#43;i) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/windowMaker/windowMaker.h:41</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>WindowMaker(string &amp;fileName, ID_METHOD id_method, INPUT_FILE_TYPE input_file_type, uint32_t size, uint32_t step, bool reverse);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/windowMaker/windowMaker.h:50</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t _size;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/windowMaker/windowMakerMain.cpp:38</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t size = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/bedToBam/bedToBam.cpp:96</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>mapQual = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/bedToBam/bedToBam.cpp:254</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>unsigned int blockCount = atoi(bed.fields[9].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/bedToIgv/bedToIgv.cpp:104</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>slop = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/bedpeToBam/bedpeToBam.cpp:97</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>mapQual = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/clusterBed/clusterMain.cpp:67</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>maxDistance = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/fisher/kfunc.cpp:227</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if (q == 0.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">src/flankBed/flankBed.cpp:57</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>leftFlank  = (int) (_leftFlank  * bedEntry.size());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">src/flankBed/flankBed.cpp:58</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>rightFlank = (int) (_rightFlank * bedEntry.size());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/flankBed/flankBedMain.cpp:80</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>leftSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/flankBed/flankBedMain.cpp:87</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>rightSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/flankBed/flankBedMain.cpp:94</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>leftSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/flankBed/flankBedMain.cpp:95</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>rightSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageBed.cpp:383</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if(_scale == 1.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageBed.cpp:400</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if(_scale == 1.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageBed.cpp:493</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if(_scale == 1.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageBed.cpp:540</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if(_scale == 1.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageMain.cpp:116</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>max = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageMain.cpp:123</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>scale = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/genomeCoverageBed/genomeCoverageMain.cpp:160</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>fragmentSize = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/getOverlap/getOverlap.cpp:99</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>s1 = atoi(posColumns[0].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/getOverlap/getOverlap.cpp:100</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>e1 = atoi(posColumns[1].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/getOverlap/getOverlap.cpp:101</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>s2 = atoi(posColumns[2].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/getOverlap/getOverlap.cpp:102</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>e2 = atoi(posColumns[3].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/multiBamCov/multiBamCovMain.cpp:96</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>overlapFraction = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/multiBamCov/multiBamCovMain.cpp:105</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>minQual = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/pairToBed/pairToBedMain.cpp:109</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>overlapFraction = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/pairToPair/pairToPairMain.cpp:92</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>overlapFraction = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/pairToPair/pairToPairMain.cpp:99</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>slop = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/randomBed/randomBedMain.cpp:68</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>seed = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/randomBed/randomBedMain.cpp:80</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>numToGenerate = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/regressTest/RegressTest.cpp:212</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>numLinesToRead = atoi(field2.c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/regressTest/RegressTest.cpp:636</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>currMem = atoi(field5);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shiftBed/shiftBedMain.cpp:77</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>shiftPlus = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shiftBed/shiftBedMain.cpp:84</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>shiftMinus = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shiftBed/shiftBedMain.cpp:91</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>shiftPlus  = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shiftBed/shiftBedMain.cpp:92</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>shiftMinus = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shuffleBed/shuffleBedMain.cpp:99</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>seed = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shuffleBed/shuffleBedMain.cpp:112</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>overlapFraction = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/shuffleBed/shuffleBedMain.cpp:118</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>maxTries = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/slopBed/slopBedMain.cpp:80</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>leftSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/slopBed/slopBedMain.cpp:87</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>rightSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/slopBed/slopBedMain.cpp:94</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>leftSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/slopBed/slopBedMain.cpp:95</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>rightSlop = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/split/splitBed.cpp:103</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;n&#39;: num_chuncks = (unsigned int)atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/subtractFile/subtractFile.cpp:62</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if (upCast(_context)-&gt;getRemoveAll() &amp;&amp; upCast(_context)-&gt;getSubtractFraction() == 0.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/tagBam/tagBamMain.cpp:125</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>overlapFraction = atof(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/tagBam/tagBamMain.cpp:179</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if (haveFraction &amp;&amp; overlapFraction == 0.0) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/BlockedIntervals/BlockedIntervals.cpp:78</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>int blockCount = atoi(bed.fields[9].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/Contexts/ContextBase.cpp:450</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>setNumOutputRecords(atoi(_argv[_i &#43; 1]));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/Contexts/ContextBase.cpp:484</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>_seed  = atoi(_argv[_i&#43;1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/Contexts/ContextBase.cpp:554</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>int prec = atoi(_argv[_i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/Contexts/ContextClosest.cpp:258</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>_numClosestHitsWanted = atoi(_argv[_i&#43;1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/Contexts/ContextIntersect.cpp:315</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>setOverlapFractionA(atof(_argv[_i &#43; 1]));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/Contexts/ContextIntersect.cpp:327</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>setOverlapFractionB(atof(_argv[_i &#43; 1]));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">src/utils/FileRecordTools/Records/Record.cpp:190</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if ((overlapFractionA == 0.0) &amp;&amp; (overlapFractionB == 0.0))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/GenomeFile/GenomeFile.cpp:67</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>CHRPOS size           = atol(genomeFields[1].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/KeyListOps/KeyListOpsMethods.cpp:360</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>return atof(strVal.c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/bedFile/bedFile.h:594</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>int numExons = atoi(fields[9].c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">GEN-002</td>
+<td class="mono">src/utils/general/ParseTools.cpp:118</td>
+<td><b>Hard-coded chromosome naming convention</b><br><span class="small">Hard-coded &#34;chr&#34; prefix; Ensembl/NCBI references use &#34;1&#34;, &#34;X&#34;, &#34;MT&#34;.</span><br><code>full_text = &#34;chr&#34;;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">GEN-002</td>
+<td class="mono">src/utils/general/ParseTools.cpp:167</td>
+<td><b>Hard-coded chromosome naming convention</b><br><span class="small">Hard-coded &#34;chr&#34; prefix; Ensembl/NCBI references use &#34;1&#34;, &#34;X&#34;, &#34;MT&#34;.</span><br><code>if (memcmp(tmp.c_str(), &#34;chr&#34;, 3) == 0 &amp;&amp; isspace(tmp[3]) &amp;&amp; ! isdigit(tmp[4])) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/utils/lineFileUtilities/lineFileUtilities.h:61</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>elems.push_back(atoi(item.c_str()));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/windowBed/windowMain.cpp:121</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>leftSlop = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/windowBed/windowMain.cpp:129</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>leftSlop = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/windowBed/windowMain.cpp:136</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>rightSlop = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/windowMaker/windowMakerMain.cpp:84</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>size = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/windowMaker/windowMakerMain.cpp:90</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>step = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/windowMaker/windowMakerMain.cpp:98</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>count = atoi(argv[i &#43; 1]);</code>
+</td></tr>
+
+</table>
+
+
+
+
+<h2>2. Dynamic analysis</h2>
+<div class="meta">
+  <div>Environment</div><div>host</div>
+  <div>Reported version</div><div>2.31.1</div>
+  <div>Command</div><div class="mono">bedtools merge -i {{.In.intervals}} &gt; {{.Out.merged}}</div>
+</div>
+
+
+<div class="test">
+  <div class="hd"><h3>overlapping#seed1 <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">3000 random intervals with many overlaps on three chromosomes.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>bed.intervals</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=1000000, chroms=3, len_max=5000, len_min=50, n=3000</div>
+      <div>Execution</div><div>exit 0 · 10ms · peak 17 MB</div>
+      
+      <div>Metrics</div><div class="mono">merged_count=220  merged_bp=2759064  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">row_count</td>
+        <td>220<br><span class="small muted">220 rows as expected</span>
+          </td>
+        <td class="small">220</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exact-merged-intervals</td>
+        <td>0 missing, 0 unexpected, 0 duplicated<br><span class="small muted">IDs preserved</span>
+          </td>
+        <td class="small">all 220 IDs exactly once</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">total-bp</td>
+        <td>merged_bp = 2759064<br><span class="small muted">value matches</span>
+          </td>
+        <td class="small">2759064</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">expression</td>
+        <td>0 of 220 rows violate (0.00%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">end &gt; start</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>overlapping#seed2 <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">3000 random intervals with many overlaps on three chromosomes.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>bed.intervals</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=1000000, chroms=3, len_max=5000, len_min=50, n=3000</div>
+      <div>Execution</div><div>exit 0 · 0s · peak 17 MB</div>
+      
+      <div>Metrics</div><div class="mono">merged_count=211  merged_bp=2774449  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">row_count</td>
+        <td>211<br><span class="small muted">211 rows as expected</span>
+          </td>
+        <td class="small">211</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exact-merged-intervals</td>
+        <td>0 missing, 0 unexpected, 0 duplicated<br><span class="small muted">IDs preserved</span>
+          </td>
+        <td class="small">all 211 IDs exactly once</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">total-bp</td>
+        <td>merged_bp = 2774449<br><span class="small muted">value matches</span>
+          </td>
+        <td class="small">2774449</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">expression</td>
+        <td>0 of 211 rows violate (0.00%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">end &gt; start</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>bookended <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">40% of intervals start exactly where another ends; bedtools merges book-ended features by default.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>bed.intervals</code></div>
+      <div>Parameters</div><div class="mono">bookended_fraction=0.4, n=2000</div>
+      <div>Execution</div><div>exit 0 · 0s · peak 17 MB</div>
+      
+      <div>Metrics</div><div class="mono">merged_count=253  merged_bp=2356843  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">row_count</td>
+        <td>253<br><span class="small muted">253 rows as expected</span>
+          </td>
+        <td class="small">253</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exact-merged-intervals</td>
+        <td>0 missing, 0 unexpected, 0 duplicated<br><span class="small muted">IDs preserved</span>
+          </td>
+        <td class="small">all 253 IDs exactly once</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>ensembl-chrom-names <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Chromosomes named 1, 2, 3 (no &#34;chr&#34; prefix).</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>bed.intervals</code></div>
+      <div>Parameters</div><div class="mono">chr_prefix=, n=1000</div>
+      <div>Execution</div><div>exit 0 · 0s · peak 17 MB</div>
+      
+      <div>Metrics</div><div class="mono">merged_count=421  merged_bp=1724008  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exact-merged-intervals</td>
+        <td>0 missing, 0 unexpected, 0 duplicated<br><span class="small muted">IDs preserved</span>
+          </td>
+        <td class="small">all 421 IDs exactly once</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>unsorted-input <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">bedtools merge requires sorted input; unsorted input must be rejected, never silently mis-merged.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>bed.intervals</code></div>
+      <div>Parameters</div><div class="mono">n=500, sorted=false</div>
+      <div>Execution</div><div>exit 1 · 0s · peak 17 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 1<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    <p class="small muted">stderr (tail):</p><pre>Error: Sorted input specified, but the file /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input/input/intervals.bed has the following out of order record
+chr1	643912	644710</pre>
+  </div>
+</div>
+
+
+<h2>3. Version lineage</h2>
+
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+<tr><td class="mono">2.31.1</td><td><span class="badge warn">WARN</span></td><td>103</td><td>5</td><td class="small">2026-12-07 21:42</td></tr>
+</table>
+
+
+
+
+<p><b>Static findings across versions</b></p>
+<table><tr><th>Rule</th><th>Location</th><th>First seen</th><th>Last seen</th><th>Gone in</th></tr>
+<tr><td class="mono">C-001</td><td class="mono small">src/bamToBed/bamToBed.cpp:596</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/bedToBam/bedToBam.cpp:329</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/bedpeToBam/bedpeToBam.cpp:315</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/expand/expand.cpp:204</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/groupBy/groupBy.cpp:39</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/groupBy/groupBy.cpp:40</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/multiBamCov/multiBamCov.cpp:170</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/regressTest/RegressTest.cpp:623</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/subtractFile/subtractFile.cpp:87</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/subtractFile/subtractFile.cpp:88</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/BamTools/include/BamAlignment.hpp:154</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/BamTools/include/BamAlignment.hpp:244</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/BamTools/include/BamAlignment.hpp:282</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/BamTools/include/BamReader.hpp:115</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/BlockedIntervals/BlockedIntervals.cpp:111</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/Fasta/Fasta.cpp:56</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/Fasta/Fasta.cpp:102</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">src/utils/Fasta/split.cpp:21</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp:98</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp:99</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/Records/BamRecord.cpp:128</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/Records/BamRecord.cpp:312</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/Records/BamRecord.h:45</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/Records/BlockMgr.cpp:62</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/Records/BlockMgr.cpp:63</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/FileRecordTools/Records/Record.h:41</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/GenomeFile/GenomeFile.cpp:24</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/VectorOps/VectorOps.h:92</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/bedFile/bedFile.h:336</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/utils/stringUtilities/stringUtilities.h:16</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/windowMaker/windowMaker.cpp:14</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/windowMaker/windowMaker.cpp:92</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/windowMaker/windowMaker.h:41</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/windowMaker/windowMaker.h:50</td><td>2.31.1</td><td>2.31.1</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/windowMaker/windowMakerMain.cpp:38</td><td>2.31.1</td><td>2.31.1</td><td></td></tr>
+</table>
+
+
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">bioaudit run bedtools-merge samtools-flagstat bcftools-call --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_5b4b1670-8d1d-462e-aacd-8d0a425d3c3d</div>
+  <div>Host</div><div>runnervm5g69j · linux/amd64</div>
+  <div>Run folder</div><div class="mono">20261207T214204Z-bedtools-merge-2.31.1</div>
+  <div>Tool homepage</div><div><a href="https://github.com/arq5x/bedtools2">https://github.com/arq5x/bedtools2</a></div>
+</div>
+
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated 2026-12-07 21:42 UTC by bioaudit bc4cb8c — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

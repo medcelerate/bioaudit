@@ -1,0 +1,3909 @@
+{
+  "run_id": "20261207T214224Z-star-2.7.10b",
+  "tool": {
+    "name": "star",
+    "title": "STAR aligner + GeneCounts",
+    "description": "Spliced alignment of paired-end RNA-seq reads with STAR, including splice junction discovery and per-gene read counting.",
+    "homepage": "https://github.com/alexdobin/STAR",
+    "language": "cpp",
+    "tags": [
+      "rna-seq",
+      "alignment",
+      "quantification"
+    ],
+    "command": "{{.EnvDir}}/bin/STAR --runThreadN 2 --genomeDir {{.In.genome_index}} --readFilesIn {{.In.reads_1}} {{.In.reads_2}} {{if hasSuffix .In.reads_1 \".gz\"}}--readFilesCommand zcat{{end}} --outFileNamePrefix {{.OutDir}}/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM"
+  },
+  "version": "2.7.10b",
+  "environment": {
+    "version": "2.7.10b",
+    "kind": "setup",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/setup.log"
+  },
+  "started": "2026-12-07T21:42:24.321090612Z",
+  "finished": "2026-12-07T21:42:30.270648205Z",
+  "host": "ip-10-0-133-134",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "WARN",
+  "verdict_note": "18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/alexdobin/STAR (2.7.10b @ 9ec8b7e)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/star/2.7.10b",
+      "files_scanned": 246,
+      "lines_scanned": 28009,
+      "rules_applied": 36,
+      "findings": [
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "source/BAMfunctions.cpp",
+          "line": 33,
+          "snippet": "int32_t block_len; //, ret, i;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "d39278dd344b5e16",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/Parameters.cpp",
+          "line": 991,
+          "snippet": "strcpy(genomeNumToNT,\"ACGTN\");",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "e7ee32d366272ab6",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "source/Parameters.h",
+          "line": 167,
+          "snippet": "int outSAMtlen;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "d0586a6989cf018b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlignChunk_processChunks.cpp",
+          "line": 85,
+          "snippet": "chunkInSizeBytesTotal[imate1] += sprintf(chunkIn[imate1] + chunkInSizeBytesTotal[imate1], \"@%llu\", P.iReadAll);",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "a3a53b2b4b65d494",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlignChunk_processChunks.cpp",
+          "line": 87,
+          "snippet": "chunkInSizeBytesTotal[imate1] += sprintf(chunkIn[imate1] + chunkInSizeBytesTotal[imate1], \"@%s\", str1.c_str());",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "fb84da84eb0463b9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlignChunk_processChunks.cpp",
+          "line": 91,
+          "snippet": "chunkInSizeBytesTotal[imate1] += sprintf(chunkIn[imate1] + chunkInSizeBytesTotal[imate1], \" %llu %c %i\", P.iReadAll, passFilterIllumina, P.readFilesIndex);",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "3ea615637f3f989d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlignChunk_processChunks.cpp",
+          "line": 106,
+          "snippet": "chunkInSizeBytesTotal[imate1] += sprintf(chunkIn[imate1] + chunkInSizeBytesTotal[imate1], \"%s\\n%s\\n+\\n%s\\n\", attrs.c_str(), seq1.c_str(), qual1.c_str());",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "7285017fca1de8d4",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlignChunk_processChunks.cpp",
+          "line": 164,
+          "snippet": "chunkInSizeBytesTotal[imate] += sprintf(chunkIn[imate] + chunkInSizeBytesTotal[imate], \"\u003e%llu\", P.iReadAll);",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "fd72ef5e3255f633",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlignChunk_processChunks.cpp",
+          "line": 172,
+          "snippet": "chunkInSizeBytesTotal[imate] += sprintf(chunkIn[imate] + chunkInSizeBytesTotal[imate], \" %llu %c %i \\n\", P.iReadAll, 'N', P.readFilesIndex);",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "f4385b3c941b29a0",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "source/ReadAlign_alignBAM.cpp",
+          "line": 561,
+          "snippet": "strcpy(outBAMarray[imate]+recSize,readName+1);",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "3fac9250bf0bec1a",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-004",
+          "title": "Floating-point value truncated into an integer coordinate",
+          "severity": "low",
+          "file": "source/ClipCR4.cpp",
+          "line": 93,
+          "snippet": "if (score*10 \u003e= (int)ib*7) {//score\u003e=0.7*clipL",
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "fingerprint": "23e98696067fac6f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "source/Genome_transformGenome.cpp",
+          "line": 74,
+          "snippet": "int32 gt=atoi(\u0026sample.at(ih*2)); //process genotype info in the form of 0|1, i.e. 0th char and 2nd char",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "49233f781f6a33a1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "source/SoloFeature_collapseUMIall.cpp",
+          "line": 390,
+          "snippet": "if (norm1==0.0)",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "3686bb64ba330251",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "source/SoloFeature_collapseUMIall.cpp",
+          "line": 422,
+          "snippet": "if (norm1==0.0) {//this UMI has no genes with unique mappers - distribute it uniformly",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "2cae1bf7081cd8a5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "source/Variation.cpp",
+          "line": 54,
+          "snippet": "} else if (altV.at( atoi(\u0026sample.at(0)) ).at(0)==ref.at(0) \u0026\u0026 altV.at( atoi(\u0026sample.at(2)) ).at(0)==ref.at(0)) {",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "9e81ac6147146e81",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "source/Variation.cpp",
+          "line": 60,
+          "snippet": "nt1[1]=convertNt01234( altV.at( atoi(\u0026sample.at(0)) ).at(0) );",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "7f1a2e7a1057bda4",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "source/Variation.cpp",
+          "line": 61,
+          "snippet": "nt1[2]=convertNt01234( altV.at( atoi(\u0026sample.at(2)) ).at(0) );",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "5bded9754f9089a2",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-003",
+          "title": "Hard-coded Phred quality offset",
+          "severity": "info",
+          "file": "source/ReadAlign_alignBAM.cpp",
+          "line": 575,
+          "snippet": "outBAMarray[imate][recSize+ii]=qualOut[ii]-33;",
+          "message": "Quality encoding is assumed (Phred+33/+64); old Illumina data uses +64.",
+          "tags": [
+            "encoding"
+          ],
+          "fingerprint": "0a7691b967a8c50f",
+          "analyzer": "bioaudit"
+        }
+      ],
+      "by_severity": {
+        "info": 1,
+        "low": 7,
+        "medium": 10
+      },
+      "languages": {
+        "c": 87,
+        "cpp": 159
+      },
+      "suppressed": 0
+    },
+    "verdict": "WARN",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/star/20261207T214224Z-star-2.7.10b/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "stranded-pe",
+      "base": "stranded-pe",
+      "kind": "mock",
+      "description": "Reverse-stranded (dUTP) paired-end library, 24 multi-exon genes on both strands with known expression. Counts, junctions and read placement are compared with the simulation truth.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe/input/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe/input/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+        "exit_code": 0,
+        "duration_ns": 394910841,
+        "max_rss_kb": 268576,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "4 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "all-pairs-read",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value matches",
+          "observed": "input_pairs = 20000",
+          "expected": "20000"
+        },
+        {
+          "id": "unique-mapping-rate",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value within bounds",
+          "observed": "unique_pct = 99.96",
+          "expected": "[95, Inf]"
+        },
+        {
+          "id": "every-gene-counted",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 24 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 24
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "gene-counts-vs-truth",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 10 + 0.01·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 1.0801234497346435
+            },
+            {
+              "name": "mae",
+              "value": 0.3333333333333333
+            },
+            {
+              "name": "bias",
+              "value": -0.33333333333337123
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "reverse vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "reverse",
+              "x": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4109,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3646,
+                115,
+                0,
+                178,
+                66,
+                0,
+                77,
+                926,
+                748,
+                1331
+              ],
+              "y": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4108,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3641,
+                115,
+                0,
+                178,
+                66,
+                0,
+                76,
+                926,
+                748,
+                1330
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "correlation:reverse",
+          "type": "correlation",
+          "description": "Pearson/Spearman correlation between a column and truth (or another column) is at least `min`.",
+          "status": "PASS",
+          "message": "correlation acceptable",
+          "observed": "pearson r = 1.0000 (n=24)",
+          "expected": "≥ 0.999",
+          "stats": [
+            {
+              "name": "pearson",
+              "value": 0.9999997319296027
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "reverse vs truth.true_count",
+              "x_label": "truth.true_count",
+              "y_label": "reverse",
+              "x": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4109,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3646,
+                115,
+                0,
+                178,
+                66,
+                0,
+                77,
+                926,
+                748,
+                1331
+              ],
+              "y": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4108,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3641,
+                115,
+                0,
+                178,
+                66,
+                0,
+                76,
+                926,
+                748,
+                1330
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "strand-specificity",
+          "type": "expression",
+          "description": "Reads must be counted on the antisense column only for a dUTP library.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 24 rows violate (0.00%)",
+          "expected": "forward \u003c= 0.01 * reverse + 2"
+        },
+        {
+          "id": "splice-junctions",
+          "type": "set_concordance",
+          "description": "Compares the set of keys an output reports (e.g. splice junctions, peaks, variants) with a truth set: precision, recall, F1 with Wilson CIs.",
+          "status": "PASS",
+          "message": "reported set matches truth",
+          "observed": "precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0",
+          "expected": "precision ≥ 95.00%, recall ≥ 95.00%",
+          "stats": [
+            {
+              "name": "tp",
+              "value": 68
+            },
+            {
+              "name": "fp",
+              "value": 0
+            },
+            {
+              "name": "fn",
+              "value": 0
+            },
+            {
+              "name": "precision",
+              "value": 1
+            },
+            {
+              "name": "recall",
+              "value": 1
+            },
+            {
+              "name": "f1",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "read-placement",
+          "type": "expression",
+          "description": "Primary alignments start at the simulated genomic position.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "434 of 40000 rows violate (1.08%)",
+          "expected": "RNAME == truth.chrom and POS == truth.pos for ≥ 97.00% of rows",
+          "offenders": [
+            {
+              "key": "p0000046/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000112/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000124/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000133/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000149/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000160/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000165/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000175/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000197/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000238/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000283/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000362/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000398/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000425/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000472/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000500/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000542/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000623/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000659/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000743/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000914/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000917/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000933/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0000997/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001001/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001036/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001147/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001182/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001197/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001207/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001225/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001236/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001254/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001306/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001308/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001343/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001354/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001393/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001509/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001603/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001605/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001636/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001656/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001704/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001772/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001855/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001892/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0001993/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0002003/2",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            },
+            {
+              "key": "p0002107/1",
+              "detail": "violates RNAME == truth.chrom and POS == truth.pos"
+            }
+          ],
+          "offender_total": 434
+        },
+        {
+          "id": "version_swing:genecounts.unstranded",
+          "type": "version_swing",
+          "description": "genecounts.unstranded: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 28
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:genecounts.reverse",
+          "type": "version_swing",
+          "description": "genecounts.reverse: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 28
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:junctions.unique_reads",
+          "type": "version_swing",
+          "description": "junctions.unique_reads: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 68
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:log",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"log\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "unique_pct",
+          "value": 99.96
+        },
+        {
+          "name": "splices",
+          "value": 13685
+        },
+        {
+          "name": "counted_pairs_reverse",
+          "value": 19992
+        },
+        {
+          "name": "no_feature_reverse",
+          "value": 0
+        },
+        {
+          "name": "n_junctions",
+          "value": 68
+        }
+      ],
+      "digests": {
+        "alignments": "33616c9de983a9df",
+        "genecounts": "f7f95635cbcf3cfe",
+        "junctions": "2cfc7a847a9e662a",
+        "log": "ebf4f981eeb7c137"
+      },
+      "rows": {
+        "alignments": 40020,
+        "genecounts": 28,
+        "junctions": 68,
+        "log": 1
+      },
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14437,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/stranded-pe",
+      "duration_ns": 1302145687,
+      "baseline_version": "2.7.10a"
+    },
+    {
+      "name": "unstranded-pe",
+      "base": "unstranded-pe",
+      "kind": "mock",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 15000,
+        "strandedness": "unstranded"
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe/input/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe/input/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+        "exit_code": 0,
+        "duration_ns": 327682524,
+        "max_rss_kb": 340432,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "4 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "gene-counts-vs-truth",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 10 + 0.01·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0.408248290463863
+            },
+            {
+              "name": "mae",
+              "value": 0.08333333333333333
+            },
+            {
+              "name": "bias",
+              "value": -0.08333333333337123
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "unstranded vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "unstranded",
+              "x": [
+                588,
+                628,
+                241,
+                287,
+                494,
+                546,
+                626,
+                195,
+                254,
+                55,
+                865,
+                180,
+                690,
+                113,
+                0,
+                610,
+                300,
+                262,
+                34,
+                144,
+                6950,
+                173,
+                156,
+                609
+              ],
+              "y": [
+                588,
+                628,
+                241,
+                287,
+                494,
+                546,
+                626,
+                195,
+                254,
+                55,
+                865,
+                180,
+                690,
+                113,
+                0,
+                610,
+                300,
+                262,
+                34,
+                144,
+                6948,
+                173,
+                156,
+                609
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:genecounts.unstranded",
+          "type": "version_swing",
+          "description": "genecounts.unstranded: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 28
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:genecounts.reverse",
+          "type": "version_swing",
+          "description": "genecounts.reverse: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 28
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:junctions.unique_reads",
+          "type": "version_swing",
+          "description": "junctions.unique_reads: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 79
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:log",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"log\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "unique_pct",
+          "value": 99.99
+        },
+        {
+          "name": "splices",
+          "value": 10451
+        },
+        {
+          "name": "counted_pairs_reverse",
+          "value": 7363
+        },
+        {
+          "name": "no_feature_reverse",
+          "value": 7635
+        },
+        {
+          "name": "n_junctions",
+          "value": 79
+        }
+      ],
+      "digests": {
+        "alignments": "d2f6c3780e424e54",
+        "genecounts": "f79332bd62c23d8b",
+        "junctions": "c8a15cf9fbe06d83",
+        "log": "95886808786e875f"
+      },
+      "rows": {
+        "alignments": 30004,
+        "genecounts": 28,
+        "junctions": 79,
+        "log": 1
+      },
+      "truth_scalars": {
+        "genome_length": 114294,
+        "n_genes": 24,
+        "n_junctions": 83,
+        "n_pairs": 15000,
+        "n_reads": 30000,
+        "n_spliced_reads": 11015,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/unstranded-pe",
+      "duration_ns": 593453129,
+      "baseline_version": "2.7.10a"
+    },
+    {
+      "name": "invariances",
+      "base": "invariances",
+      "kind": "mock",
+      "description": "Read order must not matter; swapping mates must swap the strand-specific columns.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 10000,
+        "strandedness": "reverse"
+      },
+      "seed": 3,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/input/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/input/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+        "exit_code": 0,
+        "duration_ns": 244455676,
+        "max_rss_kb": 340560,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/output/stderr.txt"
+      },
+      "variants": [
+        {
+          "name": "reads-shuffled",
+          "exec": {
+            "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/reads-shuffled/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/reads-shuffled/input/1-permute_fastq_pairs/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/reads-shuffled/input/1-permute_fastq_pairs/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/reads-shuffled/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+            "exit_code": 0,
+            "duration_ns": 247792364,
+            "max_rss_kb": 340560,
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/reads-shuffled/output/stdout.txt",
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/reads-shuffled/output/stderr.txt"
+          }
+        },
+        {
+          "name": "mates-swapped",
+          "exec": {
+            "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/mates-swapped/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/input/reads_2.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/input/reads_1.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/mates-swapped/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+            "exit_code": 0,
+            "duration_ns": 249711269,
+            "max_rss_kb": 340560,
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/mates-swapped/output/stdout.txt",
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances/variants/mates-swapped/output/stderr.txt"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "4 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "counts-independent-of-read-order",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 28 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 28
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "reverse: base vs variant \"reads-shuffled\"",
+              "x_label": "base",
+              "y_label": "reads-shuffled",
+              "x": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                19,
+                353,
+                131,
+                1036,
+                168,
+                84,
+                383,
+                656,
+                585,
+                24,
+                115,
+                66,
+                134,
+                2830,
+                170,
+                356,
+                92,
+                52,
+                658,
+                0,
+                292,
+                677,
+                1119
+              ],
+              "y": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                19,
+                353,
+                131,
+                1036,
+                168,
+                84,
+                383,
+                656,
+                585,
+                24,
+                115,
+                66,
+                134,
+                2830,
+                170,
+                356,
+                92,
+                52,
+                658,
+                0,
+                292,
+                677,
+                1119
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "junctions-independent-of-read-order",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 67 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 67
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "unique_reads: base vs variant \"reads-shuffled\"",
+              "x_label": "base",
+              "y_label": "reads-shuffled",
+              "x": [
+                9,
+                6,
+                26,
+                33,
+                53,
+                45,
+                50,
+                35,
+                27,
+                345,
+                365,
+                53,
+                74,
+                56,
+                15,
+                21,
+                19,
+                89,
+                93,
+                84,
+                140,
+                99,
+                195,
+                177,
+                14,
+                3,
+                55,
+                38,
+                38,
+                46,
+                48,
+                31,
+                492,
+                498,
+                558,
+                306,
+                45,
+                45,
+                36,
+                28,
+                137,
+                24,
+                33,
+                9,
+                5,
+                9,
+                8,
+                9,
+                93,
+                85,
+                94,
+                72,
+                80,
+                30,
+                45,
+                38,
+                41,
+                41,
+                95,
+                142,
+                120,
+                110,
+                149,
+                219,
+                222,
+                200,
+                131
+              ],
+              "y": [
+                9,
+                6,
+                26,
+                33,
+                53,
+                45,
+                50,
+                35,
+                27,
+                345,
+                365,
+                53,
+                74,
+                56,
+                15,
+                21,
+                19,
+                89,
+                93,
+                84,
+                140,
+                99,
+                195,
+                177,
+                14,
+                3,
+                55,
+                38,
+                38,
+                46,
+                48,
+                31,
+                492,
+                498,
+                558,
+                306,
+                45,
+                45,
+                36,
+                28,
+                137,
+                24,
+                33,
+                9,
+                5,
+                9,
+                8,
+                9,
+                93,
+                85,
+                94,
+                72,
+                80,
+                30,
+                45,
+                38,
+                41,
+                41,
+                95,
+                142,
+                120,
+                110,
+                149,
+                219,
+                222,
+                200,
+                131
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "mate-swap-swaps-strand-columns",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 28 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 28
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "reverse: base vs variant \"mates-swapped\"",
+              "x_label": "base",
+              "y_label": "mates-swapped",
+              "x": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                19,
+                353,
+                131,
+                1036,
+                168,
+                84,
+                383,
+                656,
+                585,
+                24,
+                115,
+                66,
+                134,
+                2830,
+                170,
+                356,
+                92,
+                52,
+                658,
+                0,
+                292,
+                677,
+                1119
+              ],
+              "y": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                19,
+                353,
+                131,
+                1036,
+                168,
+                84,
+                383,
+                656,
+                585,
+                24,
+                115,
+                66,
+                134,
+                2830,
+                170,
+                356,
+                92,
+                52,
+                658,
+                0,
+                292,
+                677,
+                1119
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "mate-swap-keeps-unstranded",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 28 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 28
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "unstranded: base vs variant \"mates-swapped\"",
+              "x_label": "base",
+              "y_label": "mates-swapped",
+              "x": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                19,
+                353,
+                131,
+                1036,
+                168,
+                84,
+                383,
+                656,
+                585,
+                24,
+                115,
+                66,
+                134,
+                2830,
+                170,
+                356,
+                92,
+                52,
+                658,
+                0,
+                292,
+                677,
+                1119
+              ],
+              "y": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                19,
+                353,
+                131,
+                1036,
+                168,
+                84,
+                383,
+                656,
+                585,
+                24,
+                115,
+                66,
+                134,
+                2830,
+                170,
+                356,
+                92,
+                52,
+                658,
+                0,
+                292,
+                677,
+                1119
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "version_swing:genecounts.unstranded",
+          "type": "version_swing",
+          "description": "genecounts.unstranded: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 28
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:genecounts.reverse",
+          "type": "version_swing",
+          "description": "genecounts.reverse: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 28
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:junctions.unique_reads",
+          "type": "version_swing",
+          "description": "junctions.unique_reads: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 67
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:log",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"log\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "unique_pct",
+          "value": 100
+        },
+        {
+          "name": "splices",
+          "value": 6634
+        },
+        {
+          "name": "counted_pairs_reverse",
+          "value": 10000
+        },
+        {
+          "name": "no_feature_reverse",
+          "value": 0
+        },
+        {
+          "name": "n_junctions",
+          "value": 67
+        }
+      ],
+      "digests": {
+        "alignments": "2b15b61afcea355c",
+        "genecounts": "0491806d29bd91b0",
+        "junctions": "75a9baad5a9c8cad",
+        "log": "ac5c2e4506271b78"
+      },
+      "rows": {
+        "alignments": 20000,
+        "genecounts": 28,
+        "junctions": 67,
+        "log": 1
+      },
+      "truth_scalars": {
+        "genome_length": 90828,
+        "n_genes": 24,
+        "n_junctions": 71,
+        "n_pairs": 10000,
+        "n_reads": 20000,
+        "n_spliced_reads": 7029,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/invariances",
+      "duration_ns": 1072645094,
+      "baseline_version": "2.7.10a"
+    },
+    {
+      "name": "truncated-fastq",
+      "base": "truncated-fastq",
+      "kind": "mock",
+      "description": "A FASTQ cut mid-record must stop STAR, not produce partial counts.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 3000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq/transformed/1-truncate/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq/input/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+        "exit_code": 104,
+        "duration_ns": 105099617,
+        "max_rss_kb": 341072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq/output/stderr.txt",
+        "stderr_tail": "\nEXITING because of FATAL ERROR in reads input: quality string length is not equal to sequence length\n@\n+\n\nSOLUTION: fix your fastq file\n\nDec 07 21:42:29 ...... FATAL ERROR, exiting"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool rejected invalid input",
+          "observed": "exit 104",
+          "expected": "non-zero exit (input is invalid)"
+        }
+      ],
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 3000,
+        "n_reads": 6000,
+        "n_spliced_reads": 2174,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/truncated-fastq",
+      "duration_ns": 222774666
+    },
+    {
+      "name": "mates-out-of-sync",
+      "base": "mates-out-of-sync",
+      "kind": "mock",
+      "description": "Read 2 is missing records, so mates no longer pair up.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 3000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync/input/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync/transformed/1-drop_fastq_records/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+        "exit_code": 104,
+        "duration_ns": 113155405,
+        "max_rss_kb": 341072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync/output/stderr.txt",
+        "stderr_tail": "\nEXITING because of FATAL ERROR in reads input: quality string length is not equal to sequence length\n@p0002991\n+\n\nSOLUTION: fix your fastq file\n\nDec 07 21:42:29 ...... FATAL ERROR, exiting"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool rejected invalid input",
+          "observed": "exit 104",
+          "expected": "non-zero exit (input is invalid)"
+        }
+      ],
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 3000,
+        "n_reads": 6000,
+        "n_spliced_reads": 2174,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/mates-out-of-sync",
+      "duration_ns": 213014813
+    },
+    {
+      "name": "annotation-contig-mismatch",
+      "base": "annotation-contig-mismatch",
+      "kind": "mock",
+      "description": "The GTF names chromosome 2 \"2\" while the genome calls it \"chr2\". A tool should refuse (or at least fail visibly); silently dropping half the genes changes every downstream result.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 5000
+      },
+      "seed": 1,
+      "status": "XFAIL",
+      "exec": {
+        "command": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10b/bin/STAR --runThreadN 2 --genomeDir /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch/prepared-output/1-genome_index --readFilesIn /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch/input/reads_1.fq /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch/input/reads_2.fq  --outFileNamePrefix /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch/output/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM",
+        "exit_code": 0,
+        "duration_ns": 178219310,
+        "max_rss_kb": 341072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "XFAIL",
+          "message": "tool silently accepted invalid input (exit 0)",
+          "observed": "exit 0",
+          "expected": "non-zero exit (input is invalid)",
+          "known_issue": "STAR-GTF-CONTIG-SILENT: genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "4 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "every-gene-counted",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "XFAIL",
+          "message": "output IDs differ from input IDs",
+          "observed": "12 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 24 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 24
+            },
+            {
+              "name": "missing",
+              "value": 12
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ],
+          "offenders": [
+            {
+              "key": "GENE0013",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0014",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0015",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0016",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0017",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0018",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0019",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0020",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0021",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0022",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0023",
+              "detail": "missing from output"
+            },
+            {
+              "key": "GENE0024",
+              "detail": "missing from output"
+            }
+          ],
+          "offender_total": 12,
+          "known_issue": "STAR-GTF-CONTIG-SILENT: genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab"
+        },
+        {
+          "id": "version_swing:genecounts.unstranded",
+          "type": "version_swing",
+          "description": "genecounts.unstranded: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 16
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:genecounts.reverse",
+          "type": "version_swing",
+          "description": "genecounts.reverse: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 16
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:junctions.unique_reads",
+          "type": "version_swing",
+          "description": "junctions.unique_reads: 2.7.10b vs baseline 2.7.10a",
+          "status": "PASS",
+          "message": "identical to 2.7.10a",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 68
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "version_swing:log",
+          "type": "version_swing",
+          "status": "SKIP",
+          "message": "output \"log\" has no key column; set `key:` to compare versions row by row"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "unique_pct",
+          "value": 99.42
+        },
+        {
+          "name": "splices",
+          "value": 3239
+        },
+        {
+          "name": "counted_pairs_reverse",
+          "value": 2686
+        },
+        {
+          "name": "no_feature_reverse",
+          "value": 2285
+        },
+        {
+          "name": "n_junctions",
+          "value": 68
+        }
+      ],
+      "digests": {
+        "alignments": "2e8a85d1a2ee01ee",
+        "genecounts": "7821424d113cf31d",
+        "junctions": "4a9db554c3ca8297",
+        "log": "97a031a9e49643d4"
+      },
+      "rows": {
+        "alignments": 10064,
+        "genecounts": 16,
+        "junctions": 68,
+        "log": 1
+      },
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 5000,
+        "n_reads": 10000,
+        "n_spliced_reads": 3608,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214224Z-star-2.7.10b/tests/annotation-contig-mismatch",
+      "duration_ns": 296122046,
+      "baseline_version": "2.7.10a"
+    }
+  ],
+  "known_issues": [
+    {
+      "ID": "STAR-GTF-CONTIG-SILENT",
+      "Title": "genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab",
+      "Checks": [
+        "annotation-contig-mismatch/exit_status",
+        "annotation-contig-mismatch/every-gene-counted"
+      ],
+      "URL": "",
+      "Versions": null,
+      "Notes": ""
+    }
+  ],
+  "lineage": {
+    "tool": "star",
+    "versions": [
+      {
+        "version": "2.7.9a",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:41:55.606375725Z",
+        "run_id": "20261207T214156Z-star-2.7.9a",
+        "static_findings": 18,
+        "tests": 6
+      },
+      {
+        "version": "2.7.10a",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:18.077918001Z",
+        "run_id": "20261207T214218Z-star-2.7.10a",
+        "static_findings": 18,
+        "tests": 6
+      },
+      {
+        "version": "2.7.10b",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:24.321090612Z",
+        "run_id": "20261207T214224Z-star-2.7.10b",
+        "static_findings": 18,
+        "tests": 6
+      },
+      {
+        "version": "2.7.11a",
+        "verdict": "WARN",
+        "time": "2026-12-07T19:47:20.362972174Z",
+        "run_id": "20261207T194720Z-star-2.7.11a",
+        "static_findings": 18,
+        "tests": 6
+      },
+      {
+        "version": "2.7.11b",
+        "verdict": "WARN",
+        "time": "2026-12-07T19:47:28.335226896Z",
+        "run_id": "20261207T194728Z-star-2.7.11b",
+        "static_findings": 18,
+        "tests": 6
+      }
+    ],
+    "checks": [
+      {
+        "key": "stranded-pe/exit_status",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "exit 0",
+          "2.7.10b": "exit 0",
+          "2.7.11a": "exit 0",
+          "2.7.11b": "exit 0",
+          "2.7.9a": "exit 0"
+        }
+      },
+      {
+        "key": "stranded-pe/outputs_present",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "all present",
+          "2.7.10b": "all present",
+          "2.7.11a": "all present",
+          "2.7.11b": "all present",
+          "2.7.9a": "all present"
+        }
+      },
+      {
+        "key": "stranded-pe/deterministic",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "identical",
+          "2.7.10b": "identical",
+          "2.7.11a": "identical",
+          "2.7.11b": "identical",
+          "2.7.9a": "identical"
+        }
+      },
+      {
+        "key": "stranded-pe/all-pairs-read",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "input_pairs = 20000",
+          "2.7.10b": "input_pairs = 20000",
+          "2.7.11a": "input_pairs = 20000",
+          "2.7.11b": "input_pairs = 20000",
+          "2.7.9a": "input_pairs = 20000"
+        }
+      },
+      {
+        "key": "stranded-pe/unique-mapping-rate",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "unique_pct = 99.96",
+          "2.7.10b": "unique_pct = 99.96",
+          "2.7.11a": "unique_pct = 99.96",
+          "2.7.11b": "unique_pct = 99.96",
+          "2.7.9a": "unique_pct = 99.96"
+        }
+      },
+      {
+        "key": "stranded-pe/every-gene-counted",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 missing, 0 unexpected, 0 duplicated",
+          "2.7.10b": "0 missing, 0 unexpected, 0 duplicated",
+          "2.7.11a": "0 missing, 0 unexpected, 0 duplicated",
+          "2.7.11b": "0 missing, 0 unexpected, 0 duplicated",
+          "2.7.9a": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "stranded-pe/gene-counts-vs-truth",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 24 outside tolerance (0.00%)",
+          "2.7.10b": "0 of 24 outside tolerance (0.00%)",
+          "2.7.11a": "0 of 24 outside tolerance (0.00%)",
+          "2.7.11b": "0 of 24 outside tolerance (0.00%)",
+          "2.7.9a": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "stranded-pe/correlation:reverse",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "pearson r = 1.0000 (n=24)",
+          "2.7.10b": "pearson r = 1.0000 (n=24)",
+          "2.7.11a": "pearson r = 1.0000 (n=24)",
+          "2.7.11b": "pearson r = 1.0000 (n=24)",
+          "2.7.9a": "pearson r = 1.0000 (n=24)"
+        }
+      },
+      {
+        "key": "stranded-pe/strand-specificity",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 24 rows violate (0.00%)",
+          "2.7.10b": "0 of 24 rows violate (0.00%)",
+          "2.7.11a": "0 of 24 rows violate (0.00%)",
+          "2.7.11b": "0 of 24 rows violate (0.00%)",
+          "2.7.9a": "0 of 24 rows violate (0.00%)"
+        }
+      },
+      {
+        "key": "stranded-pe/splice-junctions",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0",
+          "2.7.10b": "precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0",
+          "2.7.11a": "precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0",
+          "2.7.11b": "precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0",
+          "2.7.9a": "precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0"
+        }
+      },
+      {
+        "key": "stranded-pe/read-placement",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "434 of 40000 rows violate (1.08%)",
+          "2.7.10b": "434 of 40000 rows violate (1.08%)",
+          "2.7.11a": "434 of 40000 rows violate (1.08%)",
+          "2.7.11b": "434 of 40000 rows violate (1.08%)",
+          "2.7.9a": "434 of 40000 rows violate (1.08%)"
+        }
+      },
+      {
+        "key": "unstranded-pe/exit_status",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "exit 0",
+          "2.7.10b": "exit 0",
+          "2.7.11a": "exit 0",
+          "2.7.11b": "exit 0",
+          "2.7.9a": "exit 0"
+        }
+      },
+      {
+        "key": "unstranded-pe/outputs_present",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "all present",
+          "2.7.10b": "all present",
+          "2.7.11a": "all present",
+          "2.7.11b": "all present",
+          "2.7.9a": "all present"
+        }
+      },
+      {
+        "key": "unstranded-pe/gene-counts-vs-truth",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 24 outside tolerance (0.00%)",
+          "2.7.10b": "0 of 24 outside tolerance (0.00%)",
+          "2.7.11a": "0 of 24 outside tolerance (0.00%)",
+          "2.7.11b": "0 of 24 outside tolerance (0.00%)",
+          "2.7.9a": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "invariances/exit_status",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "exit 0",
+          "2.7.10b": "exit 0",
+          "2.7.11a": "exit 0",
+          "2.7.11b": "exit 0",
+          "2.7.9a": "exit 0"
+        }
+      },
+      {
+        "key": "invariances/outputs_present",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "all present",
+          "2.7.10b": "all present",
+          "2.7.11a": "all present",
+          "2.7.11b": "all present",
+          "2.7.9a": "all present"
+        }
+      },
+      {
+        "key": "invariances/counts-independent-of-read-order",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 28 rows violate \"equal\"",
+          "2.7.10b": "0 of 28 rows violate \"equal\"",
+          "2.7.11a": "0 of 28 rows violate \"equal\"",
+          "2.7.11b": "0 of 28 rows violate \"equal\"",
+          "2.7.9a": "0 of 28 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "invariances/junctions-independent-of-read-order",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 67 rows violate \"equal\"",
+          "2.7.10b": "0 of 67 rows violate \"equal\"",
+          "2.7.11a": "0 of 67 rows violate \"equal\"",
+          "2.7.11b": "0 of 67 rows violate \"equal\"",
+          "2.7.9a": "0 of 67 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "invariances/mate-swap-swaps-strand-columns",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 28 rows violate \"equal\"",
+          "2.7.10b": "0 of 28 rows violate \"equal\"",
+          "2.7.11a": "0 of 28 rows violate \"equal\"",
+          "2.7.11b": "0 of 28 rows violate \"equal\"",
+          "2.7.9a": "0 of 28 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "invariances/mate-swap-keeps-unstranded",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 of 28 rows violate \"equal\"",
+          "2.7.10b": "0 of 28 rows violate \"equal\"",
+          "2.7.11a": "0 of 28 rows violate \"equal\"",
+          "2.7.11b": "0 of 28 rows violate \"equal\"",
+          "2.7.9a": "0 of 28 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "truncated-fastq/exit_status",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "exit 104",
+          "2.7.10b": "exit 104",
+          "2.7.11a": "exit 104",
+          "2.7.11b": "exit 104",
+          "2.7.9a": "exit 104"
+        }
+      },
+      {
+        "key": "mates-out-of-sync/exit_status",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "exit 104",
+          "2.7.10b": "exit 104",
+          "2.7.11a": "exit 104",
+          "2.7.11b": "exit 104",
+          "2.7.9a": "exit 104"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/exit_status",
+        "statuses": {
+          "2.7.10a": "XFAIL",
+          "2.7.10b": "XFAIL",
+          "2.7.11a": "XFAIL",
+          "2.7.11b": "XFAIL",
+          "2.7.9a": "XFAIL"
+        },
+        "observed": {
+          "2.7.10a": "exit 0",
+          "2.7.10b": "exit 0",
+          "2.7.11a": "exit 0",
+          "2.7.11b": "exit 0",
+          "2.7.9a": "exit 0"
+        },
+        "present_since": "2.7.9a"
+      },
+      {
+        "key": "annotation-contig-mismatch/outputs_present",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS",
+          "2.7.9a": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "all present",
+          "2.7.10b": "all present",
+          "2.7.11a": "all present",
+          "2.7.11b": "all present",
+          "2.7.9a": "all present"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/every-gene-counted",
+        "statuses": {
+          "2.7.10a": "XFAIL",
+          "2.7.10b": "XFAIL",
+          "2.7.11a": "XFAIL",
+          "2.7.11b": "XFAIL",
+          "2.7.9a": "XFAIL"
+        },
+        "observed": {
+          "2.7.10a": "12 missing, 0 unexpected, 0 duplicated",
+          "2.7.10b": "12 missing, 0 unexpected, 0 duplicated",
+          "2.7.11a": "12 missing, 0 unexpected, 0 duplicated",
+          "2.7.11b": "12 missing, 0 unexpected, 0 duplicated",
+          "2.7.9a": "12 missing, 0 unexpected, 0 duplicated"
+        },
+        "present_since": "2.7.9a"
+      },
+      {
+        "key": "stranded-pe/version_swing:genecounts.unstranded",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "stranded-pe/version_swing:genecounts.reverse",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "stranded-pe/version_swing:junctions.unique_reads",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "stranded-pe/version_swing:log",
+        "statuses": {
+          "2.7.10a": "SKIP",
+          "2.7.10b": "SKIP",
+          "2.7.11a": "SKIP",
+          "2.7.11b": "SKIP"
+        },
+        "observed": {
+          "2.7.10a": "",
+          "2.7.10b": "",
+          "2.7.11a": "",
+          "2.7.11b": ""
+        }
+      },
+      {
+        "key": "unstranded-pe/version_swing:genecounts.unstranded",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "unstranded-pe/version_swing:genecounts.reverse",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "unstranded-pe/version_swing:junctions.unique_reads",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "unstranded-pe/version_swing:log",
+        "statuses": {
+          "2.7.10a": "SKIP",
+          "2.7.10b": "SKIP",
+          "2.7.11a": "SKIP",
+          "2.7.11b": "SKIP"
+        },
+        "observed": {
+          "2.7.10a": "",
+          "2.7.10b": "",
+          "2.7.11a": "",
+          "2.7.11b": ""
+        }
+      },
+      {
+        "key": "invariances/version_swing:genecounts.unstranded",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "invariances/version_swing:genecounts.reverse",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "invariances/version_swing:junctions.unique_reads",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "invariances/version_swing:log",
+        "statuses": {
+          "2.7.10a": "SKIP",
+          "2.7.10b": "SKIP",
+          "2.7.11a": "SKIP",
+          "2.7.11b": "SKIP"
+        },
+        "observed": {
+          "2.7.10a": "",
+          "2.7.10b": "",
+          "2.7.11a": "",
+          "2.7.11b": ""
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/version_swing:genecounts.unstranded",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/version_swing:genecounts.reverse",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/version_swing:junctions.unique_reads",
+        "statuses": {
+          "2.7.10a": "PASS",
+          "2.7.10b": "PASS",
+          "2.7.11a": "PASS",
+          "2.7.11b": "PASS"
+        },
+        "observed": {
+          "2.7.10a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.10b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11a": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.7.11b": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/version_swing:log",
+        "statuses": {
+          "2.7.10a": "SKIP",
+          "2.7.10b": "SKIP",
+          "2.7.11a": "SKIP",
+          "2.7.11b": "SKIP"
+        },
+        "observed": {
+          "2.7.10a": "",
+          "2.7.10b": "",
+          "2.7.11a": "",
+          "2.7.11b": ""
+        }
+      }
+    ],
+    "findings": [
+      {
+        "fp": "d39278dd344b5e16",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "source/BAMfunctions.cpp",
+        "line": 33,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "e7ee32d366272ab6",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/Parameters.cpp",
+        "line": 988,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "d0586a6989cf018b",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "source/Parameters.h",
+        "line": 167,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "a3a53b2b4b65d494",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlignChunk_processChunks.cpp",
+        "line": 85,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "fb84da84eb0463b9",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlignChunk_processChunks.cpp",
+        "line": 87,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "3ea615637f3f989d",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlignChunk_processChunks.cpp",
+        "line": 91,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "7285017fca1de8d4",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlignChunk_processChunks.cpp",
+        "line": 106,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "fd72ef5e3255f633",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlignChunk_processChunks.cpp",
+        "line": 164,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "f4385b3c941b29a0",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlignChunk_processChunks.cpp",
+        "line": 172,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "3fac9250bf0bec1a",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "source/ReadAlign_alignBAM.cpp",
+        "line": 535,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "23e98696067fac6f",
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "file": "source/ClipCR4.cpp",
+        "line": 93,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "49233f781f6a33a1",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "source/Genome_transformGenome.cpp",
+        "line": 74,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "42de82e6921ec3f5",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "source/SoloFeature_collapseUMIall_multiMappers.cpp",
+        "line": 376,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.10a",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a"
+        ],
+        "gone_in": "2.7.10b"
+      },
+      {
+        "fp": "2b8228db3e7b89af",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "source/SoloFeature_collapseUMIall_multiMappers.cpp",
+        "line": 408,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.10a",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a"
+        ],
+        "gone_in": "2.7.10b"
+      },
+      {
+        "fp": "9e81ac6147146e81",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "source/Variation.cpp",
+        "line": 54,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "7f1a2e7a1057bda4",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "source/Variation.cpp",
+        "line": 60,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "5bded9754f9089a2",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "source/Variation.cpp",
+        "line": 61,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "0a7691b967a8c50f",
+        "rule": "GEN-003",
+        "severity": "info",
+        "title": "Hard-coded Phred quality offset",
+        "file": "source/ReadAlign_alignBAM.cpp",
+        "line": 549,
+        "first_seen": "2.7.9a",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.9a",
+          "2.7.10a",
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "3686bb64ba330251",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "source/SoloFeature_collapseUMIall.cpp",
+        "line": 390,
+        "first_seen": "2.7.10b",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      },
+      {
+        "fp": "2cae1bf7081cd8a5",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "source/SoloFeature_collapseUMIall.cpp",
+        "line": 422,
+        "first_seen": "2.7.10b",
+        "last_seen": "2.7.11b",
+        "versions": [
+          "2.7.10b",
+          "2.7.11a",
+          "2.7.11b"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "stranded-pe/splices",
+        "values": {
+          "2.7.10a": 13685,
+          "2.7.10b": 13685,
+          "2.7.11a": 13685,
+          "2.7.11b": 13685,
+          "2.7.9a": 13685
+        }
+      },
+      {
+        "key": "stranded-pe/unique_pct",
+        "values": {
+          "2.7.10a": 99.96,
+          "2.7.10b": 99.96,
+          "2.7.11a": 99.96,
+          "2.7.11b": 99.96,
+          "2.7.9a": 99.96
+        }
+      },
+      {
+        "key": "stranded-pe/counted_pairs_reverse",
+        "values": {
+          "2.7.10a": 19992,
+          "2.7.10b": 19992,
+          "2.7.11a": 19992,
+          "2.7.11b": 19992,
+          "2.7.9a": 19992
+        }
+      },
+      {
+        "key": "stranded-pe/n_junctions",
+        "values": {
+          "2.7.10a": 68,
+          "2.7.10b": 68,
+          "2.7.11a": 68,
+          "2.7.11b": 68,
+          "2.7.9a": 68
+        }
+      },
+      {
+        "key": "stranded-pe/no_feature_reverse",
+        "values": {
+          "2.7.10a": 0,
+          "2.7.10b": 0,
+          "2.7.11a": 0,
+          "2.7.11b": 0,
+          "2.7.9a": 0
+        }
+      },
+      {
+        "key": "unstranded-pe/splices",
+        "values": {
+          "2.7.10a": 10451,
+          "2.7.10b": 10451,
+          "2.7.11a": 10451,
+          "2.7.11b": 10451,
+          "2.7.9a": 10451
+        }
+      },
+      {
+        "key": "unstranded-pe/unique_pct",
+        "values": {
+          "2.7.10a": 99.99,
+          "2.7.10b": 99.99,
+          "2.7.11a": 99.99,
+          "2.7.11b": 99.99,
+          "2.7.9a": 99.99
+        }
+      },
+      {
+        "key": "unstranded-pe/counted_pairs_reverse",
+        "values": {
+          "2.7.10a": 7363,
+          "2.7.10b": 7363,
+          "2.7.11a": 7363,
+          "2.7.11b": 7363,
+          "2.7.9a": 7363
+        }
+      },
+      {
+        "key": "unstranded-pe/n_junctions",
+        "values": {
+          "2.7.10a": 79,
+          "2.7.10b": 79,
+          "2.7.11a": 79,
+          "2.7.11b": 79,
+          "2.7.9a": 79
+        }
+      },
+      {
+        "key": "unstranded-pe/no_feature_reverse",
+        "values": {
+          "2.7.10a": 7635,
+          "2.7.10b": 7635,
+          "2.7.11a": 7635,
+          "2.7.11b": 7635,
+          "2.7.9a": 7635
+        }
+      },
+      {
+        "key": "invariances/splices",
+        "values": {
+          "2.7.10a": 6634,
+          "2.7.10b": 6634,
+          "2.7.11a": 6634,
+          "2.7.11b": 6634,
+          "2.7.9a": 6634
+        }
+      },
+      {
+        "key": "invariances/unique_pct",
+        "values": {
+          "2.7.10a": 100,
+          "2.7.10b": 100,
+          "2.7.11a": 100,
+          "2.7.11b": 100,
+          "2.7.9a": 100
+        }
+      },
+      {
+        "key": "invariances/counted_pairs_reverse",
+        "values": {
+          "2.7.10a": 10000,
+          "2.7.10b": 10000,
+          "2.7.11a": 10000,
+          "2.7.11b": 10000,
+          "2.7.9a": 10000
+        }
+      },
+      {
+        "key": "invariances/n_junctions",
+        "values": {
+          "2.7.10a": 67,
+          "2.7.10b": 67,
+          "2.7.11a": 67,
+          "2.7.11b": 67,
+          "2.7.9a": 67
+        }
+      },
+      {
+        "key": "invariances/no_feature_reverse",
+        "values": {
+          "2.7.10a": 0,
+          "2.7.10b": 0,
+          "2.7.11a": 0,
+          "2.7.11b": 0,
+          "2.7.9a": 0
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/counted_pairs_reverse",
+        "values": {
+          "2.7.10a": 2686,
+          "2.7.10b": 2686,
+          "2.7.11a": 2686,
+          "2.7.11b": 2686,
+          "2.7.9a": 2686
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/n_junctions",
+        "values": {
+          "2.7.10a": 68,
+          "2.7.10b": 68,
+          "2.7.11a": 68,
+          "2.7.11b": 68,
+          "2.7.9a": 68
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/no_feature_reverse",
+        "values": {
+          "2.7.10a": 2285,
+          "2.7.10b": 2285,
+          "2.7.11a": 2285,
+          "2.7.11b": 2285,
+          "2.7.9a": 2285
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/splices",
+        "values": {
+          "2.7.10a": 3239,
+          "2.7.10b": 3239,
+          "2.7.11a": 3239,
+          "2.7.11b": 3239,
+          "2.7.9a": 3239
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/unique_pct",
+        "values": {
+          "2.7.10a": 99.42,
+          "2.7.10b": 99.42,
+          "2.7.11a": 99.42,
+          "2.7.11b": 99.42,
+          "2.7.9a": 99.42
+        }
+      }
+    ],
+    "output_changes": [
+      {
+        "Test": "annotation-contig-mismatch",
+        "Output": "alignments",
+        "From": "2.7.10b",
+        "To": "2.7.11a"
+      },
+      {
+        "Test": "invariances",
+        "Output": "alignments",
+        "From": "2.7.10b",
+        "To": "2.7.11a"
+      },
+      {
+        "Test": "stranded-pe",
+        "Output": "alignments",
+        "From": "2.7.10b",
+        "To": "2.7.11a"
+      },
+      {
+        "Test": "unstranded-pe",
+        "Output": "alignments",
+        "From": "2.7.10b",
+        "To": "2.7.11a"
+      }
+    ],
+    "events": [
+      "PRESENT SINCE OLDEST TESTED VERSION 2.7.9a: annotation-contig-mismatch/every-gene-counted",
+      "PRESENT SINCE OLDEST TESTED VERSION 2.7.9a: annotation-contig-mismatch/exit_status"
+    ]
+  },
+  "command_line": "bioaudit run star --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_1150b694-92e4-4328-9f2d-3680fa88465a"
+}

@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · bwa-mem 0.7.19 · WARN</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>BWA-MEM paired-end alignment <span class="muted">v0.7.19</span></h1>
+    <p class="muted small">Paired-end short-read alignment with bwa mem.</p>
+    <div class="small muted">Run <code>20261207T214221Z-bwa-mem-0.7.19</code> · 2026-12-07 21:42 UTC · 5s · bioaudit bc4cb8c · repo bc4cb8c</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big warn">WARN</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">233 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">3</div>
+    <div class="d">2 pass · 1 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">10</div>
+    <div class="d">9 pass · 1 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    <div class="v">233</div><div class="d">125 medium · 92 low · 16 info</div>
+    </div>
+  <div class="card"><div class="k">Version lineage</div>
+    <div class="v">4</div><div class="d">versions on record · 0 event(s)</div>
+    </div>
+</div>
+
+
+
+<h2>Key findings</h2>
+
+<ul class="keyfind">
+<li><span class="badge warn">WARN</span> <b>truncated-fastq › exit_status</b> — tool silently accepted invalid input (exit 0)</li>
+</ul>
+
+
+
+<h2>1. Static analysis</h2>
+
+<div class="meta">
+  <div>Source</div><div class="mono">https://github.com/lh3/bwa (v0.7.19 @ b92993c)</div>
+  <div>Scanned</div><div>60 files, 17034 lines, 37 rules (c: 60 )</div>
+  
+  <div>Verdict</div><div><span class="badge warn">WARN</span> <span class="muted small">(fails at severity ≥ none)</span></div>
+</div>
+
+<table>
+<tr><th style="width:62px">Severity</th><th style="width:86px">Rule</th><th>Location</th><th>Finding</th></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.c:82</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int magic_len;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.c:117</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>static void swap_endian_data(const bam1_core_t *c, int data_len, uint8_t *data)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.c:138</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t block_len, ret, i;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.h:30</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t *target_len;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.h:60</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t pos;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.h:65</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t mpos;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bamlite.h:66</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t isize;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:71</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.ann&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:85</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.amb&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:173</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(ann_filename, prefix), &#34;.ann&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:174</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(amb_filename, prefix), &#34;.amb&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:175</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(pac_filename, prefix), &#34;.pac&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:178</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>if ((fp = fopen(strcat(strcpy(alt_filename, prefix), &#34;.alt&#34;), &#34;r&#34;)) != 0) { // read .alt file if present</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bntseq.c:282</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>extern void seq_reverse(int len, ubyte_t *seq, int is_comp); // in bwaseqio.c</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bntseq.c:302</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(name, prefix); strcat(name, &#34;.pac&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bntseq.h:43</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t len;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bntseq.h:52</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t len;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwa.c:79</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bseq1_t *bseq_read(int chunk_size, int *n_, void *ks1_, void *ks2_)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwa.c:82</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int size = 0, m, n;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwa.c:252</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(prefix, hint);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwa.c:253</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(prefix &#43; l_hint, &#34;.64.bwt&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwa.c:259</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(prefix &#43; l_hint, &#34;.bwt&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwa.c:281</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(tmp, prefix), &#34;.bwt&#34;); // FM-index</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwa.c:283</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(tmp, prefix), &#34;.sa&#34;);  // partial suffix array (SA)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwa.c:492</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwa.c:498</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(hdr &#43; len, s);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwa.h:70</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bseq1_t *bseq_read(int chunk_size, int *n_, void *ks1_, void *ks2_);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.c:140</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>static void mem_collect_intv(const mem_opt_t *opt, const bwt_t *bwt, int len, const uint8_t *seq, smem_aux_t *a)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.c:143</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start_width = 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.c:144</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int split_len = (int)(opt-&gt;min_seed_len * opt-&gt;split_factor &#43; .499);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.c:152</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int slen = (uint32_t)p-&gt;info - (p-&gt;info&gt;&gt;32); // seed length</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.c:162</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start = p-&gt;info&gt;&gt;32, end = (int32_t)p-&gt;info;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.c:277</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>mem_chain_v mem_chain(const mem_opt_t *opt, const bwt_t *bwt, const bntseq_t *bns, int len, const uint8_t *seq, void *buf)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.h:65</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int min_seed_len;       // minimum seed length</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.h:67</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int max_chain_extend;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.h:73</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int chunk_size;         // process chunk_size-bp sequences in a batch</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.h:100</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int seedlen0;   // length of the starting seed</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem.h:132</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void smem_set_query(smem_i *itr, int len, const uint8_t *query);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem_extra.c:40</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start, len;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem_extra.c:72</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void smem_set_query(smem_i *itr, int len, const uint8_t *query)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwamem_extra.c:88</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ori_start;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwape.c:274</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.bwt&#34;);  bwt = bwt_restore_bwt(str);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwape.c:275</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.sa&#34;); bwt_restore_sa(str, bwt);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwape.c:458</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start = r.qb, end = r.qe &#43; 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwape.c:665</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.bwt&#34;);  bwt = bwt_restore_bwt(str);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwape.c:666</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.sa&#34;); bwt_restore_sa(str, bwt);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwape.c:704</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(p[0]-&gt;bc, p[1]-&gt;bc);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwape.c:705</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(p[1]-&gt;bc, p[0]-&gt;bc);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwase.c:112</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwtint_t bwa_sa2pos(const bntseq_t *bns, const bwt_t *bwt, bwtint_t sapos, int ref_len, int *strand)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwase.c:150</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.bwt&#34;);  bwt = bwt_restore_bwt(str);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwase.c:151</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.sa&#34;); bwt_restore_sa(str, bwt);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwase.c:169</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwa_cigar_t *bwa_refine_gapped_core(bwtint_t l_pac, const ubyte_t *pacseq, int len, ubyte_t *seq, int ref_shift, bwtint_t *_rb, int *n_cigar)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwase.c:201</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>char *bwa_cal_md1(int n_cigar, bwa_cigar_t *cigar, int len, bwtint_t pos, ubyte_t *seq,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwase.h:23</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwtint_t bwa_sa2pos(const bntseq_t *bns, const bwt_t *bwt, bwtint_t sapos, int len, int *strand);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwaseqio.c:61</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void seq_reverse(int len, ubyte_t *seq, int is_comp)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwashm.c:59</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(path, &#34;/bwaidx-&#34;), name);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwashm.c:115</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(path, &#34;/bwaidx-&#34;), name);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwashm.c:174</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcat(strcpy(path, &#34;/bwaidx-&#34;), p);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.c:222</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_match_exact(const bwt_t *bwt, int len, const ubyte_t *str, bwtint_t *sa_begin, bwtint_t *sa_end)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.c:241</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_match_exact_alt(const bwt_t *bwt, int len, const ubyte_t *str, bwtint_t *k0, bwtint_t *l0)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.c:353</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_smem1(const bwt_t *bwt, int len, const uint8_t *q, int x, int min_intv, bwtintv_v *mem, bwtintv_v *tmpvec[2])</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.c:358</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_seed_strategy1(const bwt_t *bwt, int len, const uint8_t *q, int x, int min_len, int max_intv, bwtintv_t *mem)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.c:411</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>const int bufsize = 0x1000000; // 16M block</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.h:111</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_match_exact(const bwt_t *bwt, int len, const ubyte_t *str, bwtint_t *sa_begin, bwtint_t *sa_end);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.h:112</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_match_exact_alt(const bwt_t *bwt, int len, const ubyte_t *str, bwtint_t *k0, bwtint_t *l0);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.h:123</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_smem1(const bwt_t *bwt, int len, const uint8_t *q, int x, int min_intv, bwtintv_v *mem, bwtintv_v *tmpvec[2]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt.h:126</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_seed_strategy1(const bwt_t *bwt, int len, const uint8_t *q, int x, int min_len, int max_intv, bwtintv_t *mem);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt_gen.c:107</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>static void initializeVAL(unsigned int *startAddr, const bgint_t length, const unsigned int initValue)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt_lite.c:13</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwtl_t *bwtl_seq2bwtl(int len, const uint8_t *seq)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt_lite.h:7</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>uint32_t seq_len, bwt_size, n_occ;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwt_lite.h:19</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwtl_t *bwtl_seq2bwtl(int len, const uint8_t *seq);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtaln.c:57</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int bwt_cal_width(const bwt_t *bwt, int len, const ubyte_t *str, bwt_width_t *width)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtaln.c:173</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.bwt&#34;);  bwt = bwt_restore_bwt(str);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtaln.h:72</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int clip_len;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtaln.h:108</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int indel_end_skip, max_del_occ, max_entries;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtaln.h:120</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int max_isize, force_isize;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtaln.h:140</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void seq_reverse(int len, ubyte_t *seq, int is_comp);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtgap.c:86</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>static inline void gap_shadow(int x, int len, bwtint_t max, int last_diff_pos, bwt_width_t *w)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtgap.c:109</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwt_aln1_t *bwt_match_gap(bwt_t *const bwt, int len, const ubyte_t *seq, bwt_width_t *width,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtgap.h:11</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int last_diff_pos;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtgap.h:32</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bwt_aln1_t *bwt_match_gap(bwt_t *const bwt, int len, const ubyte_t *seq, bwt_width_t *w,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:247</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(prefix, argv[optind]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:248</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>if (is_64) strcat(prefix, &#34;.64&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:277</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.pac&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:278</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str2, prefix); strcat(str2, &#34;.bwt&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:292</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.bwt&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:311</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str, prefix); strcat(str, &#34;.bwt&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">bwtindex.c:312</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(str3, prefix); strcat(str3, &#34;.sa&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2.h:25</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len, G, G2;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_aux.c:251</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>extern void bsw2_chain_filter(const bsw2opt_t *opt, int len, bwtsw2_t *b[2]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_aux.c:399</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>static void write_aux(const bsw2opt_t *opt, const bntseq_t *bns, int qlen, uint8_t *seq[2], const uint8_t *pac, bwtsw2_t *b, const char *name)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_aux.c:749</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int size = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_chain.c:48</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>void bsw2_chain_filter(const bsw2opt_t *opt, int len, bwtsw2_t *b[2])</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_core.c:35</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int tlen;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_core.c:36</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ppos, upos;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_core.c:37</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int cpos[4];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_core.c:55</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int n_pending;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">bwtsw2_pair.c:107</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>extern void seq_reverse(int len, ubyte_t *seq, int is_comp);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">fastmap.c:145</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int fixed_chunk_size = -1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">fastmap.c:464</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len, is_rev, ref_id;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">kopen.c:195</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>sprintf(retr, &#34;RETR %s\r\n&#34;, p);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">kopen.c:215</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>sprintf(host2, &#34;%d.%d.%d.%d&#34;, pasv_ip[0], pasv_ip[1], pasv_ip[2], pasv_ip[3]);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">kopen.c:216</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>sprintf(port2, &#34;%d&#34;, pasv_port);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:53</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int qlen, slen;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:69</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswq_t *ksw_qinit(int size, int qlen, const uint8_t *query, int m, const int8_t *mat)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:72</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int slen, a, tmp, p;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:122</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswr_t ksw_u8(kswq_t *q, int tlen, const uint8_t *target, int _o_del, int _e_del, int _o_ins, int _e_ins, int xtra) // the first gap costs -(_o&#43;_e)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:124</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int slen, i, m_b, n_b, te = -1, gmax = 0, minsc, endsc;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:255</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswr_t ksw_i16(kswq_t *q, int tlen, const uint8_t *target, int _o_del, int _e_del, int _o_ins, int _e_ins, int xtra) // the first gap costs -(_o&#43;_e)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:257</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int slen, i, m_b, n_b, te = -1, gmax = 0, minsc, endsc;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:379</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswr_t ksw_align2(int qlen, uint8_t *query, int tlen, uint8_t *target, int m, const int8_t *mat, int o_del, int e_del, int o_ins, int e_ins, int xtra, kswq_t **…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:381</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int size;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:403</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswr_t ksw_align(int qlen, uint8_t *query, int tlen, uint8_t *target, int m, const int8_t *mat, int gapo, int gape, int xtra, kswq_t **qry)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:416</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_extend2(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int o_del, int e_del, int o_ins, int e_ins, int w, in…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:517</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_extend(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int gapo, int gape, int w, int end_bonus, int zdrop, i…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:540</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_global2(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int o_del, int e_del, int o_ins, int e_ins, int w, in…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.c:644</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_global(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int gapo, int gape, int w, int *n_cigar_, uint32_t **c…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.h:63</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswr_t ksw_align(int qlen, uint8_t *query, int tlen, uint8_t *target, int m, const int8_t *mat, int gapo, int gape, int xtra, kswq_t **qry);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.h:64</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>kswr_t ksw_align2(int qlen, uint8_t *query, int tlen, uint8_t *target, int m, const int8_t *mat, int o_del, int e_del, int o_ins, int e_ins, int xtra, kswq_t **…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.h:83</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_global(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int gapo, int gape, int w, int *n_cigar, uint32_t **ci…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.h:84</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_global2(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int o_del, int e_del, int o_ins, int e_ins, int w, in…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.h:107</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_extend(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int gapo, int gape, int w, int end_bonus, int zdrop, i…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">ksw.h:108</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int ksw_extend2(int qlen, const uint8_t *query, int tlen, const uint8_t *target, int m, const int8_t *mat, int o_del, int e_del, int o_ins, int e_ins, int w, in…</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">pemerge.c:38</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int chunk_size;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">rope.c:16</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int size, i, n_elems;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwamem.c:999</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>mapq = identity &lt; 0.95? (int)(mapq * identity * identity &#43; .499) : mapq;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwamem.c:1001</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>if (a-&gt;sub_n &gt; 0) mapq -= (int)(4.343 * log(a-&gt;sub_n&#43;1) &#43; .499);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwamem_pair.c:103</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>p25 = q-&gt;a[(int)(.25 * q-&gt;n &#43; .499)];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwamem_pair.c:104</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>p50 = q-&gt;a[(int)(.50 * q-&gt;n &#43; .499)];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwamem_pair.c:105</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>p75 = q-&gt;a[(int)(.75 * q-&gt;n &#43; .499)];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwamem_pair.c:326</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>if (n_sub &gt; 0) q_pe -= (int)(4.343 * log(n_sub&#43;1) &#43; .499);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwape.c:106</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>p25 = isizes[(int)(tot*0.25 &#43; 0.5)];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwape.c:107</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>p50 = isizes[(int)(tot*0.50 &#43; 0.5)];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwape.c:108</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>p75 = isizes[(int)(tot*0.75 &#43; 0.5)];</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwape.c:644</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>for (i = 1; i != 256; &#43;&#43;i) g_log_n[i] = (int)(4.343 * log(i) &#43; 0.5);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwape.c:745</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;a&#39;: popt-&gt;max_isize = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwape.c:746</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;o&#39;: popt-&gt;max_occ = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwape.c:749</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;n&#39;: popt-&gt;n_multi = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwape.c:750</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;N&#39;: popt-&gt;N_multi = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwape.c:751</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;c&#39;: popt-&gt;ap_prior = atof(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">bwase.c:504</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>for (i = 1; i != 256; &#43;&#43;i) g_log_n[i] = (int)(4.343 * log(i) &#43; 0.5);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwase.c:589</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;n&#39;: n_occ = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:240</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>if (strstr(optarg, &#34;.&#34;)) opt-&gt;fnr = atof(optarg), opt-&gt;max_diff = -1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:241</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>else opt-&gt;max_diff = atoi(optarg), opt-&gt;fnr = -1.0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:243</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;o&#39;: opt-&gt;max_gapo = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:244</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;e&#39;: opte = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:245</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;M&#39;: opt-&gt;s_mm = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:246</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;O&#39;: opt-&gt;s_gapo = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:247</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;E&#39;: opt-&gt;s_gape = atoi(optarg); break;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">bwtaln.c:248</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>case &#39;d&#39;: opt-&gt;max_del_occ = atoi(optarg); break;</code>
+</td></tr>
+
+</table>
+<p class="muted small">… 233 findings in total; see static.sarif for all.</p>
+
+
+
+<h2>2. Dynamic analysis</h2>
+<div class="meta">
+  <div>Environment</div><div>conda · <code>/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/bwa-mem/0.7.19</code></div>
+  <div>Reported version</div><div>0.7.19</div>
+  <div>Command</div><div class="mono">bwa mem -t 2 -R &#39;@RG\tID:sim\tSM:sim&#39; {{.In.bwa_index}} {{.In.reads_1}} {{.In.reads_2}} &gt; {{.Out.alignments}} 2&gt; {{.OutDir}}/bwa.log</div>
+</div>
+
+
+<div class="test">
+  <div class="hd"><h3>placement-30x <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">6,000 read pairs (2 × 100 bp) from two 20 kb chromosomes with 83 planted SNPs/indels. Every read must have exactly one primary record, and primary alignments must start at the simulated position.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=2, coverage=30</div>
+      <div>Execution</div><div>exit 0 · 160ms · peak 84 MB</div>
+      <div>Compared with</div><div>version 0.7.18 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">mapped_primary=12000  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">one-primary-record-per-read</td>
+        <td>0 missing, 0 unexpected, 0 duplicated<br><span class="small muted">IDs preserved</span>
+          </td>
+        <td class="small">all 12000 IDs exactly once</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">all-mapped</td>
+        <td>0 of 12000 rows violate (0.00%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">mapped == 1 for ≥ 99.90% of rows</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">read-placement</td>
+        <td>3 of 12000 rows violate (0.03%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">RNAME == truth.chrom and abs(POS - truth.pos) &lt;= 5 for ≥ 99.00% of rows</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">proper-pairs</td>
+        <td>0 of 12000 rows violate (0.00%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">hasflag(FLAG, 2) for ≥ 99.00% of rows</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>truncated-fastq <span class="muted small">· mock</span></h3><span class="badge warn">WARN</span></div>
+  <div class="bd">
+    <p class="small">A FASTQ cut mid-record must stop the aligner, not yield a partial BAM.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=10000, chroms=1, coverage=10</div>
+      <div>Execution</div><div>exit 0 · 10ms · peak 93 MB</div>
+      <div>Compared with</div><div>version 0.7.18 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">mapped_primary=500  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge warn">WARN</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool silently accepted invalid input (exit 0)</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>mates-out-of-sync <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Read 2 is missing records, so mates no longer pair up; pairing reads by position would be silently wrong.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=10000, chroms=1, coverage=10</div>
+      <div>Execution</div><div>exit 1 · 20ms · peak 93 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 1<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+
+<h2>3. Version lineage</h2>
+
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+<tr><td class="mono">0.7.15</td><td><span class="badge warn">WARN</span></td><td>231</td><td>3</td><td class="small">2026-12-07 21:41</td></tr><tr><td class="mono">0.7.17</td><td><span class="badge warn">WARN</span></td><td>231</td><td>3</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">0.7.18</td><td><span class="badge warn">WARN</span></td><td>233</td><td>3</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">0.7.19</td><td><span class="badge warn">WARN</span></td><td>233</td><td>3</td><td class="small">2026-12-07 21:42</td></tr>
+</table>
+
+
+<p><b>Metrics across versions</b> (red: statistically unusual change)</p><div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="placement-30x/mapped_primary"><text x="58" y="16" class="pt">placement-30x/mapped_primary</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">11999</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">12000</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">12001</text><polyline points="114.0,92.0 226.0,92.0 338.0,92.0 450.0,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="114.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="114.0" y="172.0" class="tk" text-anchor="middle">0.7.15</text><circle cx="226.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="226.0" y="172.0" class="tk" text-anchor="middle">0.7.17</text><circle cx="338.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="338.0" y="172.0" class="tk" text-anchor="middle">0.7.18</text><circle cx="450.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="450.0" y="172.0" class="tk" text-anchor="middle">0.7.19</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="truncated-fastq/mapped_primary"><text x="58" y="16" class="pt">truncated-fastq/mapped_primary</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">499</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">500</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">501</text><polyline points="114.0,92.0 226.0,92.0 338.0,92.0 450.0,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="114.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="114.0" y="172.0" class="tk" text-anchor="middle">0.7.15</text><circle cx="226.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="226.0" y="172.0" class="tk" text-anchor="middle">0.7.17</text><circle cx="338.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="338.0" y="172.0" class="tk" text-anchor="middle">0.7.18</text><circle cx="450.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="450.0" y="172.0" class="tk" text-anchor="middle">0.7.19</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div></div>
+
+<p><b>Static findings across versions</b></p>
+<table><tr><th>Rule</th><th>Location</th><th>First seen</th><th>Last seen</th><th>Gone in</th></tr>
+<tr><td class="mono">C-001</td><td class="mono small">bamlite.c:82</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bamlite.c:117</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bamlite.c:138</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bamlite.h:30</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bamlite.h:60</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bamlite.h:65</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bamlite.h:66</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:72</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:86</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:174</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:175</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:176</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:179</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bntseq.c:277</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bntseq.c:297</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bntseq.h:43</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwa.c:42</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwa.c:45</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwa.c:215</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwa.c:216</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwa.c:222</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwa.c:244</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwa.c:246</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwa.c:440</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwa.c:446</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwa.h:42</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.c:114</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.c:117</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.c:118</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.c:126</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.c:136</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.c:251</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.h:36</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.h:38</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.h:44</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.h:71</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem.h:103</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem_extra.c:14</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem_extra.c:46</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwamem_extra.c:62</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwape.c:274</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwape.c:275</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwape.c:458</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwape.c:703</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwape.c:704</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwase.c:112</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwase.c:150</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwase.c:151</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwase.c:169</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwase.c:199</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwase.h:23</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwaseqio.c:61</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwashm.c:55</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwashm.c:170</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.c:222</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.c:241</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.c:353</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.c:358</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.c:411</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.h:109</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.h:110</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.h:121</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt.h:124</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt_gen.c:107</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt_lite.c:13</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt_lite.h:7</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwt_lite.h:19</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtaln.c:57</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtaln.c:172</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtaln.h:72</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtaln.h:108</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtaln.h:120</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtaln.h:140</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtgap.c:86</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtgap.c:109</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtgap.h:11</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtgap.h:32</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtindex.c:248</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtindex.c:249</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtindex.c:278</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtindex.c:279</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtindex.c:293</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">bwtindex.c:313</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2.h:25</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_aux.c:251</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_aux.c:399</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_aux.c:749</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_chain.c:48</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_core.c:35</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_core.c:36</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_core.c:37</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_core.c:55</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">bwtsw2_pair.c:101</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">fastmap.c:119</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">fastmap.c:422</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">kopen.c:195</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">kopen.c:215</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">kopen.c:216</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:47</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:63</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:66</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:111</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:113</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:232</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:343</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:345</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:367</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:380</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:481</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:504</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.c:608</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.h:63</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.h:64</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.h:83</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.h:84</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.h:107</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">ksw.h:108</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">pemerge.c:38</td><td>0.7.15</td><td>0.7.19</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">rope.c:16</td><td>0.7.15</td><td>0.7.19</td><td></td></tr>
+</table>
+<p class="small"><b>Output content changed</b>: placement-30x/alignments (0.7.15→0.7.17); placement-30x/alignments (0.7.17→0.7.18); truncated-fastq/alignments (0.7.15→0.7.17); truncated-fastq/alignments (0.7.17→0.7.18); </p>
+
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">bioaudit run bwa-mem minimap2 --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_311e1165-3c0f-4c0b-a734-9ccddcf40225</div>
+  <div>Host</div><div>runnervm5g69j · linux/amd64</div>
+  <div>Run folder</div><div class="mono">20261207T214221Z-bwa-mem-0.7.19</div>
+  <div>Tool homepage</div><div><a href="https://github.com/lh3/bwa">https://github.com/lh3/bwa</a></div>
+</div>
+
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated 2026-12-07 21:42 UTC by bioaudit bc4cb8c — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

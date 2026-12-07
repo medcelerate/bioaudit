@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · cross-tool impact summary</title>
+<style>
+@page { size: A4 landscape; margin: 12mm 10mm 14mm 10mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10pt/1.42 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1400px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13pt; margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.4pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); } .small { font-size: 8.6pt; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: var(--soft); }
+.card .n { font-size: 18pt; font-weight: 700; } .card .l { font-size: 8.4pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 4px 6px; }
+td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.versions { display: flex; flex-wrap: wrap; gap: 4px; }
+.vcell { border-radius: 3px; padding: 1px 6px; font-size: 8.2pt; color: #fff; font-weight: 600; }
+.vcell a { color: #fff; }
+.desc { color: var(--muted); font-size: 8.6pt; }
+.ex { font-family: Menlo, Consolas, monospace; font-size: 7.8pt; color: var(--muted); }
+.legend span { margin-right: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">bioaudit · cross-tool impact summary</div>
+  <h1>22 tools, 79 tool versions audited</h1>
+  <p class="muted small">Generated 2026-12-07 21:59 UTC from commit <code>bc4cb8c</code>. Each tool version is audited with
+  static analysis and with mock data whose correct answer is known; this page lists every check that did not pass, and the versions it affects.</p>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="n">22</div><div class="l">tools</div></div>
+  <div class="card"><div class="n">79</div><div class="l">versions</div></div>
+  <div class="card"><div class="n" style="color:var(--fail)">0</div><div class="l">failing versions</div></div>
+  <div class="card"><div class="n" style="color:var(--warn)">26</div><div class="l">versions with warnings</div></div>
+  <div class="card"><div class="n">48</div><div class="l">distinct findings</div></div>
+</div>
+
+<h2>Tools and versions</h2>
+<p class="small legend muted"><span class="badge pass">PASS</span> all checks passed <span class="badge warn">WARN</span> warnings only (e.g. invalid input accepted)
+<span class="badge fail">FAIL</span> a result is wrong <span class="badge error">ERROR</span> could not run <span class="badge xfail">XFAIL</span> known issue reproduced <span class="badge xpass">XPASS</span> known issue no longer reproduces.
+Static-analysis leads (code patterns worth a review, not confirmed bugs) are counted separately and listed in each version's report.</p>
+<table>
+  <tr><th style="width:17%">Tool</th><th>Versions (oldest → newest): result of the dynamic tests in the latest run</th><th style="width:8%">Findings</th><th style="width:9%">Static leads</th></tr>
+  
+  <tr>
+    <td><b>bcftools-call</b><div class="desc">bcftools mpileup | call -mv</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 709 static finding(s); 4 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../bcftools-call/20261207T214220Z-bcftools-call-1.22/report.pdf">1.22</a> · WARN</span></div></td>
+    <td>1</td>
+    <td>709</td>
+  </tr>
+  
+  <tr>
+    <td><b>bedtools-merge</b><div class="desc">bedtools merge</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 103 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../bedtools-merge/20261207T214204Z-bedtools-merge-2.31.1/report.pdf">2.31.1</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>103</td>
+  </tr>
+  
+  <tr>
+    <td><b>bwa-mem</b><div class="desc">BWA-MEM paired-end alignment</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 231 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../bwa-mem/20261207T214156Z-bwa-mem-0.7.15/report.pdf">0.7.15</a> · WARN</span><span class="vcell warn" title="overall WARN: 231 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../bwa-mem/20261207T214208Z-bwa-mem-0.7.17/report.pdf">0.7.17</a> · WARN</span><span class="vcell warn" title="overall WARN: 233 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../bwa-mem/20261207T214214Z-bwa-mem-0.7.18/report.pdf">0.7.18</a> · WARN</span><span class="vcell warn" title="overall WARN: 233 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../bwa-mem/20261207T214221Z-bwa-mem-0.7.19/report.pdf">0.7.19</a> · WARN</span></div></td>
+    <td>1</td>
+    <td>233</td>
+  </tr>
+  
+  <tr>
+    <td><b>cutadapt</b><div class="desc">cutadapt paired-end adapter trimming</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 2 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../cutadapt/20261207T214216Z-cutadapt-3.5/report.pdf">3.5</a> · PASS</span><span class="vcell pass" title="overall WARN: 2 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../cutadapt/20261207T214242Z-cutadapt-4.4/report.pdf">4.4</a> · PASS</span><span class="vcell pass" title="overall WARN: 3 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../cutadapt/20261207T214250Z-cutadapt-4.9/report.pdf">4.9</a> · PASS</span><span class="vcell pass" title="overall WARN: 3 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../cutadapt/20261207T214258Z-cutadapt-5.0/report.pdf">5.0</a> · PASS</span><span class="vcell pass" title="overall WARN: 3 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../cutadapt/20261207T214306Z-cutadapt-5.2/report.pdf">5.2</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>3</td>
+  </tr>
+  
+  <tr>
+    <td><b>deseq2</b><div class="desc">DESeq2 (Wald test &#43; apeglm lfcShrink)</div></td>
+    <td><div class="versions"><span class="vcell xfail" title="overall WARN: 91 static finding(s); 3 test(s): 0 failing, 0 warning, 0 error check(s); 3 known-issue failure(s) reproduced"><a href="../deseq2/20261207T214626Z-deseq2-1.50/report.pdf">1.50</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 89 static finding(s); 3 test(s): 0 failing, 0 warning, 0 error check(s); 3 known-issue failure(s) reproduced"><a href="../deseq2/20261207T215223Z-deseq2-1.55/report.pdf">1.55</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 89 static finding(s); 3 test(s): 0 failing, 0 warning, 0 error check(s); 3 known-issue failure(s) reproduced"><a href="../deseq2/20261207T215814Z-deseq2-1.55.3/report.pdf">1.55.3</a> · XFAIL</span></div></td>
+    <td>3</td>
+    <td>89</td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b><div class="desc">edgeR (filterByExpr &#43; TMM &#43; glmQLFit/glmQLFTest)</div></td>
+    <td><div class="versions"><span class="vcell xfail" title="overall WARN: 124 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../edger/20261207T214205Z-edger-3.40.0/report.pdf">3.40.0</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 129 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../edger/20261207T214230Z-edger-4.0.16/report.pdf">4.0.16</a> · XFAIL</span><span class="vcell warn" title="overall WARN: 124 static finding(s); 5 test(s): 0 failing, 6 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../edger/20261207T214247Z-edger-4.4.0/report.pdf">4.4.0</a> · WARN</span></div></td>
+    <td>8</td>
+    <td>124</td>
+  </tr>
+  
+  <tr>
+    <td><b>fastp</b><div class="desc">fastp paired-end adapter trimming (adapter auto-detection)</div></td>
+    <td><div class="versions"><span class="vcell xfail" title="overall WARN: 91 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../fastp/20261207T214311Z-fastp-0.20.1/report.pdf">0.20.1</a> · XFAIL</span><span class="vcell pass" title="overall WARN: 112 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../fastp/20261207T214317Z-fastp-0.23.4/report.pdf">0.23.4</a> · PASS</span><span class="vcell pass" title="overall WARN: 112 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../fastp/20261207T214324Z-fastp-0.24.3/report.pdf">0.24.3</a> · PASS</span><span class="vcell xfail" title="overall WARN: 112 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../fastp/20261207T214332Z-fastp-0.25.0/report.pdf">0.25.0</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 119 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../fastp/20261207T214340Z-fastp-1.0.1/report.pdf">1.0.1</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 119 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../fastp/20261207T214349Z-fastp-1.4.0/report.pdf">1.4.0</a> · XFAIL</span></div></td>
+    <td>2</td>
+    <td>119</td>
+  </tr>
+  
+  <tr>
+    <td><b>featurecounts</b><div class="desc">featureCounts (Subread) gene counting</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall PASS: 6 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../featurecounts/20261207T214217Z-featurecounts-2.0.1/report.pdf">2.0.1</a> · PASS</span><span class="vcell warn" title="overall WARN: 6 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../featurecounts/20261207T214232Z-featurecounts-2.0.3/report.pdf">2.0.3</a> · WARN</span><span class="vcell xfail" title="overall XFAIL: 6 test(s): 0 failing, 0 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../featurecounts/20261207T214239Z-featurecounts-2.0.6/report.pdf">2.0.6</a> · XFAIL</span><span class="vcell xfail" title="overall XFAIL: 6 test(s): 0 failing, 0 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../featurecounts/20261207T214245Z-featurecounts-2.1.1/report.pdf">2.1.1</a> · XFAIL</span></div></td>
+    <td>2</td>
+    <td>0</td>
+  </tr>
+  
+  <tr>
+    <td><b>freebayes</b><div class="desc">freebayes germline variant calling</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 104 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../freebayes/20261207T214214Z-freebayes-1.3.2/report.pdf">1.3.2</a> · PASS</span><span class="vcell pass" title="overall WARN: 101 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../freebayes/20261207T214229Z-freebayes-1.3.6/report.pdf">1.3.6</a> · PASS</span><span class="vcell pass" title="overall WARN: 101 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../freebayes/20261207T214237Z-freebayes-1.3.10/report.pdf">1.3.10</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>101</td>
+  </tr>
+  
+  <tr>
+    <td><b>gatk-haplotypecaller</b><div class="desc">GATK HaplotypeCaller</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall PASS: 0 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../gatk-haplotypecaller/20261207T214231Z-gatk-haplotypecaller-4.4.0.0/report.pdf">4.4.0.0</a> · PASS</span><span class="vcell pass" title="overall PASS: 0 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../gatk-haplotypecaller/20261207T214328Z-gatk-haplotypecaller-4.5.0.0/report.pdf">4.5.0.0</a> · PASS</span><span class="vcell pass" title="overall PASS: 0 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../gatk-haplotypecaller/20261207T214411Z-gatk-haplotypecaller-4.6.1.0/report.pdf">4.6.1.0</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>0</td>
+  </tr>
+  
+  <tr>
+    <td><b>hisat2</b><div class="desc">HISAT2 spliced alignment</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 107 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../hisat2/20261207T214200Z-hisat2-2.1.0/report.pdf">2.1.0</a> · PASS</span><span class="vcell pass" title="overall WARN: 142 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../hisat2/20261207T214227Z-hisat2-2.2.0/report.pdf">2.2.0</a> · PASS</span><span class="vcell pass" title="overall WARN: 142 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../hisat2/20261207T214246Z-hisat2-2.2.1/report.pdf">2.2.1</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>142</td>
+  </tr>
+  
+  <tr>
+    <td><b>htseq-count</b><div class="desc">htseq-count (HTSeq) gene counting</div></td>
+    <td><div class="versions"><span class="vcell xfail" title="overall WARN: 20 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../htseq-count/20261207T214300Z-htseq-count-0.11.3/report.pdf">0.11.3</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 14 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../htseq-count/20261207T214317Z-htseq-count-0.13.5/report.pdf">0.13.5</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 24 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../htseq-count/20261207T214334Z-htseq-count-2.0.2/report.pdf">2.0.2</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 24 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../htseq-count/20261207T214352Z-htseq-count-2.0.9/report.pdf">2.0.9</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 23 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../htseq-count/20261207T214413Z-htseq-count-2.1.2/report.pdf">2.1.2</a> · XFAIL</span></div></td>
+    <td>2</td>
+    <td>23</td>
+  </tr>
+  
+  <tr>
+    <td><b>kallisto</b><div class="desc">kallisto quant (pseudoalignment)</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 140 static finding(s); 5 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../kallisto/20261207T214247Z-kallisto-0.46.2/report.pdf">0.46.2</a> · WARN</span><span class="vcell warn" title="overall WARN: 156 static finding(s); 5 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../kallisto/20261207T214258Z-kallisto-0.48.0/report.pdf">0.48.0</a> · WARN</span><span class="vcell warn" title="overall WARN: 156 static finding(s); 5 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../kallisto/20261207T214309Z-kallisto-0.50.1/report.pdf">0.50.1</a> · WARN</span><span class="vcell warn" title="overall WARN: 167 static finding(s); 5 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../kallisto/20261207T214322Z-kallisto-0.51.1/report.pdf">0.51.1</a> · WARN</span></div></td>
+    <td>2</td>
+    <td>167</td>
+  </tr>
+  
+  <tr>
+    <td><b>limma-voom</b><div class="desc">limma-voom (filterByExpr &#43; TMM &#43; voom &#43; eBayes)</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 347 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../limma-voom/20261207T214303Z-limma-voom-3.54.0/report.pdf">3.54.0</a> · PASS</span><span class="vcell pass" title="overall WARN: 347 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../limma-voom/20261207T214319Z-limma-voom-3.58.1/report.pdf">3.58.1</a> · PASS</span><span class="vcell pass" title="overall WARN: 349 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../limma-voom/20261207T214334Z-limma-voom-3.62.1/report.pdf">3.62.1</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>349</td>
+  </tr>
+  
+  <tr>
+    <td><b>macs3</b><div class="desc">MACS3 callpeak (narrow peaks)</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 82 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../macs3/20261207T214247Z-macs3-3.0.1/report.pdf">3.0.1</a> · WARN</span><span class="vcell warn" title="overall WARN: 88 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../macs3/20261207T214302Z-macs3-3.0.3/report.pdf">3.0.3</a> · WARN</span><span class="vcell warn" title="overall WARN: 91 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../macs3/20261207T214319Z-macs3-3.0.5/report.pdf">3.0.5</a> · WARN</span><span class="vcell warn" title="overall WARN: 109 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../macs3/20261207T214334Z-macs3-3.1.0/report.pdf">3.1.0</a> · WARN</span></div></td>
+    <td>1</td>
+    <td>109</td>
+  </tr>
+  
+  <tr>
+    <td><b>minimap2</b><div class="desc">minimap2 short-read paired-end alignment (-x sr)</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 172 static finding(s); 3 test(s): 0 failing, 2 warning, 0 error check(s)"><a href="../minimap2/20261207T214227Z-minimap2-2.22/report.pdf">2.22</a> · WARN</span><span class="vcell warn" title="overall WARN: 174 static finding(s); 3 test(s): 0 failing, 2 warning, 0 error check(s)"><a href="../minimap2/20261207T214233Z-minimap2-2.24/report.pdf">2.24</a> · WARN</span><span class="vcell warn" title="overall WARN: 175 static finding(s); 3 test(s): 0 failing, 2 warning, 0 error check(s)"><a href="../minimap2/20261207T214242Z-minimap2-2.26/report.pdf">2.26</a> · WARN</span><span class="vcell warn" title="overall WARN: 176 static finding(s); 3 test(s): 0 failing, 2 warning, 0 error check(s)"><a href="../minimap2/20261207T214248Z-minimap2-2.28/report.pdf">2.28</a> · WARN</span><span class="vcell warn" title="overall WARN: 206 static finding(s); 3 test(s): 0 failing, 2 warning, 0 error check(s)"><a href="../minimap2/20261207T214254Z-minimap2-2.31/report.pdf">2.31</a> · WARN</span></div></td>
+    <td>2</td>
+    <td>206</td>
+  </tr>
+  
+  <tr>
+    <td><b>picard-markduplicates</b><div class="desc">Picard MarkDuplicates</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 10 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../picard-markduplicates/20261207T214306Z-picard-markduplicates-2.27.5/report.pdf">2.27.5</a> · PASS</span><span class="vcell pass" title="overall WARN: 10 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../picard-markduplicates/20261207T214326Z-picard-markduplicates-3.1.1/report.pdf">3.1.1</a> · PASS</span><span class="vcell pass" title="overall WARN: 10 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../picard-markduplicates/20261207T214340Z-picard-markduplicates-3.4.0/report.pdf">3.4.0</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>10</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b><div class="desc">PyDESeq2 (Wald test &#43; apeGLM LFC shrinkage)</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 4 static finding(s); 8 test(s): 0 failing, 1 warning, 0 error check(s); 9 known-issue failure(s) reproduced"><a href="../pydeseq2/20261207T214158Z-pydeseq2-0.4.12/report.pdf">0.4.12</a> · WARN</span><span class="vcell warn" title="overall WARN: 4 static finding(s); 8 test(s): 0 failing, 8 warning, 0 error check(s); 8 known-issue failure(s) reproduced"><a href="../pydeseq2/20261207T214309Z-pydeseq2-0.5.4/report.pdf">0.5.4</a> · WARN</span><span class="vcell xfail" title="overall WARN: 5 static finding(s); 8 test(s): 0 failing, 0 warning, 0 error check(s); 8 known-issue failure(s) reproduced"><a href="../pydeseq2/20261207T214413Z-pydeseq2-0.6.0/report.pdf">0.6.0</a> · XFAIL</span><span class="vcell warn" title="overall WARN: 6 static finding(s); 8 test(s): 0 failing, 2 warning, 0 error check(s); 8 known-issue failure(s) reproduced"><a href="../pydeseq2/20261207T214511Z-pydeseq2-0.7.0/report.pdf">0.7.0</a> · WARN</span></div></td>
+    <td>19</td>
+    <td>6</td>
+  </tr>
+  
+  <tr>
+    <td><b>salmon</b><div class="desc">Salmon quant (selective alignment)</div></td>
+    <td><div class="versions"><span class="vcell warn" title="overall WARN: 144 static finding(s); 6 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../salmon/20261207T214159Z-salmon-1.5.2/report.pdf">1.5.2</a> · WARN</span><span class="vcell warn" title="overall WARN: 135 static finding(s); 6 test(s): 0 failing, 1 warning, 0 error check(s); 1 known-issue failure(s) reproduced"><a href="../salmon/20261207T214214Z-salmon-1.10.3/report.pdf">1.10.3</a> · WARN</span><span class="vcell pass" title="overall PASS: 0 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../salmon/20261207T214226Z-salmon-2.0.1/report.pdf">2.0.1</a> · PASS</span><span class="vcell warn" title="overall WARN: 0 static finding(s); 6 test(s): 0 failing, 1 warning, 0 error check(s)"><a href="../salmon/20261207T214235Z-salmon-2.12.0/report.pdf">2.12.0</a> · WARN</span></div></td>
+    <td>3</td>
+    <td>0</td>
+  </tr>
+  
+  <tr>
+    <td><b>samtools-flagstat</b><div class="desc">samtools flagstat</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 361 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../samtools-flagstat/20261207T214217Z-samtools-flagstat-1.22.1/report.pdf">1.22.1</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>361</td>
+  </tr>
+  
+  <tr>
+    <td><b>samtools-markdup</b><div class="desc">samtools fixmate &#43; markdup</div></td>
+    <td><div class="versions"><span class="vcell pass" title="overall WARN: 11 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../samtools-markdup/20261207T214216Z-samtools-markdup-1.10/report.pdf">1.10</a> · PASS</span><span class="vcell pass" title="overall WARN: 14 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../samtools-markdup/20261207T214235Z-samtools-markdup-1.15.1/report.pdf">1.15.1</a> · PASS</span><span class="vcell pass" title="overall WARN: 16 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../samtools-markdup/20261207T214243Z-samtools-markdup-1.18/report.pdf">1.18</a> · PASS</span><span class="vcell pass" title="overall WARN: 28 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../samtools-markdup/20261207T214250Z-samtools-markdup-1.21/report.pdf">1.21</a> · PASS</span><span class="vcell pass" title="overall WARN: 35 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)"><a href="../samtools-markdup/20261207T214257Z-samtools-markdup-1.25/report.pdf">1.25</a> · PASS</span></div></td>
+    <td>0</td>
+    <td>35</td>
+  </tr>
+  
+  <tr>
+    <td><b>star</b><div class="desc">STAR aligner &#43; GeneCounts</div></td>
+    <td><div class="versions"><span class="vcell xfail" title="overall WARN: 18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../star/20261207T214156Z-star-2.7.9a/report.pdf">2.7.9a</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../star/20261207T214218Z-star-2.7.10a/report.pdf">2.7.10a</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../star/20261207T214224Z-star-2.7.10b/report.pdf">2.7.10b</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../star/20261207T214231Z-star-2.7.11a/report.pdf">2.7.11a</a> · XFAIL</span><span class="vcell xfail" title="overall WARN: 18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced"><a href="../star/20261207T214237Z-star-2.7.11b/report.pdf">2.7.11b</a> · XFAIL</span></div></td>
+    <td>2</td>
+    <td>18</td>
+  </tr>
+  
+</table>
+
+<h2>Findings and potential impact</h2>
+
+<table>
+  <tr><th style="width:11%">Tool</th><th style="width:27%">Scenario</th><th style="width:9%">Status</th><th>What happened</th><th style="width:13%">Versions affected</th></tr>
+  
+  <tr>
+    <td><b>deseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrink-sign-vs-mle</code><div class="desc">Single-sample outliers with 8 replicates per group (Cook&#39;s replacement active).</div><div class="desc">Detects wild swings between two columns of the same output (e.g. MLE vs shrunk estimates) with robust z-scores and sign flips.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: Default lfcShrink (apeglm/normal) fits original counts while p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>12 significant rows change sign between log2FoldChange and log2FoldChange_shrunk<div class="small">observed: <span class="mono">12 sign flips, 162 extreme swings (|robust z| &gt; 6) of 1500 rows</span></div><div class="small muted">expected: ≤ 0 sign flips</div>
+      <div class="ex">GENE01148: SIGN FLIP: log2FoldChange = -2.12885 → log2FoldChange_shrunk = 2.02448 (robust z = 102.5)</div><div class="ex">GENE00268: SIGN FLIP: log2FoldChange = -2.09269 → log2FoldChange_shrunk = 1.09413 (robust z = 78.6)</div><div class="ex">GENE00092: SIGN FLIP: log2FoldChange = -0.611456 → log2FoldChange_shrunk = 2.53608 (robust z = 77.7)</div></td>
+    <td>1.50, 1.55, 1.55.3</td>
+  </tr>
+  
+  <tr>
+    <td><b>deseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrunk-sign-vs-truth</code><div class="desc">Single-sample outliers with 8 replicates per group (Cook&#39;s replacement active).</div><div class="desc">Signs of a column agree with truth (or with another column `with`), e.g. no significant fold-change sign reversals.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: Default lfcShrink (apeglm/normal) fits original counts while p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>10 sign reversal(s) between log2FoldChange_shrunk and truth.true_log2fc<div class="small">observed: <span class="mono">10 sign flips of 200 (5.00%, 95% CI 2.74%–8.96%)</span></div><div class="small muted">expected: ≤ 0 flips</div>
+      <div class="ex">GENE00041: log2FoldChange_shrunk = -1.10056 but truth.true_log2fc = 0.810646</div><div class="ex">GENE00111: log2FoldChange_shrunk = -0.448904 but truth.true_log2fc = 1.86647</div><div class="ex">GENE00189: log2FoldChange_shrunk = -0.804491 but truth.true_log2fc = 1.66199</div></td>
+    <td>1.50, 1.55, 1.55.3</td>
+  </tr>
+  
+  <tr>
+    <td><b>deseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrinkage-never-inflates</code><div class="desc">Single-sample outliers with 8 replicates per group (Cook&#39;s replacement active).</div><div class="desc">Every row (optionally filtered by `where`) satisfies an expression, e.g. `end &gt; start`.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: Default lfcShrink (apeglm/normal) fits original counts while p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>141 rows violate `abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25`<div class="small">observed: <span class="mono">141 of 1500 rows violate (9.40%)</span></div><div class="small muted">expected: abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div>
+      <div class="ex">GENE00015: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE00019: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE00023: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div></td>
+    <td>1.50, 1.55, 1.55.3</td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>outliers-8v8</b> / <code>fdr-all-genes</code><div class="desc">Single-sample outliers (20–60× spikes) in 150 genes, 8 replicates per group: the data on which DESeq2&#39;s Cook&#39;s replacement and lfcShrink disagree. edgeR has no outlier replacement; the checks separate the FDR over all genes, the FDR over genes without an ou…</div><div class="desc">Among rows called significant, the fraction that are true nulls (observed FDR) is at most `max_fdr`; also reports power.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">EDGER-SINGLE-SAMPLE-OUTLIERS: Method limitation: the quasi-likelihood pipeline has no per-observation outlier handling, so null genes driven by one sample&#39;s spike are called significant (FDR 21% with edgeR 3.40, 27% with 4.x on 8 vs 8 samples); among genes without outliers the FDR is controlled</div></td>
+    <td>false discovery rate is significantly above target<div class="small">observed: <span class="mono">FDR 27.24% (73/268), power 65.00%</span></div><div class="small muted">expected: FDR ≤ 10.00%, power ≥ 0.00%</div>
+      <div class="ex">GENE00023: called significant but truly null</div><div class="ex">GENE00052: called significant but truly null</div><div class="ex">GENE00114: called significant but truly null</div></td>
+    <td>3.40.0, 4.0.16, 4.4.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>outliers-8v8</b> / <code>outlier-driven-calls</code><div class="desc">Single-sample outliers (20–60× spikes) in 150 genes, 8 replicates per group: the data on which DESeq2&#39;s Cook&#39;s replacement and lfcShrink disagree. edgeR has no outlier replacement; the checks separate the FDR over all genes, the FDR over genes without an ou…</div><div class="desc">A null gene whose only signal is one sample&#39;s 20–60× spike should not be called differentially expressed.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">EDGER-SINGLE-SAMPLE-OUTLIERS: Method limitation: the quasi-likelihood pipeline has no per-observation outlier handling, so null genes driven by one sample&#39;s spike are called significant (FDR 21% with edgeR 3.40, 27% with 4.x on 8 vs 8 samples); among genes without outliers the FDR is controlled</div></td>
+    <td>64 rows violate `not (padj &lt; 0.05)`<div class="small">observed: <span class="mono">64 of 116 rows violate (55.17%)</span></div><div class="small muted">expected: not (padj &lt; 0.05) for ≥ 90.00% of rows</div>
+      <div class="ex">GENE00023: violates not (padj &lt; 0.05)</div><div class="ex">GENE00052: violates not (padj &lt; 0.05)</div><div class="ex">GENE00114: violates not (padj &lt; 0.05)</div></td>
+    <td>3.40.0, 4.0.16, 4.4.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>fastp</b></td>
+    <td><b>truncated-fastq</b> / <code>exit_status</code><div class="desc">A FASTQ cut mid-record must not be trimmed as if complete.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">FASTP-0.25-UNEQUAL-PAIRS: Since 0.25.0, paired FASTQs with different numbers of reads (a truncated file, or mates out of sync) only print &#34;WARNNIG: different read numbers&#34; and exit 0; reads are paired by position, so every pair after the first missing record is mismatched</div></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>0.20.1, 0.25.0, 1.0.1, 1.4.0<div class="small" style="color:var(--fail)">introduced in 0.25.0</div><div class="small muted">passes in 0.23.4, 0.24.3</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>fastp</b></td>
+    <td><b>mates-out-of-sync</b> / <code>exit_status</code><div class="desc">Read 2 is missing records, so mates no longer pair up.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">FASTP-0.25-UNEQUAL-PAIRS: Since 0.25.0, paired FASTQs with different numbers of reads (a truncated file, or mates out of sync) only print &#34;WARNNIG: different read numbers&#34; and exit 0; reads are paired by position, so every pair after the first missing record is mismatched</div></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>0.20.1, 0.25.0, 1.0.1, 1.4.0<div class="small" style="color:var(--fail)">introduced in 0.25.0</div><div class="small muted">passes in 0.23.4, 0.24.3</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>featurecounts</b></td>
+    <td><b>legacy-p-flag</b> / <code>counts-exact</code><div class="desc">A pipeline written for Subread ≤ 2.0.1 counts read pairs with `-p` alone. From 2.0.2 on, `-p` only declares the input paired and `--countReadPairs` is needed to count fragments, so the unchanged command silently counts every pair twice.</div><div class="desc">Estimates are within an absolute/relative tolerance of truth for most rows.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">SUBREAD-2.0.2-P-FLAG: Subread 2.0.2 changed `-p` from &#34;count fragments&#34; to &#34;input is paired&#34;: pipelines written for ≤ 2.0.1 keep running but report doubled counts for paired-end data</div></td>
+    <td>22 estimates disagree with truth<div class="small">observed: <span class="mono">22 of 24 outside tolerance (91.67%)</span></div><div class="small muted">expected: |est-truth| ≤ 0 &#43; 0·|truth| for ≥ 100.00% of rows</div>
+      <div class="ex">GENE0001: count = 890, truth = 445</div><div class="ex">GENE0002: count = 266, truth = 133</div><div class="ex">GENE0003: count = 534, truth = 267</div></td>
+    <td>2.0.3, 2.0.6, 2.1.1<div class="small" style="color:var(--fail)">introduced in 2.0.3</div><div class="small muted">passes in 2.0.1</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>htseq-count</b></td>
+    <td><b>annotation-contig-mismatch</b> / <code>exit_status</code><div class="desc">The GTF names chromosome 2 &#34;2&#34; while the alignments say &#34;chr2&#34;; half the genes silently get zero counts unless the tool fails.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">HTSEQ-CONTIG-SILENT: When the GTF and the alignments name a chromosome differently (&#34;2&#34; vs &#34;chr2&#34;), htseq-count exits 0 without a warning; every read on that chromosome is counted as __no_feature and its genes get 0</div></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>0.11.3, 0.13.5, 2.0.2, 2.0.9, 2.1.2</td>
+  </tr>
+  
+  <tr>
+    <td><b>htseq-count</b></td>
+    <td><b>annotation-contig-mismatch</b> / <code>counts-exact</code><div class="desc">The GTF names chromosome 2 &#34;2&#34; while the alignments say &#34;chr2&#34;; half the genes silently get zero counts unless the tool fails.</div><div class="desc">Estimates are within an absolute/relative tolerance of truth for most rows.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">HTSEQ-CONTIG-SILENT: When the GTF and the alignments name a chromosome differently (&#34;2&#34; vs &#34;chr2&#34;), htseq-count exits 0 without a warning; every read on that chromosome is counted as __no_feature and its genes get 0</div></td>
+    <td>10 estimates disagree with truth<div class="small">observed: <span class="mono">10 of 24 outside tolerance (41.67%)</span></div><div class="small muted">expected: |est-truth| ≤ 0 &#43; 0·|truth| for ≥ 100.00% of rows</div>
+      <div class="ex">GENE0013: count = 0, truth = 347</div><div class="ex">GENE0014: count = 0, truth = 147</div><div class="ex">GENE0015: count = 0, truth = 910</div></td>
+    <td>0.11.3, 0.13.5, 2.0.2, 2.0.9, 2.1.2</td>
+  </tr>
+  
+  <tr>
+    <td><b>kallisto</b></td>
+    <td><b>isoforms-stranded</b> / <code>counts-vs-truth</code><div class="desc">60,000 reverse-stranded pairs from 24 genes, half with an exon-skipping second isoform. Estimated counts must track the true fragments per transcript.</div><div class="desc">Estimates are within an absolute/relative tolerance of truth for most rows.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">KALLISTO-EXON-SKIP-ISOFORMS: Method limitation, not a crash: between an isoform and its exon-skipping variant, kallisto&#39;s estimates are off by 10–15% even at 60,000 pairs (Salmon, using fragment-level likelihoods, stays within 10% on the same data); gene-level totals are unaffected</div></td>
+    <td>4 estimates disagree with truth<div class="small">observed: <span class="mono">4 of 35 outside tolerance (11.43%)</span></div><div class="small muted">expected: |est-truth| ≤ 25 &#43; 0.1·|truth| for ≥ 95.00% of rows</div>
+      <div class="ex">GENE0008.t1: est_counts = 6104.7, truth = 5358</div><div class="ex">GENE0008.t2: est_counts = 5877.3, truth = 6624</div><div class="ex">GENE0014.t2: est_counts = 503.819, truth = 616</div></td>
+    <td>0.46.2, 0.48.0, 0.50.1, 0.51.1</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrink-sign-vs-mle</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">Detects wild swings between two columns of the same output (e.g. MLE vs shrunk estimates) with robust z-scores and sign flips.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: lfc_shrink refits on raw counts while dispersions/p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>10 significant rows change sign between log2FoldChange and log2FoldChange_shrunk<div class="small">observed: <span class="mono">10 sign flips, 158 extreme swings (|robust z| &gt; 6) of 1500 rows</span></div><div class="small muted">expected: ≤ 0 sign flips</div>
+      <div class="ex">GENE01148: SIGN FLIP: log2FoldChange = -2.12961 → log2FoldChange_shrunk = 2.01429 (robust z = 75.4)</div><div class="ex">GENE00268: SIGN FLIP: log2FoldChange = -2.08557 → log2FoldChange_shrunk = 1.05267 (robust z = 57.1)</div><div class="ex">GENE00950: SIGN FLIP: log2FoldChange = 1.56383 → log2FoldChange_shrunk = -1.4654 (robust z = -55.1)</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrunk-sign-vs-truth</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">Signs of a column agree with truth (or with another column `with`), e.g. no significant fold-change sign reversals.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: lfc_shrink refits on raw counts while dispersions/p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>10 sign reversal(s) between log2FoldChange_shrunk and truth.true_log2fc<div class="small">observed: <span class="mono">10 sign flips of 190 (5.26%, 95% CI 2.88%–9.42%)</span></div><div class="small muted">expected: ≤ 0 flips</div>
+      <div class="ex">GENE00041: log2FoldChange_shrunk = -1.07321 but truth.true_log2fc = 0.810646</div><div class="ex">GENE00111: log2FoldChange_shrunk = -0.423807 but truth.true_log2fc = 1.86647</div><div class="ex">GENE00189: log2FoldChange_shrunk = -0.77837 but truth.true_log2fc = 1.66199</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrunk-ci-coverage-outlier-genes</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">Confidence intervals estimate ± z·SE contain the truth at (close to) the nominal rate.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: lfc_shrink refits on raw counts while dispersions/p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>intervals under-cover the truth (miscalibrated uncertainty)<div class="small">observed: <span class="mono">coverage 0.00% (95% CI 0.00%–12.46%, n=27)</span></div><div class="small muted">expected: ≥ 80.00% (nominal 95.00%)</div>
+      <div class="ex">GENE00015: truth -1.59126 outside -4.64959 ± 1.96·0.227593 (z=-13.4)</div><div class="ex">GENE00041: truth 0.810646 outside -1.07321 ± 1.96·0.274339 (z=-6.9)</div><div class="ex">GENE00111: truth 1.86647 outside -0.423807 ± 1.96·0.232848 (z=-9.8)</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>flips-enriched-in-outlier-genes</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">Sign reversals between MLE and shrunken LFC must not be concentrated in genes with outliers (one-sided Fisher exact test).</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: lfc_shrink refits on raw counts while dispersions/p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>sign reversals are concentrated in genes with outliers: shrinkage and testing see different counts<div class="small">observed: <span class="mono">flips: 10/27 outlier genes vs 0/169 clean genes (Fisher p = 4.6e-10)</span></div><div class="small muted">expected: no sign reversals; none enriched in outlier genes</div>
+      <div class="ex">GENE00041: outlier gene: MLE 0.945 → shrunk -1.073</div><div class="ex">GENE00111: outlier gene: MLE 1.614 → shrunk -0.424</div><div class="ex">GENE00189: outlier gene: MLE 1.564 → shrunk -0.778</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>shrinkage-never-inflates</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">Every row (optionally filtered by `where`) satisfies an expression, e.g. `end &gt; start`.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK: lfc_shrink refits on raw counts while dispersions/p-values come from Cook&#39;s-replaced counts</div></td>
+    <td>141 rows violate `abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25`<div class="small">observed: <span class="mono">141 of 1500 rows violate (9.40%)</span></div><div class="small muted">expected: abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div>
+      <div class="ex">GENE00015: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE00019: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE00023: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-4v4-control</b> / <code>shrinkage-never-inflates</code><div class="desc">Same outliers but only 4 vs 4: no Cook&#39;s replacement happens, so shrinkage and testing use the same counts. Control showing the failure is specific to the refit path.</div><div class="desc">Every row (optionally filtered by `where`) satisfies an expression, e.g. `end &gt; start`.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">OLD-SHRINK-INFLATION: PyDESeq2 0.4.x apeGLM shrinkage can inflate outlier-driven LFCs even without Cook&#39;s refitting (e.g. MLE 0.21 -&gt; shrunk 1.31)</div></td>
+    <td>2 rows violate `abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25`<div class="small">observed: <span class="mono">2 of 1500 rows violate (0.13%)</span></div><div class="small muted">expected: abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div>
+      <div class="ex">GENE00832: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE01137: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div></td>
+    <td>0.4.12<div class="small muted">passes in 0.5.4, 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>userdata:example-outliers</b> / <code>shrink-sign-vs-mle</code><div class="desc">Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.</div><div class="desc">Significant genes whose shrunken LFC has the opposite sign to the MLE (the Cook&#39;s/lfcShrink signature).</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK-EXAMPLE-DATA: The bundled example dataset is built to show the Cook&#39;s/lfcShrink signature (your own datasets are not covered by this entry)</div></td>
+    <td>7 significant rows change sign between log2FoldChange and log2FoldChange_shrunk<div class="small">observed: <span class="mono">7 sign flips, 107 extreme swings (|robust z| &gt; 6) of 1000 rows</span></div><div class="small muted">expected: ≤ 0 sign flips</div>
+      <div class="ex">GENE00663: SIGN FLIP: log2FoldChange = 1.12338 → log2FoldChange_shrunk = -1.64289 (robust z = -53.2)</div><div class="ex">GENE00501: SIGN FLIP: log2FoldChange = -1.4526 → log2FoldChange_shrunk = 1.17287 (robust z = 50.4)</div><div class="ex">GENE00088: SIGN FLIP: log2FoldChange = -2.02304 → log2FoldChange_shrunk = 0.296101 (robust z = 44.6)</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>userdata:example-outliers</b> / <code>pydeseq2.flip_enrichment</code><div class="desc">Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.</div><div class="desc">Sign reversals between MLE and shrunken LFC must not be concentrated in genes with outliers (one-sided Fisher exact test).</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK-EXAMPLE-DATA: The bundled example dataset is built to show the Cook&#39;s/lfcShrink signature (your own datasets are not covered by this entry)</div></td>
+    <td>sign reversals are concentrated in genes with outliers: shrinkage and testing see different counts<div class="small">observed: <span class="mono">flips: 7/16 outlier genes vs 0/124 clean genes (Fisher p = 6.4e-08)</span></div><div class="small muted">expected: no sign reversals; none enriched in outlier genes</div>
+      <div class="ex">GENE00088: outlier gene: MLE -2.023 → shrunk 0.296</div><div class="ex">GENE00275: outlier gene: MLE -1.109 → shrunk 1.135</div><div class="ex">GENE00285: outlier gene: MLE 1.467 → shrunk -0.737</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>userdata:example-outliers</b> / <code>shrinkage-never-inflates</code><div class="desc">Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.</div><div class="desc">Every row (optionally filtered by `where`) satisfies an expression, e.g. `end &gt; start`.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">COOKS-LFCSHRINK-EXAMPLE-DATA: The bundled example dataset is built to show the Cook&#39;s/lfcShrink signature (your own datasets are not covered by this entry)</div></td>
+    <td>94 rows violate `abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25`<div class="small">observed: <span class="mono">94 of 1000 rows violate (9.40%)</span></div><div class="small muted">expected: abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div>
+      <div class="ex">GENE00026: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE00028: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div><div class="ex">GENE00034: violates abs(log2FoldChange_shrunk) &lt;= abs(log2FoldChange) &#43; 0.25</div></td>
+    <td>0.4.12, 0.5.4, 0.6.0, 0.7.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>salmon</b></td>
+    <td><b>small-library-libtype</b> / <code>library-type-detected</code><div class="desc">The same reverse-stranded library with 20,000 pairs. With `-l A`, Salmon needs about 50,000 fragments to decide the library type; below that it quantifies the sample as unstranded (IU) without a warning, so reads from an antisense-overlapping gene would be cou…</div><div class="desc">Every row (optionally filtered by `where`) satisfies an expression, e.g. `end &gt; start`.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">SALMON-AUTO-LIBTYPE-50K: With -l A, libraries of fewer than ~50,000 fragments are silently quantified as unstranded (IU) instead of the detected type; nothing in the log says detection did not happen</div></td>
+    <td>1 rows violate `expected_format == &#39;ISR&#39;`<div class="small">observed: <span class="mono">1 of 1 rows violate (100.00%)</span></div><div class="small muted">expected: expected_format == &#39;ISR&#39;</div>
+      <div class="ex">row 1: violates expected_format == &#39;ISR&#39;</div></td>
+    <td>1.5.2, 1.10.3<div class="small muted">passes in 2.0.1, 2.12.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>star</b></td>
+    <td><b>annotation-contig-mismatch</b> / <code>exit_status</code><div class="desc">The GTF names chromosome 2 &#34;2&#34; while the genome calls it &#34;chr2&#34;. A tool should refuse (or at least fail visibly); silently dropping half the genes changes every downstream result.</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">STAR-GTF-CONTIG-SILENT: genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab</div></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>2.7.9a, 2.7.10a, 2.7.10b, 2.7.11a, 2.7.11b</td>
+  </tr>
+  
+  <tr>
+    <td><b>star</b></td>
+    <td><b>annotation-contig-mismatch</b> / <code>every-gene-counted</code><div class="desc">The GTF names chromosome 2 &#34;2&#34; while the genome calls it &#34;chr2&#34;. A tool should refuse (or at least fail visibly); silently dropping half the genes changes every downstream result.</div><div class="desc">Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -&gt; 2-Sep).</div></td>
+    <td><span class="badge xfail">XFAIL</span><div class="small mono">STAR-GTF-CONTIG-SILENT: genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab</div></td>
+    <td>output IDs differ from input IDs<div class="small">observed: <span class="mono">12 missing, 0 unexpected, 0 duplicated</span></div><div class="small muted">expected: all 24 IDs exactly once</div>
+      <div class="ex">GENE0013: missing from output</div><div class="ex">GENE0014: missing from output</div><div class="ex">GENE0015: missing from output</div></td>
+    <td>2.7.9a, 2.7.10a, 2.7.10b, 2.7.11a, 2.7.11b</td>
+  </tr>
+  
+  <tr>
+    <td><b>bcftools-call</b></td>
+    <td><b>contig-name-mismatch</b> / <code>exit_status</code><div class="desc">Reads call the contig &#34;1&#34;, the reference &#34;chr1&#34;; this must not silently yield an empty call set.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>1.22</td>
+  </tr>
+  
+  <tr>
+    <td><b>bwa-mem</b></td>
+    <td><b>truncated-fastq</b> / <code>exit_status</code><div class="desc">A FASTQ cut mid-record must stop the aligner, not yield a partial BAM.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>0.7.15, 0.7.17, 0.7.18, 0.7.19</td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>clean-4v4</b> / <code>version_swing:results.log2FoldChange</code><div class="desc">Well-behaved data, 4 vs 4, 15% of genes truly changed. Fold changes must track the truth, the FDR must be controlled at the nominal level, p-values of null genes must be uniform, and the run must be reproducible.</div><div class="desc">results.log2FoldChange: 4.4.0 vs baseline 4.0.16</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 4.0.16: 28 material swings, 2 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 28 material swings (|z|&gt;6), 2 calls changed, Spearman 0.9997, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00047: swing: 4.0.16 = 0.02514 → 4.4.0 = 0.0765662 (robust z = 22.7)</div><div class="ex">GENE00588: swing: 4.0.16 = 0.174659 → 4.4.0 = 0.125715 (robust z = -21.6)</div><div class="ex">GENE01072: swing: 4.0.16 = 0.0618094 → 4.4.0 = 0.109442 (robust z = 21.0)</div></td>
+    <td>4.4.0<div class="small" style="color:var(--fail)">introduced in 4.4.0</div><div class="small muted">passes in 4.0.16</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>clean-4v4</b> / <code>version_swing:results.padj</code><div class="desc">Well-behaved data, 4 vs 4, 15% of genes truly changed. Fold changes must track the truth, the FDR must be controlled at the nominal level, p-values of null genes must be uniform, and the run must be reproducible.</div><div class="desc">results.padj: 4.4.0 vs baseline 4.0.16</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 4.0.16: 10 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 10 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9989, KS p=4.96502e-05, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00484: swing: 4.0.16 = 0.683499 → 4.4.0 = 0.606151 (robust z = -13.4)</div><div class="ex">GENE01157: swing: 4.0.16 = 0.646428 → 4.4.0 = 0.573599 (robust z = -12.6)</div><div class="ex">GENE01223: swing: 4.0.16 = 0.660286 → 4.4.0 = 0.588314 (robust z = -12.4)</div></td>
+    <td>4.4.0<div class="small" style="color:var(--fail)">introduced in 4.4.0</div><div class="small muted">passes in 4.0.16</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>outliers-8v8</b> / <code>version_swing:results.log2FoldChange</code><div class="desc">Single-sample outliers (20–60× spikes) in 150 genes, 8 replicates per group: the data on which DESeq2&#39;s Cook&#39;s replacement and lfcShrink disagree. edgeR has no outlier replacement; the checks separate the FDR over all genes, the FDR over genes without an ou…</div><div class="desc">results.log2FoldChange: 4.4.0 vs baseline 4.0.16</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 4.0.16: 13 material swings, 24 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 13 material swings (|z|&gt;6), 24 calls changed, Spearman 0.9999, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE01040: swing: 4.0.16 = -0.00222579 → 4.4.0 = 0.0322186 (robust z = 99.6)</div><div class="ex">GENE00616: swing: 4.0.16 = -0.137266 → 4.4.0 = -0.104835 (robust z = 93.8)</div><div class="ex">GENE00693: swing: 4.0.16 = 0.23875 → 4.4.0 = 0.21265 (robust z = -75.5)</div></td>
+    <td>4.4.0<div class="small" style="color:var(--fail)">introduced in 4.4.0</div><div class="small muted">passes in 4.0.16</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>invariances</b> / <code>version_swing:results.log2FoldChange</code><div class="desc">results.log2FoldChange: 4.4.0 vs baseline 4.0.16</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 4.0.16: 7 material swings, 2 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 7 material swings (|z|&gt;6), 2 calls changed, Spearman 0.9998, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00549: swing: 4.0.16 = 0.00244939 → 4.4.0 = -0.0381389 (robust z = -25.9)</div><div class="ex">GENE00539: swing: 4.0.16 = 0.0301056 → 4.4.0 = 0.0553409 (robust z = 16.1)</div><div class="ex">GENE00021: swing: 4.0.16 = 0.14051 → 4.4.0 = 0.116802 (robust z = -15.1)</div></td>
+    <td>4.4.0<div class="small" style="color:var(--fail)">introduced in 4.4.0</div><div class="small muted">passes in 4.0.16</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>invariances</b> / <code>version_swing:results.padj</code><div class="desc">results.padj: 4.4.0 vs baseline 4.0.16</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 4.0.16: 5 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 5 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9990, KS p=4.46126e-05, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00525: swing: 4.0.16 = 0.496798 → 4.4.0 = 0.559257 (robust z = 10.1)</div><div class="ex">GENE00191: swing: 4.0.16 = 0.251304 → 4.4.0 = 0.196885 (robust z = -8.1)</div><div class="ex">GENE00326: swing: 4.0.16 = 0.421218 → 4.4.0 = 0.370503 (robust z = -7.5)</div></td>
+    <td>4.4.0<div class="small" style="color:var(--fail)">introduced in 4.4.0</div><div class="small muted">passes in 4.0.16</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>edger</b></td>
+    <td><b>excel-trap-gene-names</b> / <code>version_swing:results.padj</code><div class="desc">Gene symbols that spreadsheets turn into dates (SEPT2, MARCH1, ...) must come out unchanged.</div><div class="desc">results.padj: 4.4.0 vs baseline 4.0.16</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 4.0.16: 8 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 8 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9971, KS p=0.000768848, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00073: swing: 4.0.16 = 0.622014 → 4.4.0 = 0.498241 (robust z = -13.9)</div><div class="ex">GENE00105: swing: 4.0.16 = 0.419325 → 4.4.0 = 0.306879 (robust z = -12.5)</div><div class="ex">GENE00259: swing: 4.0.16 = 0.586703 → 4.4.0 = 0.498241 (robust z = -9.7)</div></td>
+    <td>4.4.0<div class="small" style="color:var(--fail)">introduced in 4.4.0</div><div class="small muted">passes in 4.0.16</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>featurecounts</b></td>
+    <td><b>legacy-p-flag</b> / <code>version_swing:counts.count</code><div class="desc">A pipeline written for Subread ≤ 2.0.1 counts read pairs with `-p` alone. From 2.0.2 on, `-p` only declares the input paired and `--countReadPairs` is needed to count fragments, so the unchanged command silently counts every pair twice.</div><div class="desc">counts.count: 2.0.3 vs baseline 2.0.1</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 2.0.1: 1 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 1 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=0.215977, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE0010: swing: 2.0.1 = 4901 → 2.0.3 = 9802 (robust z = 26.7)</div></td>
+    <td>2.0.3<div class="small muted">passes in 2.0.6, 2.1.1</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>kallisto</b></td>
+    <td><b>mates-out-of-sync</b> / <code>exit_status</code><div class="desc">Read 2 is missing records, so mates no longer pair up.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>0.46.2, 0.48.0, 0.50.1, 0.51.1</td>
+  </tr>
+  
+  <tr>
+    <td><b>macs3</b></td>
+    <td><b>control-contig-mismatch</b> / <code>exit_status</code><div class="desc">The control names chromosome 2 &#34;2&#34; while the treatment says &#34;chr2&#34;; chr2 then has no background model.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>3.0.1, 3.0.3, 3.0.5, 3.1.0</td>
+  </tr>
+  
+  <tr>
+    <td><b>minimap2</b></td>
+    <td><b>truncated-fastq</b> / <code>exit_status</code><div class="desc">A FASTQ cut mid-record must stop the aligner, not yield a partial BAM.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>2.22, 2.24, 2.26, 2.28, 2.31</td>
+  </tr>
+  
+  <tr>
+    <td><b>minimap2</b></td>
+    <td><b>mates-out-of-sync</b> / <code>exit_status</code><div class="desc">Read 2 is missing records, so mates no longer pair up; pairing reads by position would be silently wrong.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>2.22, 2.24, 2.26, 2.28, 2.31</td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>invariances</b> / <code>shrunk-negates-when-groups-swapped</code><div class="desc">Metamorphic tests without any ground truth: reordering genes or samples must not change results, and swapping the group labels must negate fold changes.</div><div class="desc">Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>relation &#34;negate&#34; violated under variant &#34;groups-swapped&#34; (downgraded to WARN by on_fail)<div class="small">observed: <span class="mono">9 of 800 rows violate &#34;negate&#34;</span></div><div class="small muted">expected: ≤ 0 violations</div>
+      <div class="ex">GENE00002: base log2FoldChange_shrunk = -0.23257, variant = 0.201374</div><div class="ex">GENE00025: base log2FoldChange_shrunk = -0.0237603, variant = 0.0343834</div><div class="ex">GENE00132: base log2FoldChange_shrunk = -0.21572, variant = 0.228653</div></td>
+    <td>0.4.12<div class="small muted">passes in 0.5.4, 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>clean-4v4</b> / <code>version_swing:results.log2FoldChange_shrunk</code><div class="desc">Well-behaved data, 4 vs 4 (below the 7-replicate threshold, so no Cook&#39;s replacement). Estimates must track the planted truth, p-values must be calibrated and the run must be reproducible.</div><div class="desc">results.log2FoldChange_shrunk: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 5 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 5 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9999, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE01092: swing: 0.4.12 = 0.231103 → 0.5.4 = 0.313266 (robust z = 472.5)</div><div class="ex">GENE01175: swing: 0.4.12 = -0.163566 → 0.5.4 = -0.109636 (robust z = 310.1)</div><div class="ex">GENE00753: swing: 0.4.12 = 0.014809 → 0.5.4 = -0.0281204 (robust z = -246.9)</div></td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>version_swing:results.log2FoldChange_shrunk</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">results.log2FoldChange_shrunk: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.6.0: 1 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 1 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00837: swing: 0.6.0 = 0.0871439 → 0.7.0 = 0.0621673 (robust z = -2590.1)</div></td>
+    <td>0.5.4, 0.7.0<div class="small" style="color:var(--fail)">introduced in 0.7.0</div><div class="small muted">passes in 0.6.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-8v8</b> / <code>version_swing:results.padj</code><div class="desc">8 vs 8 with single-sample outlier spikes in 150 genes. With &gt;= 7 replicates PyDESeq2 replaces Cook&#39;s outliers and refits, so dispersions and Wald p-values come from replaced counts. Shrinkage must still agree in sign with the MLE and with the truth.</div><div class="desc">results.padj: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 0 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=9.47226e-06, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      </td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-4v4-control</b> / <code>version_swing:results.log2FoldChange_shrunk</code><div class="desc">Same outliers but only 4 vs 4: no Cook&#39;s replacement happens, so shrinkage and testing use the same counts. Control showing the failure is specific to the refit path.</div><div class="desc">results.log2FoldChange_shrunk: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 26 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 26 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9995, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE01465: swing: 0.4.12 = -0.526367 → 0.5.4 = -2.87795 (robust z = -7255.0)</div><div class="ex">GENE01314: swing: 0.4.12 = -0.726397 → 0.5.4 = -2.8404 (robust z = -6522.0)</div><div class="ex">GENE00832: swing: 0.4.12 = 4.06135 → 0.5.4 = 2.06022 (robust z = -6173.8)</div></td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>spike-4v4-control</b> / <code>version_swing:results.padj</code><div class="desc">Same outliers but only 4 vs 4: no Cook&#39;s replacement happens, so shrinkage and testing use the same counts. Control showing the failure is specific to the refit path.</div><div class="desc">results.padj: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 0 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1.13718e-264, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      </td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>userdata:example-outliers</b> / <code>version_swing:results.log2FoldChange_shrunk</code><div class="desc">Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.</div><div class="desc">results.log2FoldChange_shrunk: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 9 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 9 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9998, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00292: swing: 0.4.12 = -0.124869 → 0.5.4 = -0.0491276 (robust z = 283.1)</div><div class="ex">GENE00434: swing: 0.4.12 = 0.304411 → 0.5.4 = 0.351019 (robust z = 174.2)</div><div class="ex">GENE00218: swing: 0.4.12 = -0.220802 → 0.5.4 = -0.185253 (robust z = 132.9)</div></td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>userdata:example-outliers</b> / <code>version_swing:results.pvalue</code><div class="desc">Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.</div><div class="desc">results.pvalue: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 1 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 1 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9999, KS p=0.999964, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00619: swing: 0.4.12 = 0.594769 → 0.5.4 = 0.703296 (robust z = 797.9)</div></td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>userdata:example-outliers</b> / <code>version_swing:results.padj</code><div class="desc">Example only (mock data, 8 vs 8, 100 genes with a single-sample outlier). Replace with your own dataset: one folder per dataset containing counts.tsv and metadata.tsv.</div><div class="desc">results.padj: 0.5.4 vs baseline 0.4.12</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.4.12: 0 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1.21085e-38, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      </td>
+    <td>0.5.4<div class="small muted">passes in 0.6.0, 0.7.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>pydeseq2</b></td>
+    <td><b>excel-trap-gene-names</b> / <code>version_swing:results.pvalue</code><div class="desc">Gene symbols that spreadsheets turn into dates (SEPT2, MARCH1, ...) must come out unchanged.</div><div class="desc">results.pvalue: 0.7.0 vs baseline 0.6.0</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 0.6.0: 1 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 1 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE00180: swing: 0.6.0 = 0.17385 → 0.7.0 = 0.143569 (robust z = -239.4)</div></td>
+    <td>0.7.0<div class="small" style="color:var(--fail)">introduced in 0.7.0</div><div class="small muted">passes in 0.5.4, 0.6.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>salmon</b></td>
+    <td><b>mates-out-of-sync</b> / <code>exit_status</code><div class="desc">Read 2 is missing records, so mates no longer pair up.</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>tool silently accepted invalid input (exit 0)<div class="small">observed: <span class="mono">exit 0</span></div><div class="small muted">expected: non-zero exit (input is invalid)</div>
+      </td>
+    <td>1.5.2, 1.10.3<div class="small muted">passes in 2.0.1, 2.12.0</div></td>
+  </tr>
+  
+  <tr>
+    <td><b>salmon</b></td>
+    <td><b>unstranded</b> / <code>version_swing:quant.NumReads</code><div class="desc">quant.NumReads: 2.12.0 vs baseline 2.0.1</div></td>
+    <td><span class="badge warn">WARN</span></td>
+    <td>results changed since 2.0.1: 1 material swings, 0 significance calls changed<div class="small">observed: <span class="mono">0 sign flips, 1 material swings (|z|&gt;6), 0 calls changed, Spearman 0.9990, KS p=0.999324, &#43;0/−0 rows</span></div><div class="small muted">expected: no sign flips of significant rows; no extreme swings</div>
+      <div class="ex">GENE0003.t2: swing: 2.0.1 = 140.968 → 2.12.0 = 161.091 (robust z = 12.5)</div></td>
+    <td>2.12.0<div class="small" style="color:var(--fail)">introduced in 2.12.0</div><div class="small muted">passes in 1.10.3, 2.0.1</div></td>
+  </tr>
+  
+</table>
+
+
+<p class="small muted" style="margin-top:20px">Per-version reports (linked above) hold the full evidence: inputs, commands, statistics, plots and static-analysis findings.
+Re-run any tool with <code>bioaudit run &lt;tool&gt; --all-versions</code>; regenerate this page with <code>bioaudit summary</code>.</p>
+</body>
+</html>

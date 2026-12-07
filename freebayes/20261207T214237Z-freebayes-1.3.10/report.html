@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · freebayes 1.3.10 · WARN</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>freebayes germline variant calling <span class="muted">v1.3.10</span></h1>
+    <p class="muted small">Bayesian haplotype-based germline small-variant calling with freebayes.</p>
+    <div class="small muted">Run <code>20261207T214237Z-freebayes-1.3.10</code> · 2026-12-07 21:42 UTC · 10s · bioaudit bc4cb8c · repo bc4cb8c</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big warn">WARN</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">101 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s)</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">4</div>
+    <div class="d">4 pass · 0 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">15</div>
+    <div class="d">15 pass · 0 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    <div class="v">101</div><div class="d">68 medium · 16 low · 17 info</div>
+    </div>
+  <div class="card"><div class="k">Version lineage</div>
+    <div class="v">3</div><div class="d">versions on record · 0 event(s)</div>
+    </div>
+</div>
+
+
+
+<h2>Key findings</h2>
+<div class="callout ok">No failing checks, warnings or high-severity static findings.</div>
+
+
+<h2>1. Static analysis</h2>
+
+<div class="meta">
+  <div>Source</div><div class="mono">https://github.com/freebayes/freebayes (v1.3.10 @ b0d8efd)</div>
+  <div>Scanned</div><div>53 files, 116187 lines, 37 rules (c: 29 cpp: 24 )</div>
+  
+  <div>Verdict</div><div><span class="badge warn">WARN</span> <span class="muted small">(fails at severity ≥ none)</span></div>
+</div>
+
+<table>
+<tr><th style="width:62px">Severity</th><th style="width:86px">Rule</th><th>Location</th><th>Finding</th></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.cpp:45</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>const int Allele::subquality(int startpos, int len) const {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.cpp:46</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start = startpos - position;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.cpp:64</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int spanstart = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.cpp:65</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int spanend = 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.cpp:1109</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int refbpstart = subtractFromRefStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.cpp:1159</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int refbpend = subtractFromRefEnd;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:49</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int _size;    // number of alleles on list</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:51</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int _min_size; // min size within some previous number of calls to new</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:52</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int _max_size;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:114</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>unsigned int length;    // and event length (deletion implies 0, snp implies 1, insertion &gt;1)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:149</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>unsigned int len,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:212</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>unsigned int len,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:213</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>unsigned int reflen,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:251</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>const int subquality(int startpos, int len) const;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Allele.h:284</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>vector&lt;Allele*&gt; extend(int pos, int haplotypeLength);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:727</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int startPos;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1175</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1187</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int reflen = length;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1280</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int start = pos - currentSequenceStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1467</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = csp - firstMatch;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1508</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = csp - mismatchStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1560</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = csp - mismatchStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1604</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = csp - firstMatch;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1633</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int spanstart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:1709</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int spanstart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:2056</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = currentAlignment_end_position - currentAlignment.POSITION &#43; 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:2259</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:2260</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int reflen = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:2390</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int len = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:2391</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int reflen = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:3879</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = allele.length;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:3880</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int reflength = allele.referenceLength;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:4084</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int position = currentPosition - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:4085</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int sequenceposition = position - currentSequenceStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:4086</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int runlength = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:4098</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int position = currentPosition &#43; 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:4099</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int sequenceposition = position - currentSequenceStart;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.cpp:4100</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int runlength = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.h:77</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>bool fitHaplotype(int pos, int haplotypeLength, Allele*&amp; aptr, bool allowPartials = false);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/AlleleParser.h:183</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.cpp:103</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int line_length = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.cpp:262</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int seqlen = newlines_in_sequence  &#43; entry.length;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.cpp:292</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>string FB::FastaReference::getRawSubSequence(string seqname, int start, int length) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.cpp:303</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int newlines_by_end = (start &#43; length - 1) / entry.line_blen;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.cpp:305</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int seqlen = length &#43; newlines_inside;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.cpp:320</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>string FB::FastaReference::getSubSequence(string seqname, int start, int length) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.h:38</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length;  // length of sequence</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.h:40</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int line_blen;  // line length in bytes, sequence characters</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.h:41</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int line_len;  // line length including newline</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.h:76</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>string getRawSubSequence(string seqname, int start, int length);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/FBFasta.h:77</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>string getSubSequence(string seqname, int start, int length);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Genotype.cpp:513</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int placed_start = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Genotype.cpp:514</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int placed_end = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Genotype.cpp:563</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int placed_start = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Genotype.cpp:564</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int placed_end = 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Genotype.cpp:1056</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int offset = *n &#43; oldsdl.rank;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/IndelAllele.h:17</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/IndelAllele.h:18</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int position;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:109</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int steppos, readsteppos;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:114</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int steppos = indel.position - i;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:115</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int readsteppos = indel.readPosition - i;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:190</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int prev_end_ref = previous-&gt;insertion ? previous-&gt;position : previous-&gt;position &#43; previous-&gt;length;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:191</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int prev_end_read = !previous-&gt;insertion ? previous-&gt;readPosition : previous-&gt;readPosition &#43; previous-&gt;length;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:216</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int pos = previous-&gt;position;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/LeftAlign.cpp:264</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int lastend = last.insertion ? last.position : (last.position &#43; last.length);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/Parameters.h:108</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int posteriorIntegrationDepth;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/bamleftalign.cpp:181</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int endpos = alignment.ENDPOSITION;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">src/bamleftalign.cpp:182</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int length = endpos - alignment.POSITION &#43; 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/AlleleParser.cpp:15</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>return atoi(str.c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/BedReader.cpp:38</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>atoi(strip(fields[1]).c_str()),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/BedReader.cpp:39</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>atoi(strip(fields[2]).c_str()) - 1, // use inclusive format internally</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/CNV.cpp:11</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>int ploidy = atoi(fields.at(1).c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/CNV.cpp:17</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>long int start = atol(fields.at(1).c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/CNV.cpp:18</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>long int end = atol(fields.at(2).c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/CNV.cpp:19</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>int ploidy = atoi(fields.at(4).c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/FBFasta.cpp:60</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>this-&gt;insert(make_pair(name, FastaIndexEntry(fields[0], atoi(fields[1].c_str()),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/FBFasta.cpp:62</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>atoi(fields[3].c_str()),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/FBFasta.cpp:63</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>atoi(fields[4].c_str()))));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/Parameters.cpp:676</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>gVCFchunk = atoi(optarg);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/Utility.cpp:610</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>cigar.push_back(make_pair(atoi(number.c_str()), type));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/Utility.cpp:620</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>cigar.push_back(make_pair(atoi(number.c_str()), type));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/Utility.cpp:637</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>cigar.push_back(make_pair(atoi(number.c_str()), type));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/Utility.cpp:647</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>cigar.push_back(make_pair(atoi(number.c_str()), type));</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">src/bamleftalign.cpp:86</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>maxiterations = atoi(optarg);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:749</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>stopPos = startPos &#43; 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:1224</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>&amp;&amp; !allowedHaplotypeBasisAllele(pos &#43; 1,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:1995</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>&lt;&lt; position &#43; 1 &lt;&lt; &#34; EXITING!&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2004</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>&lt;&lt; position &#43; 1 &lt;&lt; &#34; has a read group.&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2229</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>long int pos = currentVariant-&gt;position - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2255</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>long int allelePos = variant.position - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2349</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>start &#43; 1,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2364</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>long int pos = currentVariant-&gt;position - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2386</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>long int allelePos = variant.position - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/AlleleParser.cpp:2742</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>r &lt;&lt; currentTarget-&gt;seq &lt;&lt; &#34;:&#34; &lt;&lt; currentTarget-&gt;left &#43; 1 &lt;&lt; &#34;-&#34; &lt;&lt; currentTarget-&gt;right &#43; 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/FBFasta.cpp:302</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>int newlines_before = start &gt; 0 ? (start - 1) / entry.line_blen : 0;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/LeftAlign.cpp:159</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>steppos = indel.position - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/LeftAlign.cpp:167</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>|| (previous-&gt;insertion &amp;&amp; indel.position - 1 &gt;= previous-&gt;position)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/LeftAlign.cpp:168</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>|| (!previous-&gt;insertion &amp;&amp; indel.position - 1 &gt;= previous-&gt;position &#43; previous-&gt;length))) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/LeftAlign.cpp:173</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>steppos = indel.position - 1;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/ResultData.cpp:668</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>var.position = startPos &#43; 1; // output text field is one-based</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">src/Utility.cpp:520</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>int cell = min( above &#43; 1, min(left &#43; 1, diag &#43; cost));</code>
+</td></tr>
+
+</table>
+
+
+
+
+<h2>2. Dynamic analysis</h2>
+<div class="meta">
+  <div>Environment</div><div>conda · <code>/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/freebayes/1.3.10</code></div>
+  <div>Reported version</div><div>1.3.10</div>
+  <div>Command</div><div class="mono">freebayes -f {{.In.reference}} {{.In.reads}} &gt; {{.OutDir}}/raw.vcf &amp;&amp; bcftools norm -f {{.In.reference}} -m -any -o {{.Out.calls}} {{.OutDir}}/raw.vcf 2&gt; {{.OutDir}}/norm.log</div>
+</div>
+
+
+<div class="test">
+  <div class="hd"><h3>germline-30x <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=2, coverage=30</div>
+      <div>Execution</div><div>exit 0 · 170ms · peak 51 MB</div>
+      <div>Compared with</div><div>version 1.3.6 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_calls=86  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">snps</td>
+        <td>snp: precision 100.00%, recall 100.00% (CI 95.07%–100.00%), F1 1.000, genotype concordance 100.00%; TP 74 FP 0 FN 0<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 97.00%, recall ≥ 97.00%, genotypes ≥ 97.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">indels</td>
+        <td>indel: precision 100.00%, recall 100.00% (CI 70.09%–100.00%), F1 1.000, genotype concordance 100.00%; TP 9 FP 0 FN 0<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 90.00%, recall ≥ 90.00%, genotypes ≥ 90.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:calls.QUAL</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 1.3.6</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>germline-10x <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=2, coverage=10</div>
+      <div>Execution</div><div>exit 0 · 220ms · peak 51 MB</div>
+      <div>Compared with</div><div>version 1.3.6 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_calls=69  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">snps</td>
+        <td>snp: precision 100.00%, recall 92.06% (CI 82.73%–96.56%), F1 0.959, genotype concordance 100.00%; TP 58 FP 0 FN 5<br><span class="small muted">calls match the planted variants</span>
+          </td>
+        <td class="small">precision ≥ 95.00%, recall ≥ 85.00%, genotypes ≥ 0.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:calls.QUAL</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 1.3.6</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>read-order <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=20000, chroms=1, coverage=25</div>
+      <div>Execution</div><div>exit 0 · 290ms · peak 51 MB</div>
+      <div>Compared with</div><div>version 1.3.6 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_calls=50  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">same-calls</td>
+        <td>0 missing, 0 extra<br><span class="small muted">same rows selected</span>
+          </td>
+        <td class="small">identical row sets</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:calls.QUAL</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 1.3.6</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>contig-name-mismatch <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Reads call the contig &#34;1&#34;, the reference &#34;chr1&#34;; this must not silently yield an empty call set.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>genome.variants</code></div>
+      <div>Parameters</div><div class="mono">chrom_length=5000, chroms=1, coverage=10</div>
+      <div>Execution</div><div>exit 1 · 0s · peak 51 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 1<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    <p class="small muted">stderr (tail):</p><pre>unable to find FASTA index entry for &#39;1&#39;</pre>
+  </div>
+</div>
+
+
+<h2>3. Version lineage</h2>
+
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+<tr><td class="mono">1.3.2</td><td><span class="badge warn">WARN</span></td><td>104</td><td>4</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">1.3.6</td><td><span class="badge warn">WARN</span></td><td>101</td><td>4</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">1.3.10</td><td><span class="badge warn">WARN</span></td><td>101</td><td>4</td><td class="small">2026-12-07 21:42</td></tr>
+</table>
+
+
+<p><b>Metrics across versions</b> (red: statistically unusual change)</p><div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-30x/n_calls"><text x="58" y="16" class="pt">germline-30x/n_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">85</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">86</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">87</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">1.3.2</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">1.3.6</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">1.3.10</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="germline-10x/n_calls"><text x="58" y="16" class="pt">germline-10x/n_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">68</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">69</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">70</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">1.3.2</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">1.3.6</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">1.3.10</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="read-order/n_calls"><text x="58" y="16" class="pt">read-order/n_calls</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">49</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">50</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">51</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">1.3.2</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">1.3.6</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">1.3.10</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div></div>
+
+<p><b>Static findings across versions</b></p>
+<table><tr><th>Rule</th><th>Location</th><th>First seen</th><th>Last seen</th><th>Gone in</th></tr>
+<tr><td class="mono">C-001</td><td class="mono small">src/Allele.cpp:45</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.cpp:46</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.cpp:64</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.cpp:65</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.cpp:1106</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.cpp:1156</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:49</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:51</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:52</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:114</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:149</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:213</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:251</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Allele.h:284</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:714</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:1162</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:1174</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:1267</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:1453</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:1493</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:1613</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:2010</td><td>1.3.2</td><td>1.3.6</td><td>1.3.10</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:2213</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:2214</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:3833</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:3834</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:4010</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:4011</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:4012</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:4024</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.h:76</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.h:181</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.cpp:103</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.cpp:262</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.cpp:292</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.cpp:303</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.cpp:305</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.cpp:320</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.h:36</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.h:38</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.h:39</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.h:70</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Fasta.h:71</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Genotype.cpp:513</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Genotype.cpp:514</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Genotype.cpp:1056</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/IndelAllele.h:17</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/IndelAllele.h:18</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:109</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:114</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:115</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:190</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:191</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:216</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/LeftAlign.cpp:264</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/Parameters.h:108</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/bamleftalign.cpp:181</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/bamleftalign.cpp:182</td><td>1.3.2</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/fastlz.h:56</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/fastlz.h:70</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/fastlz.h:94</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-003</td><td class="mono small">src/split.cpp:21</td><td>1.3.2</td><td>1.3.2</td><td>1.3.6</td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.cpp:103</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.cpp:262</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.cpp:292</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.cpp:303</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.cpp:305</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.cpp:320</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.h:38</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.h:40</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.h:41</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.h:76</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/FBFasta.h:77</td><td>1.3.6</td><td>1.3.10</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">src/AlleleParser.cpp:2056</td><td>1.3.10</td><td>1.3.10</td><td></td></tr>
+</table>
+
+
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">bioaudit run freebayes macs3 --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_cdb448d3-043e-4995-ae72-badd03802b52</div>
+  <div>Host</div><div>runnervm5g69j · linux/amd64</div>
+  <div>Run folder</div><div class="mono">20261207T214237Z-freebayes-1.3.10</div>
+  <div>Tool homepage</div><div><a href="https://github.com/freebayes/freebayes">https://github.com/freebayes/freebayes</a></div>
+</div>
+
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated 2026-12-07 21:42 UTC by bioaudit bc4cb8c — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

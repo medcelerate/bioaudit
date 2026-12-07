@@ -1,0 +1,3594 @@
+{
+  "run_id": "20261207T214204Z-bedtools-merge-2.31.1",
+  "tool": {
+    "name": "bedtools-merge",
+    "title": "bedtools merge",
+    "description": "Merges overlapping or book-ended BED intervals into single intervals.",
+    "homepage": "https://github.com/arq5x/bedtools2",
+    "language": "cpp",
+    "tags": [
+      "intervals",
+      "genomics"
+    ],
+    "command": "bedtools merge -i {{.In.intervals}} \u003e {{.Out.merged}}"
+  },
+  "version": "2.31.1",
+  "environment": {
+    "version": "2.31.1",
+    "detected": "2.31.1",
+    "kind": "host",
+    "reused": false
+  },
+  "started": "2026-12-07T21:42:04.328286211Z",
+  "finished": "2026-12-07T21:42:08.140651353Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "WARN",
+  "verdict_note": "103 static finding(s); 5 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "static": {
+    "ran": true,
+    "source": "https://github.com/arq5x/bedtools2 (v2.31.1 @ 705ccfd)",
+    "result": {
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/bedtools-merge/v2.31.1",
+      "files_scanned": 301,
+      "lines_scanned": 42544,
+      "rules_applied": 36,
+      "findings": [
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/bamToBed/bamToBed.cpp",
+          "line": 596,
+          "snippet": "int start1, start2, end1, end2;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "906bbd82c33da9f9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/bedToBam/bedToBam.cpp",
+          "line": 329,
+          "snippet": "int size = genome.getChromSize(*genomeItr);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "6104196341a29fef",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/bedpeToBam/bedpeToBam.cpp",
+          "line": 315,
+          "snippet": "int size = genome.getChromSize(*genomeItr);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "0689c752e955b45c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/expand/expand.cpp",
+          "line": 204,
+          "snippet": "int prev_size = -1;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "351267f05ed0be5c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/groupBy/groupBy.cpp",
+          "line": 39,
+          "snippet": "int startNum = (int)str2chrPos(rangeElems.getElem(0));",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "a2068ee585517dae",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/groupBy/groupBy.cpp",
+          "line": 40,
+          "snippet": "int endNum = (int)str2chrPos(rangeElems.getElem(1));",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "d3284d8c21017d90",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/multiBamCov/multiBamCov.cpp",
+          "line": 170,
+          "snippet": "int al_end = al.GetEndPosition(false, false);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "cbd0c60efff0f609",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/regressTest/RegressTest.cpp",
+          "line": 623,
+          "snippet": "int len = strlen(sLine);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "42cd24f66d33eb82",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/subtractFile/subtractFile.cpp",
+          "line": 87,
+          "snippet": "int startIdx = max(keyStart, hitStart) - keyStart;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "ae25067c16cb88e6",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/subtractFile/subtractFile.cpp",
+          "line": 88,
+          "snippet": "int endIdx = min(keyEnd, hitEnd) - keyStart;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "b6acaa32cdceb4ca",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/BamTools/include/BamAlignment.hpp",
+          "line": 154,
+          "snippet": "uint32_t len = bam_cigar_oplen(cigar[i]);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "35e642ecadf9907d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/BamTools/include/BamAlignment.hpp",
+          "line": 244,
+          "snippet": "BamAlignment(const std::string\u0026 filename, const bam1_t* bam, uint32_t size = 0) :",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "eecb48de18d572aa",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/BamTools/include/BamAlignment.hpp",
+          "line": 282,
+          "snippet": "void operator ()(const std::string filename, const bam1_t* bam, uint32_t size = 0, bool copy = true)",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "0204381b4f002f7a",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/BamTools/include/BamReader.hpp",
+          "line": 115,
+          "snippet": "uint32_t size;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "d5603cebd8cb8db6",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/BlockedIntervals/BlockedIntervals.cpp",
+          "line": 111,
+          "snippet": "int total_size = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "ae5299f5b902be2e",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/Fasta/Fasta.cpp",
+          "line": 56,
+          "snippet": "int chrom_len = faidx_seq_len(faidx, chrom_name); // TODO: update to faidx_seq_len64 when htslib is updated.",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "9643c8a1cbc4642c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/Fasta/Fasta.cpp",
+          "line": 102,
+          "snippet": "int len = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "cef0bcce185a3343",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/Fasta/Fasta.cpp",
+          "line": 126,
+          "snippet": "int len = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "cef0bcce185a3343",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-003",
+          "title": "Unbounded string copy",
+          "severity": "medium",
+          "file": "src/utils/Fasta/split.cpp",
+          "line": 21,
+          "snippet": "strcpy(cstr, s.c_str());",
+          "message": "No bounds check; long read names or headers overflow the buffer.",
+          "fix": "Use snprintf/strncpy or dynamic strings (kstring_t).",
+          "tags": [
+            "memory"
+          ],
+          "fingerprint": "40de569ddc2b81ad",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp",
+          "line": 98,
+          "snippet": "int startPos = _delimPositions[fieldNum] +1;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "e9ebb0e6e82478d6",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp",
+          "line": 99,
+          "snippet": "int endPos = _delimPositions[fieldNum+1];",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "8fa1614ce8f25fd8",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/Records/BamRecord.cpp",
+          "line": 128,
+          "snippet": "void BamRecord::print(string \u0026outBuf, int start, int end, RecordKeyVector *keyList) const",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "194f069ecaab7b72",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/Records/BamRecord.cpp",
+          "line": 312,
+          "snippet": "int length = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "c138384c6292b043",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/Records/BamRecord.h",
+          "line": 45,
+          "snippet": "virtual void print(string \u0026outBuf, int start, int end, RecordKeyVector *keyList) const;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "c18e10f5a22b8c72",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/Records/BlockMgr.cpp",
+          "line": 62,
+          "snippet": "int sizeCount = _blockSizeTokens.tokenize(keyRecord-\u003egetBlockSizes(), ',');",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "2e901e31bd7412db",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/Records/BlockMgr.cpp",
+          "line": 63,
+          "snippet": "int startCount = _blockStartTokens.tokenize(keyRecord-\u003egetBlockStarts(), ',');",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "a4a0cc90471a7a33",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/FileRecordTools/Records/Record.h",
+          "line": 41,
+          "snippet": "int required_size = vsnprintf(current_buffer, current_buffer_size, fmt, ap_copy);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "475958a0e88af917",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/GenomeFile/GenomeFile.cpp",
+          "line": 24,
+          "snippet": "int length = genome[i].RefLength;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "77cc2e7ad51d33d5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/VectorOps/VectorOps.h",
+          "line": 92,
+          "snippet": "uint32_t _size;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "3fb6728202d172f3",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/bedFile/bedFile.h",
+          "line": 336,
+          "snippet": "int len = s.length();",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "22222298370bcc35",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/utils/stringUtilities/stringUtilities.h",
+          "line": 16,
+          "snippet": "int len = s.length();",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "465871858b0ffd91",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/windowMaker/windowMaker.cpp",
+          "line": 14,
+          "snippet": "WindowMaker::WindowMaker(string \u0026fileName, ID_METHOD id_method, INPUT_FILE_TYPE input_file_type, uint32_t size, uint32_t step, bool reverse)",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "f95d25a0349e07a8",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/windowMaker/windowMaker.cpp",
+          "line": 92,
+          "snippet": "for (uint32_t start = interval.start; start \u003c= interval.end; start += _step, ++i) {",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "f527aca911d0eb66",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/windowMaker/windowMaker.h",
+          "line": 41,
+          "snippet": "WindowMaker(string \u0026fileName, ID_METHOD id_method, INPUT_FILE_TYPE input_file_type, uint32_t size, uint32_t step, bool reverse);",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "b6093fd49c609dd5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/windowMaker/windowMaker.h",
+          "line": 50,
+          "snippet": "uint32_t _size;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "fbac1937921b51af",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-001",
+          "title": "Genomic coordinate stored in a 32-bit int",
+          "severity": "medium",
+          "file": "src/windowMaker/windowMakerMain.cpp",
+          "line": 38,
+          "snippet": "uint32_t size = 0;",
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "fingerprint": "c8d0e8e16aa2c7d5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/bedToBam/bedToBam.cpp",
+          "line": 96,
+          "snippet": "mapQual = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "7f8d122de3dfe490",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/bedToBam/bedToBam.cpp",
+          "line": 254,
+          "snippet": "unsigned int blockCount = atoi(bed.fields[9].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "788618cd5b766e60",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/bedToIgv/bedToIgv.cpp",
+          "line": 104,
+          "snippet": "slop = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "9b322c30c6956faf",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/bedpeToBam/bedpeToBam.cpp",
+          "line": 97,
+          "snippet": "mapQual = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "51b913b478351a9b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/clusterBed/clusterMain.cpp",
+          "line": 67,
+          "snippet": "maxDistance = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "3f101b874a60737c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/fisher/kfunc.cpp",
+          "line": 227,
+          "snippet": "if (q == 0.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "9bfb4fec21e36f36",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-004",
+          "title": "Floating-point value truncated into an integer coordinate",
+          "severity": "low",
+          "file": "src/flankBed/flankBed.cpp",
+          "line": 57,
+          "snippet": "leftFlank  = (int) (_leftFlank  * bedEntry.size());",
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "fingerprint": "8f552f1a8f93747d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-004",
+          "title": "Floating-point value truncated into an integer coordinate",
+          "severity": "low",
+          "file": "src/flankBed/flankBed.cpp",
+          "line": 58,
+          "snippet": "rightFlank = (int) (_rightFlank * bedEntry.size());",
+          "message": "Casting truncates toward zero; off-by-one positions for negative or fractional values.",
+          "fix": "Round explicitly (lround/floor) and document the convention.",
+          "tags": [
+            "coordinates",
+            "numerics"
+          ],
+          "fingerprint": "e5787687cd25f83c",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/flankBed/flankBedMain.cpp",
+          "line": 80,
+          "snippet": "leftSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "d194b60ee06ebb79",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/flankBed/flankBedMain.cpp",
+          "line": 87,
+          "snippet": "rightSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "b633f711c367bb4b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/flankBed/flankBedMain.cpp",
+          "line": 94,
+          "snippet": "leftSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "d194b60ee06ebb79",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/flankBed/flankBedMain.cpp",
+          "line": 95,
+          "snippet": "rightSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "b633f711c367bb4b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageBed.cpp",
+          "line": 383,
+          "snippet": "if(_scale == 1.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "6440e466a6161b6f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageBed.cpp",
+          "line": 400,
+          "snippet": "if(_scale == 1.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "6440e466a6161b6f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageBed.cpp",
+          "line": 493,
+          "snippet": "if(_scale == 1.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "6440e466a6161b6f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageBed.cpp",
+          "line": 540,
+          "snippet": "if(_scale == 1.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "6440e466a6161b6f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageMain.cpp",
+          "line": 116,
+          "snippet": "max = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "a7d7e31ea1f2596e",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageMain.cpp",
+          "line": 123,
+          "snippet": "scale = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "6c6d90c1628418fd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/genomeCoverageBed/genomeCoverageMain.cpp",
+          "line": 160,
+          "snippet": "fragmentSize = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "daa8abfa67b1cfc8",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/getOverlap/getOverlap.cpp",
+          "line": 99,
+          "snippet": "s1 = atoi(posColumns[0].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "6fa705c43353b1f4",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/getOverlap/getOverlap.cpp",
+          "line": 100,
+          "snippet": "e1 = atoi(posColumns[1].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "14958bc0efe1c23f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/getOverlap/getOverlap.cpp",
+          "line": 101,
+          "snippet": "s2 = atoi(posColumns[2].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "a50eb5667b9f38bd",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/getOverlap/getOverlap.cpp",
+          "line": 102,
+          "snippet": "e2 = atoi(posColumns[3].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "9c2d6df2afb90417",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/multiBamCov/multiBamCovMain.cpp",
+          "line": 96,
+          "snippet": "overlapFraction = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "086633b731e1143f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/multiBamCov/multiBamCovMain.cpp",
+          "line": 105,
+          "snippet": "minQual = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "00d176102e0215a8",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/pairToBed/pairToBedMain.cpp",
+          "line": 109,
+          "snippet": "overlapFraction = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "fbce5ab22b2bd2f6",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/pairToPair/pairToPairMain.cpp",
+          "line": 92,
+          "snippet": "overlapFraction = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "30f35ece01139851",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/pairToPair/pairToPairMain.cpp",
+          "line": 99,
+          "snippet": "slop = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "ad5be43b19d2ed3f",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/randomBed/randomBedMain.cpp",
+          "line": 68,
+          "snippet": "seed = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "261a051bbd5203f2",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/randomBed/randomBedMain.cpp",
+          "line": 80,
+          "snippet": "numToGenerate = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "50564ddff970fe28",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/regressTest/RegressTest.cpp",
+          "line": 212,
+          "snippet": "numLinesToRead = atoi(field2.c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "aaa1c455b98d65e0",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/regressTest/RegressTest.cpp",
+          "line": 636,
+          "snippet": "currMem = atoi(field5);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "48329470ec9d2eb5",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shiftBed/shiftBedMain.cpp",
+          "line": 77,
+          "snippet": "shiftPlus = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "b921fcd74fe8d252",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shiftBed/shiftBedMain.cpp",
+          "line": 84,
+          "snippet": "shiftMinus = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "561940611fc7bfb9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shiftBed/shiftBedMain.cpp",
+          "line": 91,
+          "snippet": "shiftPlus  = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "b921fcd74fe8d252",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shiftBed/shiftBedMain.cpp",
+          "line": 92,
+          "snippet": "shiftMinus = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "561940611fc7bfb9",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shuffleBed/shuffleBedMain.cpp",
+          "line": 99,
+          "snippet": "seed = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "bc9c4fa1b9a51733",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shuffleBed/shuffleBedMain.cpp",
+          "line": 112,
+          "snippet": "overlapFraction = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "008c8eca8c119e44",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/shuffleBed/shuffleBedMain.cpp",
+          "line": 118,
+          "snippet": "maxTries = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "e6a822e8973f9424",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/slopBed/slopBedMain.cpp",
+          "line": 80,
+          "snippet": "leftSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "1019e4cb1ab35cf1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/slopBed/slopBedMain.cpp",
+          "line": 87,
+          "snippet": "rightSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "5c13b31b42adfcf2",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/slopBed/slopBedMain.cpp",
+          "line": 94,
+          "snippet": "leftSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "1019e4cb1ab35cf1",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/slopBed/slopBedMain.cpp",
+          "line": 95,
+          "snippet": "rightSlop = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "5c13b31b42adfcf2",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/split/splitBed.cpp",
+          "line": 103,
+          "snippet": "case 'n': num_chuncks = (unsigned int)atoi(optarg); break;",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "e43260fd792a9d34",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/subtractFile/subtractFile.cpp",
+          "line": 62,
+          "snippet": "if (upCast(_context)-\u003egetRemoveAll() \u0026\u0026 upCast(_context)-\u003egetSubtractFraction() == 0.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "c538db1273bdbbaf",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/tagBam/tagBamMain.cpp",
+          "line": 125,
+          "snippet": "overlapFraction = atof(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "dcbefa3bdbc4690d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/tagBam/tagBamMain.cpp",
+          "line": 179,
+          "snippet": "if (haveFraction \u0026\u0026 overlapFraction == 0.0) {",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "d93e950988e0f37b",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/BlockedIntervals/BlockedIntervals.cpp",
+          "line": 78,
+          "snippet": "int blockCount = atoi(bed.fields[9].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "7c69c76e4e7bc6d7",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/Contexts/ContextBase.cpp",
+          "line": 450,
+          "snippet": "setNumOutputRecords(atoi(_argv[_i + 1]));",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "c79f3f7d5061007a",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/Contexts/ContextBase.cpp",
+          "line": 484,
+          "snippet": "_seed  = atoi(_argv[_i+1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "40587b3cf3964029",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/Contexts/ContextBase.cpp",
+          "line": 554,
+          "snippet": "int prec = atoi(_argv[_i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "21a009196df3d720",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/Contexts/ContextClosest.cpp",
+          "line": 258,
+          "snippet": "_numClosestHitsWanted = atoi(_argv[_i+1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "bc959368922bd6e0",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/Contexts/ContextIntersect.cpp",
+          "line": 315,
+          "snippet": "setOverlapFractionA(atof(_argv[_i + 1]));",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "68ca104e23c7b445",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/Contexts/ContextIntersect.cpp",
+          "line": 327,
+          "snippet": "setOverlapFractionB(atof(_argv[_i + 1]));",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "e717a01fe0702285",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "NUM-007",
+          "title": "Exact equality test on floating-point values",
+          "severity": "low",
+          "file": "src/utils/FileRecordTools/Records/Record.cpp",
+          "line": 190,
+          "snippet": "if ((overlapFractionA == 0.0) \u0026\u0026 (overlapFractionB == 0.0))",
+          "message": "Floating-point results rarely compare exactly equal.",
+          "fix": "Compare with a tolerance (abs(a - b) \u003c eps, all.equal(), np.isclose()).",
+          "tags": [
+            "numerics"
+          ],
+          "fingerprint": "47b963fd93599b1d",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/GenomeFile/GenomeFile.cpp",
+          "line": 67,
+          "snippet": "CHRPOS size           = atol(genomeFields[1].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "1c8591abfead828e",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/KeyListOps/KeyListOpsMethods.cpp",
+          "line": 360,
+          "snippet": "return atof(strVal.c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "75b493d1b6beba49",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/bedFile/bedFile.h",
+          "line": 594,
+          "snippet": "int numExons = atoi(fields[9].c_str());",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "d0b6c9f46bed55fa",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-002",
+          "title": "Hard-coded chromosome naming convention",
+          "severity": "low",
+          "file": "src/utils/general/ParseTools.cpp",
+          "line": 118,
+          "snippet": "full_text = \"chr\";",
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "tags": [
+            "identifiers"
+          ],
+          "fingerprint": "2cf16ef7d62bbb55",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "GEN-002",
+          "title": "Hard-coded chromosome naming convention",
+          "severity": "low",
+          "file": "src/utils/general/ParseTools.cpp",
+          "line": 167,
+          "snippet": "if (memcmp(tmp.c_str(), \"chr\", 3) == 0 \u0026\u0026 isspace(tmp[3]) \u0026\u0026 ! isdigit(tmp[4])) {",
+          "message": "Hard-coded \"chr\" prefix; Ensembl/NCBI references use \"1\", \"X\", \"MT\".",
+          "rationale": "Mismatched naming makes joins against annotations silently return nothing.",
+          "tags": [
+            "identifiers"
+          ],
+          "fingerprint": "883f846353d1e174",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/utils/lineFileUtilities/lineFileUtilities.h",
+          "line": 61,
+          "snippet": "elems.push_back(atoi(item.c_str()));",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "bb74d23df8483d31",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/windowBed/windowMain.cpp",
+          "line": 121,
+          "snippet": "leftSlop = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "5e73d83274fa7607",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/windowBed/windowMain.cpp",
+          "line": 129,
+          "snippet": "leftSlop = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "5e73d83274fa7607",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/windowBed/windowMain.cpp",
+          "line": 136,
+          "snippet": "rightSlop = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "31512dc878f36435",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/windowMaker/windowMakerMain.cpp",
+          "line": 84,
+          "snippet": "size = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "e1dbef5285f296f8",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/windowMaker/windowMakerMain.cpp",
+          "line": 90,
+          "snippet": "step = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "16d913df3ad8daf7",
+          "analyzer": "bioaudit"
+        },
+        {
+          "rule_id": "C-002",
+          "title": "Unchecked string to number conversion",
+          "severity": "low",
+          "file": "src/windowMaker/windowMakerMain.cpp",
+          "line": 98,
+          "snippet": "count = atoi(argv[i + 1]);",
+          "message": "atoi() returns 0 on malformed input, which is indistinguishable from a real 0.",
+          "fix": "Use strtol/strtod and check endptr and errno.",
+          "tags": [
+            "parsing"
+          ],
+          "fingerprint": "c66db4ed21ced891",
+          "analyzer": "bioaudit"
+        }
+      ],
+      "by_severity": {
+        "low": 67,
+        "medium": 36
+      },
+      "languages": {
+        "c": 133,
+        "cpp": 167,
+        "python": 1
+      },
+      "suppressed": 0
+    },
+    "verdict": "WARN",
+    "fail_on": "none",
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/bedtools-merge/20261207T214204Z-bedtools-merge-2.31.1/static.sarif"
+  },
+  "tests": [
+    {
+      "name": "overlapping#seed1",
+      "base": "overlapping",
+      "kind": "mock",
+      "description": "3000 random intervals with many overlaps on three chromosomes.",
+      "generator": "bed.intervals",
+      "params": {
+        "chrom_length": 1000000,
+        "chroms": 3,
+        "len_max": 5000,
+        "len_min": 50,
+        "n": 3000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "bedtools merge -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed1/input/intervals.bed \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed1/output/merged.bed",
+        "exit_code": 0,
+        "duration_ns": 5124300,
+        "max_rss_kb": 17072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed1/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed1/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "row_count",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "220 rows as expected",
+          "observed": "220",
+          "expected": "220"
+        },
+        {
+          "id": "exact-merged-intervals",
+          "type": "ids_preserved",
+          "description": "Every merged interval matches the independently computed truth exactly.",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 220 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 220
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "total-bp",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value matches",
+          "observed": "merged_bp = 2759064",
+          "expected": "2759064"
+        },
+        {
+          "id": "expression",
+          "type": "expression",
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 220 rows violate (0.00%)",
+          "expected": "end \u003e start"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "merged_count",
+          "value": 220
+        },
+        {
+          "name": "merged_bp",
+          "value": 2759064
+        }
+      ],
+      "digests": {
+        "merged": "761b4f989463c680"
+      },
+      "rows": {
+        "merged": 220
+      },
+      "truth_scalars": {
+        "input_count": 3000,
+        "merged_bp": 2759064,
+        "merged_count": 220
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed1",
+      "duration_ns": 13542276
+    },
+    {
+      "name": "overlapping#seed2",
+      "base": "overlapping",
+      "kind": "mock",
+      "description": "3000 random intervals with many overlaps on three chromosomes.",
+      "generator": "bed.intervals",
+      "params": {
+        "chrom_length": 1000000,
+        "chroms": 3,
+        "len_max": 5000,
+        "len_min": 50,
+        "n": 3000
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "bedtools merge -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed2/input/intervals.bed \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed2/output/merged.bed",
+        "exit_code": 0,
+        "duration_ns": 4762721,
+        "max_rss_kb": 17072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed2/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed2/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "row_count",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "211 rows as expected",
+          "observed": "211",
+          "expected": "211"
+        },
+        {
+          "id": "exact-merged-intervals",
+          "type": "ids_preserved",
+          "description": "Every merged interval matches the independently computed truth exactly.",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 211 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 211
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "total-bp",
+          "type": "scalar",
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "status": "PASS",
+          "message": "value matches",
+          "observed": "merged_bp = 2774449",
+          "expected": "2774449"
+        },
+        {
+          "id": "expression",
+          "type": "expression",
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 211 rows violate (0.00%)",
+          "expected": "end \u003e start"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "merged_count",
+          "value": 211
+        },
+        {
+          "name": "merged_bp",
+          "value": 2774449
+        }
+      ],
+      "digests": {
+        "merged": "f637beb459692b3b"
+      },
+      "rows": {
+        "merged": 211
+      },
+      "truth_scalars": {
+        "input_count": 3000,
+        "merged_bp": 2774449,
+        "merged_count": 211
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/overlapping_seed2",
+      "duration_ns": 13651795
+    },
+    {
+      "name": "bookended",
+      "base": "bookended",
+      "kind": "mock",
+      "description": "40% of intervals start exactly where another ends; bedtools merges book-ended features by default.",
+      "generator": "bed.intervals",
+      "params": {
+        "bookended_fraction": 0.4,
+        "n": 2000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "bedtools merge -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/bookended/input/intervals.bed \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/bookended/output/merged.bed",
+        "exit_code": 0,
+        "duration_ns": 4500029,
+        "max_rss_kb": 17072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/bookended/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/bookended/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "row_count",
+          "type": "row_count",
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "status": "PASS",
+          "message": "253 rows as expected",
+          "observed": "253",
+          "expected": "253"
+        },
+        {
+          "id": "exact-merged-intervals",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 253 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 253
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "merged_count",
+          "value": 253
+        },
+        {
+          "name": "merged_bp",
+          "value": 2356843
+        }
+      ],
+      "digests": {
+        "merged": "fc37dd1efa5dff8e"
+      },
+      "rows": {
+        "merged": 253
+      },
+      "truth_scalars": {
+        "input_count": 2000,
+        "merged_bp": 2356843,
+        "merged_count": 253
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/bookended",
+      "duration_ns": 7135641
+    },
+    {
+      "name": "ensembl-chrom-names",
+      "base": "ensembl-chrom-names",
+      "kind": "mock",
+      "description": "Chromosomes named 1, 2, 3 (no \"chr\" prefix).",
+      "generator": "bed.intervals",
+      "params": {
+        "chr_prefix": "",
+        "n": 1000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "bedtools merge -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/ensembl-chrom-names/input/intervals.bed \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/ensembl-chrom-names/output/merged.bed",
+        "exit_code": 0,
+        "duration_ns": 4318528,
+        "max_rss_kb": 17072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/ensembl-chrom-names/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/ensembl-chrom-names/output/stderr.txt"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "1 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "exact-merged-intervals",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 421 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 421
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "merged_count",
+          "value": 421
+        },
+        {
+          "name": "merged_bp",
+          "value": 1724008
+        }
+      ],
+      "digests": {
+        "merged": "84ab05e06418429f"
+      },
+      "rows": {
+        "merged": 421
+      },
+      "truth_scalars": {
+        "input_count": 1000,
+        "merged_bp": 1724008,
+        "merged_count": 421
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/ensembl-chrom-names",
+      "duration_ns": 6076037
+    },
+    {
+      "name": "unsorted-input",
+      "base": "unsorted-input",
+      "kind": "mock",
+      "description": "bedtools merge requires sorted input; unsorted input must be rejected, never silently mis-merged.",
+      "generator": "bed.intervals",
+      "params": {
+        "n": 500,
+        "sorted": false
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "bedtools merge -i /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input/input/intervals.bed \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input/output/merged.bed",
+        "exit_code": 1,
+        "duration_ns": 4048451,
+        "max_rss_kb": 17072,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input/output/stderr.txt",
+        "stderr_tail": "Error: Sorted input specified, but the file /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input/input/intervals.bed has the following out of order record\nchr1\t643912\t644710"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool rejected invalid input",
+          "observed": "exit 1",
+          "expected": "non-zero exit (input is invalid)"
+        }
+      ],
+      "truth_scalars": {
+        "input_count": 500,
+        "merged_bp": 1079330,
+        "merged_count": 312
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214204Z-bedtools-merge-2.31.1/tests/unsorted-input",
+      "duration_ns": 5220711
+    }
+  ],
+  "lineage": {
+    "tool": "bedtools-merge",
+    "versions": [
+      {
+        "version": "2.31.1",
+        "verdict": "WARN",
+        "time": "2026-12-07T21:42:04.328286211Z",
+        "run_id": "20261207T214204Z-bedtools-merge-2.31.1",
+        "static_findings": 103,
+        "tests": 5
+      }
+    ],
+    "checks": [
+      {
+        "key": "overlapping#seed1/exit_status",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "exit 0"
+        }
+      },
+      {
+        "key": "overlapping#seed1/outputs_present",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "all present"
+        }
+      },
+      {
+        "key": "overlapping#seed1/deterministic",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "identical"
+        }
+      },
+      {
+        "key": "overlapping#seed1/row_count",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "220"
+        }
+      },
+      {
+        "key": "overlapping#seed1/exact-merged-intervals",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "overlapping#seed1/total-bp",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "merged_bp = 2759064"
+        }
+      },
+      {
+        "key": "overlapping#seed1/expression",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "0 of 220 rows violate (0.00%)"
+        }
+      },
+      {
+        "key": "overlapping#seed2/exit_status",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "exit 0"
+        }
+      },
+      {
+        "key": "overlapping#seed2/outputs_present",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "all present"
+        }
+      },
+      {
+        "key": "overlapping#seed2/deterministic",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "identical"
+        }
+      },
+      {
+        "key": "overlapping#seed2/row_count",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "211"
+        }
+      },
+      {
+        "key": "overlapping#seed2/exact-merged-intervals",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "overlapping#seed2/total-bp",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "merged_bp = 2774449"
+        }
+      },
+      {
+        "key": "overlapping#seed2/expression",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "0 of 211 rows violate (0.00%)"
+        }
+      },
+      {
+        "key": "bookended/exit_status",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "exit 0"
+        }
+      },
+      {
+        "key": "bookended/outputs_present",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "all present"
+        }
+      },
+      {
+        "key": "bookended/row_count",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "253"
+        }
+      },
+      {
+        "key": "bookended/exact-merged-intervals",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "ensembl-chrom-names/exit_status",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "exit 0"
+        }
+      },
+      {
+        "key": "ensembl-chrom-names/outputs_present",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "all present"
+        }
+      },
+      {
+        "key": "ensembl-chrom-names/exact-merged-intervals",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "unsorted-input/exit_status",
+        "statuses": {
+          "2.31.1": "PASS"
+        },
+        "observed": {
+          "2.31.1": "exit 1"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "fp": "906bbd82c33da9f9",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/bamToBed/bamToBed.cpp",
+        "line": 596,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "6104196341a29fef",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/bedToBam/bedToBam.cpp",
+        "line": 329,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "0689c752e955b45c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/bedpeToBam/bedpeToBam.cpp",
+        "line": 315,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "351267f05ed0be5c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/expand/expand.cpp",
+        "line": 204,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "a2068ee585517dae",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/groupBy/groupBy.cpp",
+        "line": 39,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "d3284d8c21017d90",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/groupBy/groupBy.cpp",
+        "line": 40,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "cbd0c60efff0f609",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/multiBamCov/multiBamCov.cpp",
+        "line": 170,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "42cd24f66d33eb82",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/regressTest/RegressTest.cpp",
+        "line": 623,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "ae25067c16cb88e6",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/subtractFile/subtractFile.cpp",
+        "line": 87,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "b6acaa32cdceb4ca",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/subtractFile/subtractFile.cpp",
+        "line": 88,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "35e642ecadf9907d",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/BamTools/include/BamAlignment.hpp",
+        "line": 154,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "eecb48de18d572aa",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/BamTools/include/BamAlignment.hpp",
+        "line": 244,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "0204381b4f002f7a",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/BamTools/include/BamAlignment.hpp",
+        "line": 282,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "d5603cebd8cb8db6",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/BamTools/include/BamReader.hpp",
+        "line": 115,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "ae5299f5b902be2e",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/BlockedIntervals/BlockedIntervals.cpp",
+        "line": 111,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "9643c8a1cbc4642c",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/Fasta/Fasta.cpp",
+        "line": 56,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "cef0bcce185a3343",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/Fasta/Fasta.cpp",
+        "line": 102,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "40de569ddc2b81ad",
+        "rule": "C-003",
+        "severity": "medium",
+        "title": "Unbounded string copy",
+        "file": "src/utils/Fasta/split.cpp",
+        "line": 21,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "e9ebb0e6e82478d6",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp",
+        "line": 98,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "8fa1614ce8f25fd8",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/FileReaders/SingleLineDelimTextFileReader.cpp",
+        "line": 99,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "194f069ecaab7b72",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/Records/BamRecord.cpp",
+        "line": 128,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "c138384c6292b043",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/Records/BamRecord.cpp",
+        "line": 312,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "c18e10f5a22b8c72",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/Records/BamRecord.h",
+        "line": 45,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "2e901e31bd7412db",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/Records/BlockMgr.cpp",
+        "line": 62,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "a4a0cc90471a7a33",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/Records/BlockMgr.cpp",
+        "line": 63,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "475958a0e88af917",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/FileRecordTools/Records/Record.h",
+        "line": 41,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "77cc2e7ad51d33d5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/GenomeFile/GenomeFile.cpp",
+        "line": 24,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "3fb6728202d172f3",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/VectorOps/VectorOps.h",
+        "line": 92,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "22222298370bcc35",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/bedFile/bedFile.h",
+        "line": 336,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "465871858b0ffd91",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/utils/stringUtilities/stringUtilities.h",
+        "line": 16,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "f95d25a0349e07a8",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/windowMaker/windowMaker.cpp",
+        "line": 14,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "f527aca911d0eb66",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/windowMaker/windowMaker.cpp",
+        "line": 92,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "b6093fd49c609dd5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/windowMaker/windowMaker.h",
+        "line": 41,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "fbac1937921b51af",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/windowMaker/windowMaker.h",
+        "line": 50,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "c8d0e8e16aa2c7d5",
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "file": "src/windowMaker/windowMakerMain.cpp",
+        "line": 38,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "7f8d122de3dfe490",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/bedToBam/bedToBam.cpp",
+        "line": 96,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "788618cd5b766e60",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/bedToBam/bedToBam.cpp",
+        "line": 254,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "9b322c30c6956faf",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/bedToIgv/bedToIgv.cpp",
+        "line": 104,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "51b913b478351a9b",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/bedpeToBam/bedpeToBam.cpp",
+        "line": 97,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "3f101b874a60737c",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/clusterBed/clusterMain.cpp",
+        "line": 67,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "9bfb4fec21e36f36",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/fisher/kfunc.cpp",
+        "line": 227,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "8f552f1a8f93747d",
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "file": "src/flankBed/flankBed.cpp",
+        "line": 57,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "e5787687cd25f83c",
+        "rule": "C-004",
+        "severity": "low",
+        "title": "Floating-point value truncated into an integer coordinate",
+        "file": "src/flankBed/flankBed.cpp",
+        "line": 58,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "d194b60ee06ebb79",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/flankBed/flankBedMain.cpp",
+        "line": 80,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "b633f711c367bb4b",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/flankBed/flankBedMain.cpp",
+        "line": 87,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "6440e466a6161b6f",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/genomeCoverageBed/genomeCoverageBed.cpp",
+        "line": 383,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1",
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "a7d7e31ea1f2596e",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/genomeCoverageBed/genomeCoverageMain.cpp",
+        "line": 116,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "6c6d90c1628418fd",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/genomeCoverageBed/genomeCoverageMain.cpp",
+        "line": 123,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "daa8abfa67b1cfc8",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/genomeCoverageBed/genomeCoverageMain.cpp",
+        "line": 160,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "6fa705c43353b1f4",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/getOverlap/getOverlap.cpp",
+        "line": 99,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "14958bc0efe1c23f",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/getOverlap/getOverlap.cpp",
+        "line": 100,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "a50eb5667b9f38bd",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/getOverlap/getOverlap.cpp",
+        "line": 101,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "9c2d6df2afb90417",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/getOverlap/getOverlap.cpp",
+        "line": 102,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "086633b731e1143f",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/multiBamCov/multiBamCovMain.cpp",
+        "line": 96,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "00d176102e0215a8",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/multiBamCov/multiBamCovMain.cpp",
+        "line": 105,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "fbce5ab22b2bd2f6",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/pairToBed/pairToBedMain.cpp",
+        "line": 109,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "30f35ece01139851",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/pairToPair/pairToPairMain.cpp",
+        "line": 92,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "ad5be43b19d2ed3f",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/pairToPair/pairToPairMain.cpp",
+        "line": 99,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "261a051bbd5203f2",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/randomBed/randomBedMain.cpp",
+        "line": 68,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "50564ddff970fe28",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/randomBed/randomBedMain.cpp",
+        "line": 80,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "aaa1c455b98d65e0",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/regressTest/RegressTest.cpp",
+        "line": 212,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "48329470ec9d2eb5",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/regressTest/RegressTest.cpp",
+        "line": 636,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "b921fcd74fe8d252",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/shiftBed/shiftBedMain.cpp",
+        "line": 77,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "561940611fc7bfb9",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/shiftBed/shiftBedMain.cpp",
+        "line": 84,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "bc9c4fa1b9a51733",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/shuffleBed/shuffleBedMain.cpp",
+        "line": 99,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "008c8eca8c119e44",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/shuffleBed/shuffleBedMain.cpp",
+        "line": 112,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "e6a822e8973f9424",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/shuffleBed/shuffleBedMain.cpp",
+        "line": 118,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "1019e4cb1ab35cf1",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/slopBed/slopBedMain.cpp",
+        "line": 80,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "5c13b31b42adfcf2",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/slopBed/slopBedMain.cpp",
+        "line": 87,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "e43260fd792a9d34",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/split/splitBed.cpp",
+        "line": 103,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "c538db1273bdbbaf",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/subtractFile/subtractFile.cpp",
+        "line": 62,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "dcbefa3bdbc4690d",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/tagBam/tagBamMain.cpp",
+        "line": 125,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "d93e950988e0f37b",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/tagBam/tagBamMain.cpp",
+        "line": 179,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "7c69c76e4e7bc6d7",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/BlockedIntervals/BlockedIntervals.cpp",
+        "line": 78,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "c79f3f7d5061007a",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/Contexts/ContextBase.cpp",
+        "line": 450,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "40587b3cf3964029",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/Contexts/ContextBase.cpp",
+        "line": 484,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "21a009196df3d720",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/Contexts/ContextBase.cpp",
+        "line": 554,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "bc959368922bd6e0",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/Contexts/ContextClosest.cpp",
+        "line": 258,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "68ca104e23c7b445",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/Contexts/ContextIntersect.cpp",
+        "line": 315,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "e717a01fe0702285",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/Contexts/ContextIntersect.cpp",
+        "line": 327,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "47b963fd93599b1d",
+        "rule": "NUM-007",
+        "severity": "low",
+        "title": "Exact equality test on floating-point values",
+        "file": "src/utils/FileRecordTools/Records/Record.cpp",
+        "line": 190,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "1c8591abfead828e",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/GenomeFile/GenomeFile.cpp",
+        "line": 67,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "75b493d1b6beba49",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/KeyListOps/KeyListOpsMethods.cpp",
+        "line": 360,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "d0b6c9f46bed55fa",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/bedFile/bedFile.h",
+        "line": 594,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "2cf16ef7d62bbb55",
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "file": "src/utils/general/ParseTools.cpp",
+        "line": 118,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "883f846353d1e174",
+        "rule": "GEN-002",
+        "severity": "low",
+        "title": "Hard-coded chromosome naming convention",
+        "file": "src/utils/general/ParseTools.cpp",
+        "line": 167,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "bb74d23df8483d31",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/utils/lineFileUtilities/lineFileUtilities.h",
+        "line": 61,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "5e73d83274fa7607",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/windowBed/windowMain.cpp",
+        "line": 121,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1",
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "31512dc878f36435",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/windowBed/windowMain.cpp",
+        "line": 136,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "e1dbef5285f296f8",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/windowMaker/windowMakerMain.cpp",
+        "line": 84,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "16d913df3ad8daf7",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/windowMaker/windowMakerMain.cpp",
+        "line": 90,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      },
+      {
+        "fp": "c66db4ed21ced891",
+        "rule": "C-002",
+        "severity": "low",
+        "title": "Unchecked string to number conversion",
+        "file": "src/windowMaker/windowMakerMain.cpp",
+        "line": 98,
+        "first_seen": "2.31.1",
+        "last_seen": "2.31.1",
+        "versions": [
+          "2.31.1"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "overlapping#seed1/merged_bp",
+        "values": {
+          "2.31.1": 2759064
+        }
+      },
+      {
+        "key": "overlapping#seed1/merged_count",
+        "values": {
+          "2.31.1": 220
+        }
+      },
+      {
+        "key": "overlapping#seed2/merged_bp",
+        "values": {
+          "2.31.1": 2774449
+        }
+      },
+      {
+        "key": "overlapping#seed2/merged_count",
+        "values": {
+          "2.31.1": 211
+        }
+      },
+      {
+        "key": "bookended/merged_bp",
+        "values": {
+          "2.31.1": 2356843
+        }
+      },
+      {
+        "key": "bookended/merged_count",
+        "values": {
+          "2.31.1": 253
+        }
+      },
+      {
+        "key": "ensembl-chrom-names/merged_bp",
+        "values": {
+          "2.31.1": 1724008
+        }
+      },
+      {
+        "key": "ensembl-chrom-names/merged_count",
+        "values": {
+          "2.31.1": 421
+        }
+      }
+    ],
+    "output_changes": null,
+    "events": null
+  },
+  "command_line": "bioaudit run bedtools-merge samtools-flagstat bcftools-call --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_5b4b1670-8d1d-462e-aacd-8d0a425d3c3d"
+}

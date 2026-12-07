@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · macs3 3.0.5 · WARN</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>MACS3 callpeak (narrow peaks) <span class="muted">v3.0.5</span></h1>
+    <p class="muted small">Narrow-peak calling from single-end ChIP-seq reads against an input control with MACS3.</p>
+    <div class="small muted">Run <code>20261207T214319Z-macs3-3.0.5</code> · 2026-12-07 21:43 UTC · 15s · bioaudit bc4cb8c · repo bc4cb8c</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big warn">WARN</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">91 static finding(s); 3 test(s): 0 failing, 1 warning, 0 error check(s)</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">3</div>
+    <div class="d">2 pass · 1 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">12</div>
+    <div class="d">11 pass · 1 warn · 0 fail</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    <div class="v">91</div><div class="d">37 high · 29 medium · 10 low · 15 info</div>
+    </div>
+  <div class="card"><div class="k">Version lineage</div>
+    <div class="v">3</div><div class="d">versions on record · 34 event(s)</div>
+    </div>
+</div>
+
+
+
+<h2>Key findings</h2>
+
+<ul class="keyfind">
+<li><span class="badge warn">WARN</span> <b>control-contig-mismatch › exit_status</b> — tool silently accepted invalid input (exit 0)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/BedGraph.py:156</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/BedGraph.py:1450</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/FixWidthTrack.py:151</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/FixWidthTrack.py:159</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:105</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:106</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:107</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:108</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:110</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:111</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:112</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/HMMR_Signal_Processing.py:113</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PairedEndTrack.py:143</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PairedEndTrack.py:981</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PairedEndTrack.py:1113</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PairedEndTrack.py:1114</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PairedEndTrack.py:2126</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:353</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:357</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:373</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:374</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:376</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:377</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+<li><span class="badge warn">WARN</span> <b>static PY-004 MACS3/Signal/PeakVariants.py:379</b> — Chained assignment on a DataFrame (no effect under copy-on-write)</li>
+</ul>
+
+
+
+<h2>1. Static analysis</h2>
+
+<div class="meta">
+  <div>Source</div><div class="mono">https://github.com/macs3-project/MACS (v3.0.5 @ c544319)</div>
+  <div>Scanned</div><div>49 files, 27077 lines, 37 rules (python: 49 )</div>
+  
+  <div>Verdict</div><div><span class="badge warn">WARN</span> <span class="muted small">(fails at severity ≥ none)</span></div>
+</div>
+
+<table>
+<tr><th style="width:62px">Severity</th><th style="width:86px">Rule</th><th>Location</th><th>Finding</th></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/BedGraph.py:156</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[0][-1] = endpos</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/BedGraph.py:1450</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[i-1][0] = endpos</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/FixWidthTrack.py:151</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.pointer[chromosome][strand] = 1</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/FixWidthTrack.py:159</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.buf_size[chromosome][strand] = b</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:105</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[0][fl] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:106</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[1][fl] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:107</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[2][fl] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:108</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[3][fl] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:110</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[0][fl] = p_s / s</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:111</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[1][fl] = p_m / s</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:112</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[2][fl] = p_d / s</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/HMMR_Signal_Processing.py:113</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_mapping[3][fl] = p_t / s</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PairedEndTrack.py:143</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.locations[chromosome][i] = (start, end)</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PairedEndTrack.py:981</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_pileup[i][chrom] = pileup_from_LR_hmmratac(self.locations[chrom], mapping[i])</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PairedEndTrack.py:1113</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.locations[chromosome][i] = (start, end, count)</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PairedEndTrack.py:1114</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.barcodes[chromosome][i] = bn</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PairedEndTrack.py:2126</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>ret_pileup[i][chrom] = pileup_from_LR_hmmratac(LR_expanded, mapping[i])</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:353</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p0][&#34;top1allele&#34;] = &#34;&#34;</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:357</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p0][&#34;top2allele&#34;] = &#34;&#34;</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:373</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p-1][&#34;ref_allele&#34;] = rs[p - self.start] &#43; self.d_Variants[p-1][&#34;ref_allele&#34;]</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:374</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p-1][&#34;alt_allele&#34;] = rs[p - self.start]</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:376</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p-1][&#34;top1allele&#34;] = self.d_Variants[p-1][&#34;ref_allele&#34;]</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:377</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p-1][&#34;top2allele&#34;] = self.d_Variants[p-1][&#34;alt_allele&#34;]</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:379</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p-1][&#34;top1allele&#34;] = self.d_Variants[p-1][&#34;alt_allele&#34;]</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PeakVariants.py:380</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.d_Variants[p-1][&#34;top2allele&#34;] = self.d_Variants[p-1][&#34;ref_allele&#34;]</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PileupV2.py:663</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>pileup_PV[c-1][&#39;p&#39;] = e</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PosReadsInfo.py:238</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.n_strand[0][read_allele] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PosReadsInfo.py:239</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.n_strand[1][read_allele] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PosReadsInfo.py:263</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.n_strand[0][read_allele] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/PosReadsInfo.py:264</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>self.n_strand[1][read_allele] = 0</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:266</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[0][i] = endpos</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:267</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[1][i] = chip</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:268</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[2][i] = control</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:1592</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[0][i] = endpos</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:1593</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[1][i] = logLR_asym((t1&#43;self.pseudocount) * self.cond1_factor,</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:1595</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[2][i] = logLR_asym((t2&#43;self.pseudocount) * self.cond2_factor,</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-high">high</span></td>
+<td class="mono">PY-004</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:1597</td>
+<td><b>Chained assignment on a DataFrame (no effect under copy-on-write)</b><br><span class="small">df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.</span><br><code>c[3][i] = logLR_sym((t1&#43;self.pseudocount) * self.cond1_factor,</code>
+<br><span class="small muted">Fix: Use df.loc[rows, col] = v.</span></td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Commands/callpeak_cmd.py:285</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Commands/callvar_cmd.py:199</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:552</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:556</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:563</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:603</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:607</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:613</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:729</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:801</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:1375</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:1379</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:1435</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:1439</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:1504</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/IO/PeakIO.py:1555</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:448</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:714</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:727</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:736</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:1916</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:1929</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:1938</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/CallPeakUnit.py:577</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/CallPeakUnit.py:636</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/Pileup.py:929</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/PileupV2.py:1103</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-003</td>
+<td class="mono">MACS3/Signal/RACollection.py:74</td>
+<td><b>Mutable default argument</b><br><span class="small">The default list/dict is shared between calls; state leaks across runs.</span><br><code>def __init__(self, chrom: bytes, peak: PeakIO, RAlist_T: list, RAlist_C: list = []):</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">PY-001</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:457</td>
+<td><b>Bare except or exception swallowed</b><br><span class="small">All errors (including bugs) are caught here.</span><br><code>except Exception:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">GEN-002</td>
+<td class="mono">MACS3/IO/PeakIO.py:797</td>
+<td><b>Hard-coded chromosome naming convention</b><br><span class="small">Hard-coded &#34;chr&#34; prefix; Ensembl/NCBI references use &#34;1&#34;, &#34;X&#34;, &#34;MT&#34;.</span><br><code>write(&#34;\t&#34;.join((&#34;chr&#34;, &#34;start&#34;, &#34;end&#34;,  &#34;length&#34;,  &#34;abs_summit&#34;, &#34;pileup&#34;, &#34;-log10(pvalue)&#34;, &#34;fold_enrichment&#34;, &#34;-log10(qvalue)&#34;, &#34;name&#34;))&#43;&#34;\n&#34;)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">GEN-002</td>
+<td class="mono">MACS3/IO/PeakIO.py:968</td>
+<td><b>Hard-coded chromosome naming convention</b><br><span class="small">Hard-coded &#34;chr&#34; prefix; Ensembl/NCBI references use &#34;1&#34;, &#34;X&#34;, &#34;MT&#34;.</span><br><code>for a, b in zip(columns, (&#34;chr&#34;, &#34;start&#34;, &#34;end&#34;,  &#34;length&#34;, &#34;abs_summit&#34;,</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">GEN-002</td>
+<td class="mono">MACS3/IO/PeakIO.py:1551</td>
+<td><b>Hard-coded chromosome naming convention</b><br><span class="small">Hard-coded &#34;chr&#34; prefix; Ensembl/NCBI references use &#34;1&#34;, &#34;X&#34;, &#34;MT&#34;.</span><br><code>write(&#34;\t&#34;.join((&#34;chr&#34;, &#34;start&#34;, &#34;end&#34;,  &#34;length&#34;,  &#34;pileup&#34;, &#34;-log10(pvalue)&#34;, &#34;fold_enrichment&#34;, &#34;-log10(qvalue)&#34;, &#34;name&#34;))&#43;&#34;\n&#34;)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:103</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if z == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:727</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if pdf == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:735</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if pdf == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:748</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if pdf == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:783</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if pdf == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:790</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if pdf == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">MACS3/Signal/Prob.py:801</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if pdf == 0.0:</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/IO/OutputWriter.py:92</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>wigfhd.write(&#34;%d\t%d\n&#34; % (i&#43;startp&#43;1, window_counts[i]))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/IO/OutputWriter.py:106</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>wigfhd.write(&#34;%d\t%d\n&#34; % (i&#43;startp&#43;1,window_counts[i]))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/IO/OutputWriter.py:174</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>right = left&#43;1</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/IO/OutputWriter.py:185</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>right = left &#43; 1</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/IO/OutputWriter.py:201</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>right = left&#43;1</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/IO/OutputWriter.py:212</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>right = left &#43; 1</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:629</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts=(b&#34;0,%d&#34; % (end-start-1)),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:653</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts = blockStarts &#43; b&#34;,&#34; &#43; (b&#34;%d&#34; % (end-start-1))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:1831</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts=(b&#34;0,%d&#34; % (end-start-1)),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/BedGraph.py:1855</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts = blockStarts &#43; b&#34;,&#34; &#43; (b&#34;%d&#34; % (end-start-1))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/CallPeakUnit.py:2256</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts=(b&#34;0,%d&#34; % (end-start-1)),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/CallPeakUnit.py:2281</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts = blockStarts &#43; b&#34;,&#34; &#43; (b&#34;%d&#34; % (end-start-1))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:1335</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts=(b&#34;0,%d&#34; % (end-start-1)),</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/ScoreTrack.py:1359</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>blockStarts = blockStarts &#43; b&#34;,&#34; &#43; (b&#34;%d&#34; % (end-start-1))</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-001</td>
+<td class="mono">MACS3/Signal/SignalProcessing.py:170</td>
+<td><b>Coordinate shift between 0-based and 1-based systems</b><br><span class="small">An explicit &#43;/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.</span><br><code>while left &gt; 0 and signal[left - 1] &gt;= 0:</code>
+</td></tr>
+
+</table>
+
+
+
+
+<h2>2. Dynamic analysis</h2>
+<div class="meta">
+  <div>Environment</div><div>conda · <code>/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/macs3/3.0.5</code></div>
+  <div>Reported version</div><div>3.0.5</div>
+  <div>Command</div><div class="mono">macs3 callpeak -t {{.In.treatment}} -c {{.In.control}} -f BED -n run --outdir {{.OutDir}} -g $(awk &#39;{s&#43;=$2} END {print s}&#39; {{.In.chromsizes}}) --nomodel --extsize 200 -q 0.01 2&gt; {{.OutDir}}/macs3.log</div>
+</div>
+
+
+<div class="test">
+  <div class="hd"><h3>planted-peaks <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">60 binding sites (300 bp, 30–300 extra reads each) on 1 Mb over 40,000 background reads. Strong sites (≥ 80 reads, ≥ ~4-fold) must all be found, and called peaks must overlap a planted site.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>chipseq.peaks</code></div>
+      
+      <div>Execution</div><div>exit 0 · 440ms · peak 51 MB</div>
+      <div>Compared with</div><div>version 3.0.3 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_peaks=57  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">strong-sites-found</td>
+        <td>57 calls; precision 87.72% (CI 76.75%–93.92%), recall 100.00% (CI 92.87%–100.00%) of 50 truth intervals, F1 0.935<br><span class="small muted">called intervals match truth</span>
+          </td>
+        <td class="small">precision ≥ 0.00%, recall ≥ 95.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">calls-are-real</td>
+        <td>57 calls; precision 100.00% (CI 93.69%–100.00%), recall 95.00% (CI 86.30%–98.29%) of 60 truth intervals, F1 0.974<br><span class="small muted">called intervals match truth</span>
+          </td>
+        <td class="small">precision ≥ 90.00%, recall ≥ 0.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">q-values-valid</td>
+        <td>[5.93322, 108.926]<br><span class="small muted">all values in range</span>
+          </td>
+        <td class="small">neglog10q in [2, Inf]</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>read-order <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    
+    <div class="meta">
+      <div>Mock data</div><div><code>chipseq.peaks</code></div>
+      
+      <div>Execution</div><div>exit 0 · 330ms · peak 51 MB</div>
+      <div>Compared with</div><div>version 3.0.3 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_peaks=59  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">same-peaks</td>
+        <td>0 missing, 0 extra<br><span class="small muted">same rows selected</span>
+          </td>
+        <td class="small">identical row sets</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>control-contig-mismatch <span class="muted small">· mock</span></h3><span class="badge warn">WARN</span></div>
+  <div class="bd">
+    <p class="small">The control names chromosome 2 &#34;2&#34; while the treatment says &#34;chr2&#34;; chr2 then has no background model.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>chipseq.peaks</code></div>
+      
+      <div>Execution</div><div>exit 0 · 180ms · peak 51 MB</div>
+      <div>Compared with</div><div>version 3.0.3 (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">n_peaks=25  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge warn">WARN</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool silently accepted invalid input (exit 0)</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">1 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">calls-are-real</td>
+        <td>25 calls; precision 100.00% (CI 86.68%–100.00%), recall 41.67% (CI 30.06%–54.27%) of 60 truth intervals, F1 0.588<br><span class="small muted">called intervals match truth</span>
+          </td>
+        <td class="small">precision ≥ 90.00%, recall ≥ 0.00%</td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+
+<h2>3. Version lineage</h2>
+
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+<tr><td class="mono">3.0.1</td><td><span class="badge warn">WARN</span></td><td>82</td><td>3</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">3.0.3</td><td><span class="badge warn">WARN</span></td><td>88</td><td>3</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">3.0.5</td><td><span class="badge warn">WARN</span></td><td>91</td><td>3</td><td class="small">2026-12-07 21:43</td></tr>
+</table>
+<p><b>Events</b> (first-bad-version analysis):</p><ul class="small"><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/BedGraph.py:1588)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/BedGraph.py:171)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/FixWidthTrack.py:132)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/FixWidthTrack.py:140)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:105)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:106)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:107)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:108)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:110)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:111)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:112)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/HMMR_Signal_Processing.py:113)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PairedEndTrack.py:116)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PairedEndTrack.py:744)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PairedEndTrack.py:845)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PairedEndTrack.py:846)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:353)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:357)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:373)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:374)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:376)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:377)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:379)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PeakVariants.py:380)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PileupV2.py:216)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PosReadsInfo.py:238)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PosReadsInfo.py:239)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/ScoreTrack.py:1471)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/ScoreTrack.py:1473)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/ScoreTrack.py:1475)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/ScoreTrack.py:287)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/ScoreTrack.py:288)</li><li>NEW STATIC FINDING in 3.0.3: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/ScoreTrack.py:289)</li><li>NEW STATIC FINDING in 3.0.5: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (MACS3/Signal/PairedEndTrack.py:2126)</li></ul>
+
+<p><b>Metrics across versions</b> (red: statistically unusual change)</p><div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="planted-peaks/n_peaks"><text x="58" y="16" class="pt">planted-peaks/n_peaks</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">56</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">57</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">58</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">3.0.1</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">3.0.3</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">3.0.5</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="read-order/n_peaks"><text x="58" y="16" class="pt">read-order/n_peaks</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">58</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">59</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">60</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">3.0.1</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">3.0.3</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">3.0.5</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="control-contig-mismatch/n_peaks"><text x="58" y="16" class="pt">control-contig-mismatch/n_peaks</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">24</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">25</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">26</text><polyline points="132.7,92.0 282.0,92.0 431.3,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="132.7" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="132.7" y="172.0" class="tk" text-anchor="middle">3.0.1</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">3.0.3</text><circle cx="431.3" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="431.3" y="172.0" class="tk" text-anchor="middle">3.0.5</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div></div>
+
+<p><b>Static findings across versions</b></p>
+<table><tr><th>Rule</th><th>Location</th><th>First seen</th><th>Last seen</th><th>Gone in</th></tr>
+<tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/BedGraph.pyx:154</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/FixWidthTrack.pyx:129</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/FixWidthTrack.pyx:137</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:95</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:96</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:97</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:98</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:100</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:101</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:102</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.pyx:103</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.pyx:120</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.pyx:582</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:307</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:311</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:327</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:328</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:330</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:331</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:333</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.pyx:334</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PileupV2.pyx:220</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PosReadsInfo.pyx:198</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PosReadsInfo.pyx:199</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:240</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:241</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:242</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:1182</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:1183</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:1184</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Commands/callpeak_cmd.py:269</td><td>3.0.1</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Commands/callvar_cmd.py:196</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/IO/PeakIO.pyx:341</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/IO/PeakIO.pyx:373</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/IO/PeakIO.pyx:375</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/IO/PeakIO.pyx:379</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/BedGraph.pyx:490</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/CallPeakUnit.pyx:458</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/Pileup.pyx:700</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/ScoreTrack.pyx:410</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Utilities/OptValidator.py:59</td><td>3.0.1</td><td>3.0.1</td><td>3.0.3</td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/BedGraph.py:171</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/BedGraph.py:1588</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/FixWidthTrack.py:132</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/FixWidthTrack.py:140</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:105</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:106</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:107</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:108</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:110</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:111</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:112</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/HMMR_Signal_Processing.py:113</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.py:116</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.py:744</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.py:845</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.py:846</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:353</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:357</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:373</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:374</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:376</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:377</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:379</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PeakVariants.py:380</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PileupV2.py:216</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PosReadsInfo.py:238</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PosReadsInfo.py:239</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.py:287</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.py:288</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.py:289</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.py:1471</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.py:1473</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/ScoreTrack.py:1475</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Commands/callvar_cmd.py:199</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/IO/PeakIO.py:389</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/BedGraph.py:508</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/CallPeakUnit.py:553</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/Pileup.py:778</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-003</td><td class="mono small">MACS3/Signal/RACollection.py:74</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/ScoreTrack.py:482</td><td>3.0.3</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-004</td><td class="mono small">MACS3/Signal/PairedEndTrack.py:2126</td><td>3.0.5</td><td>3.0.5</td><td></td></tr><tr><td class="mono">PY-001</td><td class="mono small">MACS3/Signal/PileupV2.py:1103</td><td>3.0.5</td><td>3.0.5</td><td></td></tr>
+</table>
+
+
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">bioaudit run freebayes macs3 --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_cdb448d3-043e-4995-ae72-badd03802b52</div>
+  <div>Host</div><div>runnervm5g69j · linux/amd64</div>
+  <div>Run folder</div><div class="mono">20261207T214319Z-macs3-3.0.5</div>
+  <div>Tool homepage</div><div><a href="https://github.com/macs3-project/MACS">https://github.com/macs3-project/MACS</a></div>
+</div>
+
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated 2026-12-07 21:43 UTC by bioaudit bc4cb8c — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

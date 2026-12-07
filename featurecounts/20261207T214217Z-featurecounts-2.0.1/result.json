@@ -1,0 +1,1429 @@
+{
+  "run_id": "20261207T214217Z-featurecounts-2.0.1",
+  "tool": {
+    "name": "featurecounts",
+    "title": "featureCounts (Subread) gene counting",
+    "description": "Paired-end, strand-specific gene-level counting of RNA-seq alignments against a GTF with featureCounts.",
+    "homepage": "https://subread.sourceforge.net/",
+    "language": "c",
+    "tags": [
+      "rna-seq",
+      "quantification",
+      "counting"
+    ],
+    "command": "featureCounts {{if eq (param \"flags\" \"\") \"legacy\"}}-p{{else}}{{.Vars.pairs}}{{end}} -B -C -s {{pick (param \"strandedness\" \"reverse\") \"reverse=2\" \"forward=1\" \"unstranded=0\"}} -T 2 -a {{.In.annotation}} -o {{.OutDir}}/counts.txt {{.In.alignments}} \u0026\u0026 tail -n +3 {{.OutDir}}/counts.txt | cut -f1,7 \u003e {{.Out.counts}}"
+  },
+  "version": "2.0.1",
+  "environment": {
+    "version": "2.0.1",
+    "detected": "2.0.1",
+    "kind": "conda",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/featurecounts/2.0.1",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/featurecounts/2.0.1.setup.log"
+  },
+  "started": "2026-12-07T21:42:13.179801086Z",
+  "finished": "2026-12-07T21:42:19.251779027Z",
+  "host": "runnervm5g69j",
+  "bioaudit_version": "bc4cb8c",
+  "repo_commit": "bc4cb8c",
+  "platform": "linux/amd64",
+  "verdict": "PASS",
+  "verdict_note": "6 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "static": {
+    "ran": false,
+    "skipped": "no `source:` declared in tool.yaml",
+    "verdict": "SKIP"
+  },
+  "tests": [
+    {
+      "name": "stranded-pe",
+      "base": "stranded-pe",
+      "kind": "mock",
+      "description": "Reverse-stranded paired-end alignments of 24 multi-exon genes; every pair must be counted once, on its gene.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "featureCounts -p -B -C -s 2 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/input/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/input/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/output/genecounts.tsv",
+        "exit_code": 0,
+        "duration_ns": 55627659,
+        "max_rss_kb": 55472,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe/output/stderr.txt",
+        "stderr_tail": "||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 106                                                          ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Strand specific : reversely stranded                                    ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 20000                                                ||\n||    Successfully assigned alignments : 20000 (100.0%)                       ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/st  ||\n|| randed-pe/output/counts.txt.summary\"                                       ||\n||                                                                            ||\n\\\\============================================================================//"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "deterministic",
+          "type": "deterministic",
+          "status": "PASS",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "expected": "identical outputs on rerun"
+        },
+        {
+          "id": "every-gene-reported",
+          "type": "ids_preserved",
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "status": "PASS",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "expected": "all 24 IDs exactly once",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 24
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "counts-exact",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "count vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "count",
+              "x": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4109,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3646,
+                115,
+                0,
+                178,
+                66,
+                0,
+                77,
+                926,
+                748,
+                1331
+              ],
+              "y": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4109,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3646,
+                115,
+                0,
+                178,
+                66,
+                0,
+                77,
+                926,
+                748,
+                1331
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        },
+        {
+          "id": "no-pair-double-counted",
+          "type": "expression",
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "status": "PASS",
+          "message": "assertion holds",
+          "observed": "0 of 24 rows violate (0.00%)",
+          "expected": "count \u003c= truth.true_count"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 20000
+        }
+      ],
+      "digests": {
+        "counts": "388bf2bf84f244c6",
+        "summary": "425b5807e73fe35a"
+      },
+      "rows": {
+        "counts": 24,
+        "summary": 14
+      },
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14437,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/stranded-pe",
+      "duration_ns": 384261091
+    },
+    {
+      "name": "isoforms",
+      "base": "isoforms",
+      "kind": "mock",
+      "description": "Half the genes carry an exon-skipping second isoform; gene counts must still equal fragments per gene.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "isoform_fraction": 0.5,
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "seed": 2,
+      "status": "PASS",
+      "exec": {
+        "command": "featureCounts -p -B -C -s 2 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/input/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/input/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/output/genecounts.tsv",
+        "exit_code": 0,
+        "duration_ns": 54663245,
+        "max_rss_kb": 59056,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms/output/stderr.txt",
+        "stderr_tail": "||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 126                                                          ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Strand specific : reversely stranded                                    ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 20000                                                ||\n||    Successfully assigned alignments : 20000 (100.0%)                       ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/is  ||\n|| oforms/output/counts.txt.summary\"                                          ||\n||                                                                            ||\n\\\\============================================================================//"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "counts-exact",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "count vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "count",
+              "x": [
+                800,
+                752,
+                316,
+                394,
+                575,
+                739,
+                682,
+                272,
+                381,
+                73,
+                958,
+                237,
+                911,
+                166,
+                0,
+                822,
+                414,
+                334,
+                43,
+                205,
+                9662,
+                234,
+                216,
+                814
+              ],
+              "y": [
+                800,
+                752,
+                316,
+                394,
+                575,
+                739,
+                682,
+                272,
+                381,
+                73,
+                958,
+                237,
+                911,
+                166,
+                0,
+                822,
+                414,
+                334,
+                43,
+                205,
+                9662,
+                234,
+                216,
+                814
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 20000
+        }
+      ],
+      "digests": {
+        "counts": "8e2a94d2a5efa305",
+        "summary": "5402918b61437396"
+      },
+      "rows": {
+        "counts": 24,
+        "summary": 14
+      },
+      "truth_scalars": {
+        "genome_length": 114294,
+        "n_genes": 24,
+        "n_junctions": 88,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14610,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/isoforms",
+      "duration_ns": 325338522
+    },
+    {
+      "name": "legacy-p-flag",
+      "base": "legacy-p-flag",
+      "kind": "mock",
+      "description": "A pipeline written for Subread ≤ 2.0.1 counts read pairs with `-p` alone. From 2.0.2 on, `-p` only declares the input paired and `--countReadPairs` is needed to count fragments, so the unchanged command silently counts every pair twice.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "flags": "legacy",
+        "pairs": 10000,
+        "strandedness": "reverse"
+      },
+      "seed": 5,
+      "status": "PASS",
+      "exec": {
+        "command": "featureCounts -p -B -C -s 2 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/input/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/input/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/output/genecounts.tsv",
+        "exit_code": 0,
+        "duration_ns": 32529840,
+        "max_rss_kb": 59056,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag/output/stderr.txt",
+        "stderr_tail": "||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 94                                                           ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Strand specific : reversely stranded                                    ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 10000                                                ||\n||    Successfully assigned alignments : 10000 (100.0%)                       ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/le  ||\n|| gacy-p-flag/output/counts.txt.summary\"                                     ||\n||                                                                            ||\n\\\\============================================================================//"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "counts-exact",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "count vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "count",
+              "x": [
+                445,
+                133,
+                267,
+                133,
+                385,
+                698,
+                35,
+                0,
+                734,
+                4901,
+                253,
+                37,
+                41,
+                218,
+                0,
+                467,
+                117,
+                64,
+                70,
+                12,
+                44,
+                69,
+                461,
+                416
+              ],
+              "y": [
+                445,
+                133,
+                267,
+                133,
+                385,
+                698,
+                35,
+                0,
+                734,
+                4901,
+                253,
+                37,
+                41,
+                218,
+                0,
+                467,
+                117,
+                64,
+                70,
+                12,
+                44,
+                69,
+                461,
+                416
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 10000
+        }
+      ],
+      "digests": {
+        "counts": "a26833063c81761d",
+        "summary": "88f4967d8c575c70"
+      },
+      "rows": {
+        "counts": 24,
+        "summary": 14
+      },
+      "truth_scalars": {
+        "genome_length": 95112,
+        "n_genes": 24,
+        "n_junctions": 70,
+        "n_pairs": 10000,
+        "n_reads": 20000,
+        "n_spliced_reads": 7322,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/legacy-p-flag",
+      "duration_ns": 162995513
+    },
+    {
+      "name": "unstranded",
+      "base": "unstranded",
+      "kind": "mock",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 15000,
+        "strandedness": "unstranded"
+      },
+      "seed": 3,
+      "status": "PASS",
+      "exec": {
+        "command": "featureCounts -p -B -C -s 0 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/input/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/input/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/output/genecounts.tsv",
+        "exit_code": 0,
+        "duration_ns": 42899886,
+        "max_rss_kb": 59056,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded/output/stderr.txt",
+        "stderr_tail": "||        Both ends mapped : required                                         ||\n||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 95                                                           ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 15000                                                ||\n||    Successfully assigned alignments : 15000 (100.0%)                       ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/un  ||\n|| stranded/output/counts.txt.summary\"                                        ||\n||                                                                            ||\n\\\\============================================================================//"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "counts-exact",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "count vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "count",
+              "x": [
+                0,
+                32,
+                506,
+                226,
+                1647,
+                229,
+                141,
+                525,
+                991,
+                909,
+                42,
+                154,
+                91,
+                199,
+                4212,
+                251,
+                530,
+                159,
+                92,
+                974,
+                0,
+                408,
+                1015,
+                1667
+              ],
+              "y": [
+                0,
+                32,
+                506,
+                226,
+                1647,
+                229,
+                141,
+                525,
+                991,
+                909,
+                42,
+                154,
+                91,
+                199,
+                4212,
+                251,
+                530,
+                159,
+                92,
+                974,
+                0,
+                408,
+                1015,
+                1667
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 15000
+        }
+      ],
+      "digests": {
+        "counts": "6cfdca4e97b5ae0f",
+        "summary": "962222f62107a662"
+      },
+      "rows": {
+        "counts": 24,
+        "summary": 14
+      },
+      "truth_scalars": {
+        "genome_length": 90828,
+        "n_genes": 24,
+        "n_junctions": 71,
+        "n_pairs": 15000,
+        "n_reads": 30000,
+        "n_spliced_reads": 10601,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/unstranded",
+      "duration_ns": 244511337
+    },
+    {
+      "name": "invariances",
+      "base": "invariances",
+      "kind": "mock",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 8000,
+        "strandedness": "reverse"
+      },
+      "seed": 4,
+      "status": "PASS",
+      "exec": {
+        "command": "featureCounts -p -B -C -s 2 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/input/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/input/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/output/genecounts.tsv",
+        "exit_code": 0,
+        "duration_ns": 27984686,
+        "max_rss_kb": 59056,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/output/stderr.txt",
+        "stderr_tail": "||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 109                                                          ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Strand specific : reversely stranded                                    ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 8000                                                 ||\n||    Successfully assigned alignments : 8000 (100.0%)                        ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/in  ||\n|| variances/output/counts.txt.summary\"                                       ||\n||                                                                            ||\n\\\\============================================================================//"
+      },
+      "variants": [
+        {
+          "name": "records-shuffled",
+          "exec": {
+            "command": "featureCounts -p -B -C -s 2 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/input/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/variants/records-shuffled/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/variants/records-shuffled/input/1-permute_rows/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/variants/records-shuffled/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/variants/records-shuffled/output/genecounts.tsv",
+            "exit_code": 0,
+            "duration_ns": 29402595,
+            "max_rss_kb": 59056,
+            "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/variants/records-shuffled/output/stdout.txt",
+            "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances/variants/records-shuffled/output/stderr.txt",
+            "stderr_tail": "||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 109                                                          ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Strand specific : reversely stranded                                    ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 8000                                                 ||\n||    Successfully assigned alignments : 8000 (100.0%)                        ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/in  ||\n|| variances/variants/records-shuffled/output/counts.txt.summary\"             ||\n||                                                                            ||\n\\\\============================================================================//"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "independent-of-record-order",
+          "type": "metamorphic",
+          "description": "Compares base outputs with a transformed-input variant: relation equal | negate | same_sign | same_set | correlated.",
+          "status": "PASS",
+          "message": "relation \"equal\" holds",
+          "observed": "0 of 24 rows violate \"equal\"",
+          "expected": "≤ 0 violations",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "violations",
+              "value": 0
+            },
+            {
+              "name": "pearson",
+              "value": 1
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "count: base vs variant \"records-shuffled\"",
+              "x_label": "base",
+              "y_label": "records-shuffled",
+              "x": [
+                0,
+                291,
+                254,
+                0,
+                219,
+                118,
+                666,
+                1772,
+                237,
+                854,
+                47,
+                71,
+                133,
+                68,
+                389,
+                179,
+                73,
+                68,
+                609,
+                92,
+                0,
+                342,
+                160,
+                1358
+              ],
+              "y": [
+                0,
+                291,
+                254,
+                0,
+                219,
+                118,
+                666,
+                1772,
+                237,
+                854,
+                47,
+                71,
+                133,
+                68,
+                389,
+                179,
+                73,
+                68,
+                609,
+                92,
+                0,
+                342,
+                160,
+                1358
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 8000
+        }
+      ],
+      "digests": {
+        "counts": "978ab7fa7725e3e8",
+        "summary": "6e78c8286dfa94ef"
+      },
+      "rows": {
+        "counts": 24,
+        "summary": 14
+      },
+      "truth_scalars": {
+        "genome_length": 105814,
+        "n_genes": 24,
+        "n_junctions": 85,
+        "n_pairs": 8000,
+        "n_reads": 16000,
+        "n_spliced_reads": 5829,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/invariances",
+      "duration_ns": 182702861
+    },
+    {
+      "name": "annotation-contig-mismatch",
+      "base": "annotation-contig-mismatch",
+      "kind": "mock",
+      "description": "The GTF names chromosome 2 \"2\" while the alignments say \"chr2\". featureCounts matches names with and without the \"chr\" prefix, so counts must still be exact.",
+      "generator": "rnaseq.transcriptome",
+      "params": {
+        "pairs": 5000
+      },
+      "seed": 1,
+      "status": "PASS",
+      "exec": {
+        "command": "featureCounts -p -B -C -s 2 -T 2 -a /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/transformed/1-replace_text/annotation.gtf -o /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/output/counts.txt /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/input/truth_alignments.sam \u0026\u0026 tail -n +3 /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/output/counts.txt | cut -f1,7 \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/output/genecounts.tsv",
+        "exit_code": 0,
+        "duration_ns": 21434529,
+        "max_rss_kb": 59056,
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/output/stdout.txt",
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch/output/stderr.txt",
+        "stderr_tail": "||                                                                            ||\n\\\\============================================================================//\n\n//================================= Running ==================================\\\\\n||                                                                            ||\n|| Load annotation file annotation.gtf ...                                    ||\n||    Features : 106                                                          ||\n||    Meta-features : 24                                                      ||\n||    Chromosomes/contigs : 2                                                 ||\n||                                                                            ||\n|| Process SAM file truth_alignments.sam...                                   ||\n||    Strand specific : reversely stranded                                    ||\n||    Paired-end reads are included.                                          ||\n||    Total alignments : 5000                                                 ||\n||    Successfully assigned alignments : 5000 (100.0%)                        ||\n||    Running time : 0.00 minutes                                             ||\n||                                                                            ||\n|| Write the final count table.                                               ||\n|| Write the read assignment summary.                                         ||\n||                                                                            ||\n|| Summary of counting results can be found in file \"/home/runner/work/bioau  ||\n|| dit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/an  ||\n|| notation-contig-mismatch/output/counts.txt.summary\"                        ||\n||                                                                            ||\n\\\\============================================================================//"
+      },
+      "checks": [
+        {
+          "id": "exit_status",
+          "type": "process",
+          "status": "PASS",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "expected": "exit 0"
+        },
+        {
+          "id": "outputs_present",
+          "type": "process",
+          "status": "PASS",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "expected": "all declared outputs parse"
+        },
+        {
+          "id": "counts-exact",
+          "type": "close_to_truth",
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "status": "PASS",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "plots": [
+            {
+              "kind": "scatter",
+              "title": "count vs truth",
+              "x_label": "truth.true_count",
+              "y_label": "count",
+              "x": [
+                125,
+                160,
+                0,
+                166,
+                66,
+                413,
+                412,
+                1021,
+                18,
+                278,
+                27,
+                0,
+                347,
+                147,
+                910,
+                30,
+                0,
+                60,
+                19,
+                0,
+                12,
+                250,
+                180,
+                359
+              ],
+              "y": [
+                125,
+                160,
+                0,
+                166,
+                66,
+                413,
+                412,
+                1021,
+                18,
+                278,
+                27,
+                0,
+                347,
+                147,
+                910,
+                30,
+                0,
+                60,
+                19,
+                0,
+                12,
+                250,
+                180,
+                359
+              ],
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "ref_line": "identity"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 5000
+        }
+      ],
+      "digests": {
+        "counts": "108425d68c730647",
+        "summary": "053bec63b73f87fc"
+      },
+      "rows": {
+        "counts": 24,
+        "summary": 14
+      },
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 5000,
+        "n_reads": 10000,
+        "n_spliced_reads": 3608,
+        "star_sa_index_nbases": 7
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214217Z-featurecounts-2.0.1/tests/annotation-contig-mismatch",
+      "duration_ns": 90386093
+    }
+  ],
+  "known_issues": [
+    {
+      "ID": "SUBREAD-2.0.2-P-FLAG",
+      "Title": "Subread 2.0.2 changed `-p` from \"count fragments\" to \"input is paired\": pipelines written for ≤ 2.0.1 keep running but report doubled counts for paired-end data",
+      "Checks": [
+        "legacy-p-flag/counts-exact"
+      ],
+      "URL": "",
+      "Versions": [
+        "2.0.3",
+        "2.0.6",
+        "2.1.1"
+      ],
+      "Notes": "A documented interface change (Subread 2.0.2 release notes), not a crash; the same command line gives 20,000 counted pairs with 2.0.1 and 40,000 with 2.1.1. Add --countReadPairs when upgrading."
+    }
+  ],
+  "lineage": {
+    "tool": "featurecounts",
+    "versions": [
+      {
+        "version": "2.0.1",
+        "verdict": "PASS",
+        "time": "2026-12-07T21:42:13.179801086Z",
+        "run_id": "20261207T214217Z-featurecounts-2.0.1",
+        "static_findings": 0,
+        "tests": 6
+      }
+    ],
+    "checks": [
+      {
+        "key": "stranded-pe/exit_status",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "stranded-pe/outputs_present",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "all present"
+        }
+      },
+      {
+        "key": "stranded-pe/deterministic",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "identical"
+        }
+      },
+      {
+        "key": "stranded-pe/every-gene-reported",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 missing, 0 unexpected, 0 duplicated"
+        }
+      },
+      {
+        "key": "stranded-pe/counts-exact",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "stranded-pe/no-pair-double-counted",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 rows violate (0.00%)"
+        }
+      },
+      {
+        "key": "isoforms/exit_status",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "isoforms/outputs_present",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "all present"
+        }
+      },
+      {
+        "key": "isoforms/counts-exact",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "legacy-p-flag/exit_status",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "legacy-p-flag/outputs_present",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "all present"
+        }
+      },
+      {
+        "key": "legacy-p-flag/counts-exact",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "unstranded/exit_status",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "unstranded/outputs_present",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "all present"
+        }
+      },
+      {
+        "key": "unstranded/counts-exact",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 outside tolerance (0.00%)"
+        }
+      },
+      {
+        "key": "invariances/exit_status",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "invariances/outputs_present",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "all present"
+        }
+      },
+      {
+        "key": "invariances/independent-of-record-order",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 rows violate \"equal\""
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/exit_status",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "exit 0"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/outputs_present",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "all present"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/counts-exact",
+        "statuses": {
+          "2.0.1": "PASS"
+        },
+        "observed": {
+          "2.0.1": "0 of 24 outside tolerance (0.00%)"
+        }
+      }
+    ],
+    "findings": null,
+    "metrics": [
+      {
+        "key": "stranded-pe/counted",
+        "values": {
+          "2.0.1": 20000
+        }
+      },
+      {
+        "key": "isoforms/counted",
+        "values": {
+          "2.0.1": 20000
+        }
+      },
+      {
+        "key": "legacy-p-flag/counted",
+        "values": {
+          "2.0.1": 10000
+        }
+      },
+      {
+        "key": "unstranded/counted",
+        "values": {
+          "2.0.1": 15000
+        }
+      },
+      {
+        "key": "invariances/counted",
+        "values": {
+          "2.0.1": 8000
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/counted",
+        "values": {
+          "2.0.1": 5000
+        }
+      }
+    ],
+    "output_changes": null,
+    "events": null
+  },
+  "command_line": "bioaudit run featurecounts htseq-count --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_10b409d5-8ba1-4840-9384-454725d79706"
+}

@@ -1,0 +1,2509 @@
+{
+  "bioaudit_version": "bc4cb8c",
+  "command_line": "bioaudit run featurecounts htseq-count --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_10b409d5-8ba1-4840-9384-454725d79706",
+  "environment": {
+    "detected": "2.0.9",
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/htseq-count/2.0.9",
+    "kind": "conda",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/htseq-count/2.0.9.setup.log",
+    "version": "2.0.9"
+  },
+  "finished": "2026-12-07T21:44:01.427588306Z",
+  "host": "runnervm5g69j",
+  "known_issues": [
+    {
+      "Checks": [
+        "annotation-contig-mismatch/exit_status",
+        "annotation-contig-mismatch/counts-exact"
+      ],
+      "ID": "HTSEQ-CONTIG-SILENT",
+      "Notes": "Reproduced in every audited version (0.11.3 – 2.1.2). featureCounts, by contrast, matches \"chr2\" to \"2\" and counts correctly. Check the __no_feature line of htseq-count's output.",
+      "Title": "When the GTF and the alignments name a chromosome differently (\"2\" vs \"chr2\"), htseq-count exits 0 without a warning; every read on that chromosome is counted as __no_feature and its genes get 0",
+      "URL": "",
+      "Versions": null
+    }
+  ],
+  "lineage": {
+    "checks": [
+      {
+        "key": "stranded-pe/exit_status",
+        "observed": {
+          "0.11.3": "exit 0",
+          "0.13.5": "exit 0",
+          "2.0.2": "exit 0",
+          "2.0.9": "exit 0"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/outputs_present",
+        "observed": {
+          "0.11.3": "all present",
+          "0.13.5": "all present",
+          "2.0.2": "all present",
+          "2.0.9": "all present"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/deterministic",
+        "observed": {
+          "0.11.3": "identical",
+          "0.13.5": "identical",
+          "2.0.2": "identical",
+          "2.0.9": "identical"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/every-gene-reported",
+        "observed": {
+          "0.11.3": "0 missing, 0 unexpected, 0 duplicated",
+          "0.13.5": "0 missing, 0 unexpected, 0 duplicated",
+          "2.0.2": "0 missing, 0 unexpected, 0 duplicated",
+          "2.0.9": "0 missing, 0 unexpected, 0 duplicated"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/counts-exact",
+        "observed": {
+          "0.11.3": "0 of 24 outside tolerance (0.00%)",
+          "0.13.5": "0 of 24 outside tolerance (0.00%)",
+          "2.0.2": "0 of 24 outside tolerance (0.00%)",
+          "2.0.9": "0 of 24 outside tolerance (0.00%)"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/nothing-unassigned",
+        "observed": {
+          "0.11.3": "0 of 5 rows violate (0.00%)",
+          "0.13.5": "0 of 5 rows violate (0.00%)",
+          "2.0.2": "0 of 5 rows violate (0.00%)",
+          "2.0.9": "0 of 5 rows violate (0.00%)"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "isoforms/exit_status",
+        "observed": {
+          "0.11.3": "exit 0",
+          "0.13.5": "exit 0",
+          "2.0.2": "exit 0",
+          "2.0.9": "exit 0"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "isoforms/outputs_present",
+        "observed": {
+          "0.11.3": "all present",
+          "0.13.5": "all present",
+          "2.0.2": "all present",
+          "2.0.9": "all present"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "isoforms/counts-exact",
+        "observed": {
+          "0.11.3": "0 of 24 outside tolerance (0.00%)",
+          "0.13.5": "0 of 24 outside tolerance (0.00%)",
+          "2.0.2": "0 of 24 outside tolerance (0.00%)",
+          "2.0.9": "0 of 24 outside tolerance (0.00%)"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "unstranded/exit_status",
+        "observed": {
+          "0.11.3": "exit 0",
+          "0.13.5": "exit 0",
+          "2.0.2": "exit 0",
+          "2.0.9": "exit 0"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "unstranded/outputs_present",
+        "observed": {
+          "0.11.3": "all present",
+          "0.13.5": "all present",
+          "2.0.2": "all present",
+          "2.0.9": "all present"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "unstranded/counts-exact",
+        "observed": {
+          "0.11.3": "0 of 24 outside tolerance (0.00%)",
+          "0.13.5": "0 of 24 outside tolerance (0.00%)",
+          "2.0.2": "0 of 24 outside tolerance (0.00%)",
+          "2.0.9": "0 of 24 outside tolerance (0.00%)"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/exit_status",
+        "observed": {
+          "0.11.3": "exit 0",
+          "0.13.5": "exit 0",
+          "2.0.2": "exit 0",
+          "2.0.9": "exit 0"
+        },
+        "present_since": "0.11.3",
+        "statuses": {
+          "0.11.3": "XFAIL",
+          "0.13.5": "XFAIL",
+          "2.0.2": "XFAIL",
+          "2.0.9": "XFAIL"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/outputs_present",
+        "observed": {
+          "0.11.3": "all present",
+          "0.13.5": "all present",
+          "2.0.2": "all present",
+          "2.0.9": "all present"
+        },
+        "statuses": {
+          "0.11.3": "PASS",
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/counts-exact",
+        "observed": {
+          "0.11.3": "10 of 24 outside tolerance (41.67%)",
+          "0.13.5": "10 of 24 outside tolerance (41.67%)",
+          "2.0.2": "10 of 24 outside tolerance (41.67%)",
+          "2.0.9": "10 of 24 outside tolerance (41.67%)"
+        },
+        "present_since": "0.11.3",
+        "statuses": {
+          "0.11.3": "XFAIL",
+          "0.13.5": "XFAIL",
+          "2.0.2": "XFAIL",
+          "2.0.9": "XFAIL"
+        }
+      },
+      {
+        "key": "stranded-pe/version_swing:counts.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "stranded-pe/version_swing:special.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "isoforms/version_swing:counts.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "isoforms/version_swing:special.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "unstranded/version_swing:counts.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "unstranded/version_swing:special.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/version_swing:counts.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/version_swing:special.count",
+        "observed": {
+          "0.13.5": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.2": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "2.0.9": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "0.13.5": "PASS",
+          "2.0.2": "PASS",
+          "2.0.9": "PASS"
+        }
+      }
+    ],
+    "events": [
+      "NEW STATIC FINDING in 2.0.2: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (HTSeq/StretchVector.py:128)",
+      "NEW STATIC FINDING in 2.0.2: PY-004 Chained assignment on a DataFrame (no effect under copy-on-write) (HTSeq/StretchVector.py:237)",
+      "PRESENT SINCE OLDEST TESTED VERSION 0.11.3: annotation-contig-mismatch/counts-exact",
+      "PRESENT SINCE OLDEST TESTED VERSION 0.11.3: annotation-contig-mismatch/exit_status"
+    ],
+    "findings": [
+      {
+        "file": "python2/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "169d14a8a1c08224",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 872,
+        "rule": "PY-003",
+        "severity": "medium",
+        "title": "Mutable default argument",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python2/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "85141b9b218b7fcd",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 1112,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python2/HTSeq/scripts/count.py",
+        "first_seen": "0.11.3",
+        "fp": "8c18cb40d11b9f2c",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 103,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.11.3",
+          "0.11.3",
+          "0.11.3",
+          "0.11.3",
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python2/HTSeq/scripts/qa.py",
+        "first_seen": "0.11.3",
+        "fp": "97d93922aa6c3d1f",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 152,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python3/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "84c038865a294b38",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 892,
+        "rule": "PY-003",
+        "severity": "medium",
+        "title": "Mutable default argument",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python3/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "b892a3e6f9bcd065",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 1137,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python3/HTSeq/scripts/count.py",
+        "first_seen": "0.11.3",
+        "fp": "e5d2af0ebbbff9a7",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 103,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.11.3",
+          "0.11.3",
+          "0.11.3",
+          "0.11.3",
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python3/HTSeq/scripts/qa.py",
+        "first_seen": "0.11.3",
+        "fp": "ff93d9f6a24fcc6a",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 151,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python2/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "ce394d1f0adaa020",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 136,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python2/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "7c5ad158b7a218ba",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 1131,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python3/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "d48e350b5065b2a3",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 136,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "python3/HTSeq/__init__.py",
+        "first_seen": "0.11.3",
+        "fp": "9604f3a703c9c2ef",
+        "gone_in": "0.13.5",
+        "last_seen": "0.11.3",
+        "line": 1156,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "0.11.3"
+        ]
+      },
+      {
+        "file": "HTSeq/__init__.py",
+        "first_seen": "0.13.5",
+        "fp": "5696074529b3370d",
+        "last_seen": "2.0.9",
+        "line": 647,
+        "rule": "PY-003",
+        "severity": "medium",
+        "title": "Mutable default argument",
+        "versions": [
+          "0.13.5",
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/__init__.py",
+        "first_seen": "0.13.5",
+        "fp": "ca5e74e9a2c11ce9",
+        "last_seen": "2.0.9",
+        "line": 940,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.13.5",
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count.py",
+        "first_seen": "0.13.5",
+        "fp": "417c5ae20036cedd",
+        "last_seen": "2.0.9",
+        "line": 90,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.13.5",
+          "0.13.5",
+          "0.13.5",
+          "0.13.5",
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count_with_barcodes.py",
+        "first_seen": "0.13.5",
+        "fp": "4ca77645d33a9573",
+        "last_seen": "2.0.9",
+        "line": 113,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.13.5",
+          "0.13.5",
+          "0.13.5",
+          "0.13.5",
+          "2.0.2",
+          "2.0.2",
+          "2.0.2",
+          "2.0.2",
+          "2.0.2",
+          "2.0.9",
+          "2.0.9",
+          "2.0.9",
+          "2.0.9",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/qa.py",
+        "first_seen": "0.13.5",
+        "fp": "2dffe301f912cfd3",
+        "last_seen": "2.0.9",
+        "line": 107,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "0.13.5",
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count.py",
+        "first_seen": "0.13.5",
+        "fp": "2abd7070dceeb0cc",
+        "gone_in": "2.0.2",
+        "last_seen": "0.13.5",
+        "line": 285,
+        "rule": "PY-008",
+        "severity": "low",
+        "title": "Global random state used without a seed",
+        "versions": [
+          "0.13.5"
+        ]
+      },
+      {
+        "file": "HTSeq/__init__.py",
+        "first_seen": "0.13.5",
+        "fp": "ac8419c14d4bfbdb",
+        "last_seen": "2.0.9",
+        "line": 959,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "0.13.5",
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/features.py",
+        "first_seen": "0.13.5",
+        "fp": "e3aba8f9c7caa6ae",
+        "last_seen": "2.0.9",
+        "line": 71,
+        "rule": "GEN-001",
+        "severity": "info",
+        "title": "Coordinate shift between 0-based and 1-based systems",
+        "versions": [
+          "0.13.5",
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/StretchVector.py",
+        "first_seen": "2.0.2",
+        "fp": "4159b66420454f3a",
+        "last_seen": "2.0.9",
+        "line": 128,
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "versions": [
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/StretchVector.py",
+        "first_seen": "2.0.2",
+        "fp": "21f3db231580d2fa",
+        "last_seen": "2.0.9",
+        "line": 237,
+        "rule": "PY-004",
+        "severity": "high",
+        "title": "Chained assignment on a DataFrame (no effect under copy-on-write)",
+        "versions": [
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count_features/count_features_per_file.py",
+        "first_seen": "2.0.2",
+        "fp": "7543447db635c9c3",
+        "last_seen": "2.0.9",
+        "line": 104,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "2.0.2",
+          "2.0.2",
+          "2.0.2",
+          "2.0.9",
+          "2.0.9",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count_features/reads_io_processor.py",
+        "first_seen": "2.0.2",
+        "fp": "8e94a0e80ff49c39",
+        "last_seen": "2.0.9",
+        "line": 113,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count_old.py",
+        "first_seen": "2.0.2",
+        "fp": "21365c97a624b4ac",
+        "last_seen": "2.0.9",
+        "line": 94,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "2.0.2",
+          "2.0.2",
+          "2.0.2",
+          "2.0.2",
+          "2.0.9",
+          "2.0.9",
+          "2.0.9",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "setup.py",
+        "first_seen": "2.0.2",
+        "fp": "3e896090a1a1e0bf",
+        "last_seen": "2.0.9",
+        "line": 25,
+        "rule": "PY-001",
+        "severity": "medium",
+        "title": "Bare except or exception swallowed",
+        "versions": [
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count_features/count_features_per_file.py",
+        "first_seen": "2.0.2",
+        "fp": "21f26ca6a14b9fc8",
+        "last_seen": "2.0.9",
+        "line": 226,
+        "rule": "PY-008",
+        "severity": "low",
+        "title": "Global random state used without a seed",
+        "versions": [
+          "2.0.2",
+          "2.0.9"
+        ]
+      },
+      {
+        "file": "HTSeq/scripts/count_old.py",
+        "first_seen": "2.0.2",
+        "fp": "12765c1b061e948e",
+        "last_seen": "2.0.9",
+        "line": 289,
+        "rule": "PY-008",
+        "severity": "low",
+        "title": "Global random state used without a seed",
+        "versions": [
+          "2.0.2",
+          "2.0.9"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "stranded-pe/counted",
+        "swings": {},
+        "values": {
+          "0.11.3": 20000,
+          "0.13.5": 20000,
+          "2.0.2": 20000,
+          "2.0.9": 20000
+        }
+      },
+      {
+        "key": "stranded-pe/no_feature",
+        "swings": {},
+        "values": {
+          "0.11.3": 0,
+          "0.13.5": 0,
+          "2.0.2": 0,
+          "2.0.9": 0
+        }
+      },
+      {
+        "key": "isoforms/counted",
+        "swings": {},
+        "values": {
+          "0.11.3": 20000,
+          "0.13.5": 20000,
+          "2.0.2": 20000,
+          "2.0.9": 20000
+        }
+      },
+      {
+        "key": "isoforms/no_feature",
+        "swings": {},
+        "values": {
+          "0.11.3": 0,
+          "0.13.5": 0,
+          "2.0.2": 0,
+          "2.0.9": 0
+        }
+      },
+      {
+        "key": "unstranded/counted",
+        "swings": {},
+        "values": {
+          "0.11.3": 15000,
+          "0.13.5": 15000,
+          "2.0.2": 15000,
+          "2.0.9": 15000
+        }
+      },
+      {
+        "key": "unstranded/no_feature",
+        "swings": {},
+        "values": {
+          "0.11.3": 0,
+          "0.13.5": 0,
+          "2.0.2": 0,
+          "2.0.9": 0
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/counted",
+        "swings": {},
+        "values": {
+          "0.11.3": 2686,
+          "0.13.5": 2686,
+          "2.0.2": 2686,
+          "2.0.9": 2686
+        }
+      },
+      {
+        "key": "annotation-contig-mismatch/no_feature",
+        "swings": {},
+        "values": {
+          "0.11.3": 2314,
+          "0.13.5": 2314,
+          "2.0.2": 2314,
+          "2.0.9": 2314
+        }
+      }
+    ],
+    "output_changes": null,
+    "tool": "htseq-count",
+    "versions": [
+      {
+        "run_id": "20261207T214300Z-htseq-count-0.11.3",
+        "static_findings": 20,
+        "tests": 4,
+        "time": "2026-12-07T21:42:48.021229669Z",
+        "verdict": "WARN",
+        "version": "0.11.3"
+      },
+      {
+        "run_id": "20261207T214317Z-htseq-count-0.13.5",
+        "static_findings": 14,
+        "tests": 4,
+        "time": "2026-12-07T21:43:08.730859426Z",
+        "verdict": "WARN",
+        "version": "0.13.5"
+      },
+      {
+        "run_id": "20261207T214334Z-htseq-count-2.0.2",
+        "static_findings": 24,
+        "tests": 4,
+        "time": "2026-12-07T21:43:25.812149888Z",
+        "verdict": "WARN",
+        "version": "2.0.2"
+      },
+      {
+        "run_id": "20261207T214352Z-htseq-count-2.0.9",
+        "static_findings": 24,
+        "tests": 4,
+        "time": "2026-12-07T21:43:43.582756206Z",
+        "verdict": "WARN",
+        "version": "2.0.9"
+      }
+    ]
+  },
+  "platform": "linux/amd64",
+  "repo_commit": "bc4cb8c",
+  "run_id": "20261207T214352Z-htseq-count-2.0.9",
+  "started": "2026-12-07T21:43:43.582756206Z",
+  "static": {
+    "fail_on": "none",
+    "ran": true,
+    "result": {
+      "by_severity": {
+        "high": 2,
+        "info": 2,
+        "low": 2,
+        "medium": 18
+      },
+      "files_scanned": 19,
+      "findings": [
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/StretchVector.py",
+          "fingerprint": "4159b66420454f3a",
+          "fix": "Use df.loc[rows, col] = v.",
+          "line": 128,
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "rule_id": "PY-004",
+          "severity": "high",
+          "snippet": "self.stretches[-1][:] = values",
+          "tags": [
+            "pandas"
+          ],
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/StretchVector.py",
+          "fingerprint": "21f3db231580d2fa",
+          "fix": "Use df.loc[rows, col] = v.",
+          "line": 237,
+          "message": "df[a][b] = v writes to a temporary copy; with pandas copy-on-write (default in pandas 3) it never updates df.",
+          "rule_id": "PY-004",
+          "severity": "high",
+          "snippet": "new_stretches[idx_start][l1:-l2] = values",
+          "tags": [
+            "pandas"
+          ],
+          "title": "Chained assignment on a DataFrame (no effect under copy-on-write)"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/__init__.py",
+          "fingerprint": "5696074529b3370d",
+          "fix": "Default to None and create the object inside the function.",
+          "line": 648,
+          "message": "The default list/dict is shared between calls; state leaks across runs.",
+          "rule_id": "PY-003",
+          "severity": "medium",
+          "snippet": "def fromline(cls, line, nsamples=0, sampleids=[]):",
+          "tags": [
+            "python"
+          ],
+          "title": "Mutable default argument"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/__init__.py",
+          "fingerprint": "ca5e74e9a2c11ce9",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 930,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count.py",
+          "fingerprint": "417c5ae20036cedd",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 514,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_features/count_features_per_file.py",
+          "fingerprint": "7543447db635c9c3",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 119,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_features/count_features_per_file.py",
+          "fingerprint": "7543447db635c9c3",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 127,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_features/count_features_per_file.py",
+          "fingerprint": "7543447db635c9c3",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 185,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_features/reads_io_processor.py",
+          "fingerprint": "8e94a0e80ff49c39",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 125,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_old.py",
+          "fingerprint": "21365c97a624b4ac",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 94,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_old.py",
+          "fingerprint": "21365c97a624b4ac",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 101,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_old.py",
+          "fingerprint": "21365c97a624b4ac",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 300,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_old.py",
+          "fingerprint": "21365c97a624b4ac",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 677,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_with_barcodes.py",
+          "fingerprint": "4ca77645d33a9573",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 166,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_with_barcodes.py",
+          "fingerprint": "4ca77645d33a9573",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 173,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_with_barcodes.py",
+          "fingerprint": "4ca77645d33a9573",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 215,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_with_barcodes.py",
+          "fingerprint": "4ca77645d33a9573",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 374,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_with_barcodes.py",
+          "fingerprint": "4ca77645d33a9573",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 735,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/qa.py",
+          "fingerprint": "2dffe301f912cfd3",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 107,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "setup.py",
+          "fingerprint": "3e896090a1a1e0bf",
+          "fix": "Catch specific exceptions and log them.",
+          "line": 26,
+          "message": "All errors (including bugs) are caught here.",
+          "rationale": "A crash becomes a silently missing or default value.",
+          "rule_id": "PY-001",
+          "severity": "medium",
+          "snippet": "except:",
+          "tags": [
+            "error-handling"
+          ],
+          "title": "Bare except or exception swallowed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_features/count_features_per_file.py",
+          "fingerprint": "21f26ca6a14b9fc8",
+          "line": 241,
+          "message": "Randomness without a seed makes results irreproducible.",
+          "rule_id": "PY-008",
+          "severity": "low",
+          "snippet": "fsi = random.choice(fs)",
+          "tags": [
+            "reproducibility"
+          ],
+          "title": "Global random state used without a seed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/scripts/count_old.py",
+          "fingerprint": "12765c1b061e948e",
+          "line": 289,
+          "message": "Randomness without a seed makes results irreproducible.",
+          "rule_id": "PY-008",
+          "severity": "low",
+          "snippet": "fsi = random.choice(list(fs))",
+          "tags": [
+            "reproducibility"
+          ],
+          "title": "Global random state used without a seed"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/__init__.py",
+          "fingerprint": "ac8419c14d4bfbdb",
+          "line": 949,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "for pa in self.sf.fetch(iv.chrom, iv.start + 1, iv.end):",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "HTSeq/features.py",
+          "fingerprint": "e3aba8f9c7caa6ae",
+          "line": 78,
+          "message": "An explicit +/-1 on a coordinate. Verify the BED (0-based, half-open) vs VCF/SAM/GFF (1-based, closed) convention at this point.",
+          "rationale": "Off-by-one coordinate errors shift every interval and silently change overlaps.",
+          "rule_id": "GEN-001",
+          "severity": "info",
+          "snippet": "self.type, self.iv.start + 1, self.iv.end, score,",
+          "tags": [
+            "coordinates"
+          ],
+          "title": "Coordinate shift between 0-based and 1-based systems"
+        }
+      ],
+      "languages": {
+        "python": 19
+      },
+      "lines_scanned": 7233,
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/htseq-count/release_2.0.9",
+      "rules_applied": 37,
+      "suppressed": 0
+    },
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/htseq-count/20261207T214352Z-htseq-count-2.0.9/static.sarif",
+    "source": "https://github.com/htseq/htseq (release_2.0.9 @ baf645c)",
+    "verdict": "WARN"
+  },
+  "tests": [
+    {
+      "base": "stranded-pe",
+      "baseline_version": "2.0.2",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "identical outputs on rerun",
+          "id": "deterministic",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "status": "PASS",
+          "type": "deterministic"
+        },
+        {
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "expected": "all 24 IDs exactly once",
+          "id": "every-gene-reported",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 24
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "ids_preserved"
+        },
+        {
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "id": "counts-exact",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "plots": [
+            {
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "kind": "scatter",
+              "ref_line": "identity",
+              "title": "count vs truth",
+              "x": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4109,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3646,
+                115,
+                0,
+                178,
+                66,
+                0,
+                77,
+                926,
+                748,
+                1331
+              ],
+              "x_label": "truth.true_count",
+              "y": [
+                537,
+                637,
+                0,
+                614,
+                281,
+                1814,
+                1658,
+                4109,
+                71,
+                1220,
+                83,
+                0,
+                1309,
+                580,
+                3646,
+                115,
+                0,
+                178,
+                66,
+                0,
+                77,
+                926,
+                748,
+                1331
+              ],
+              "y_label": "count"
+            }
+          ],
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "close_to_truth"
+        },
+        {
+          "description": "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end \u003e start`.",
+          "expected": "count == 0",
+          "id": "nothing-unassigned",
+          "message": "assertion holds",
+          "observed": "0 of 5 rows violate (0.00%)",
+          "status": "PASS",
+          "type": "expression"
+        },
+        {
+          "description": "counts.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:counts.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 24
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "special.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:special.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 5
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        }
+      ],
+      "description": "Reverse-stranded paired-end alignments of 24 multi-exon genes; every pair must be counted once, on its gene.",
+      "digests": {
+        "counts": "388bf2bf84f244c6",
+        "special": "e79247300acf5d13"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe",
+      "duration_ns": 3213380485,
+      "exec": {
+        "command": "htseq-count -f sam -r pos -s reverse /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/input/truth_alignments.sam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/input/annotation.gtf \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/htseq.txt \u0026\u0026 grep -v '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/htseq.txt \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/genecounts.tsv \u0026\u0026 grep '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/htseq.txt | sed 's/^__//' \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/special.tsv",
+        "duration_ns": 1493355298,
+        "exit_code": 0,
+        "max_rss_kb": 60940,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/stderr.txt",
+        "stderr_tail": "154 GFF lines processed.\n20000 alignment record pairs processed.",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/stranded-pe/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 20000
+        },
+        {
+          "name": "no_feature",
+          "value": 0
+        }
+      ],
+      "name": "stranded-pe",
+      "params": {
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "rows": {
+        "counts": 24,
+        "special": 5
+      },
+      "seed": 1,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14437,
+        "star_sa_index_nbases": 7
+      }
+    },
+    {
+      "base": "isoforms",
+      "baseline_version": "2.0.2",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "id": "counts-exact",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "plots": [
+            {
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "kind": "scatter",
+              "ref_line": "identity",
+              "title": "count vs truth",
+              "x": [
+                800,
+                752,
+                316,
+                394,
+                575,
+                739,
+                682,
+                272,
+                381,
+                73,
+                958,
+                237,
+                911,
+                166,
+                0,
+                822,
+                414,
+                334,
+                43,
+                205,
+                9662,
+                234,
+                216,
+                814
+              ],
+              "x_label": "truth.true_count",
+              "y": [
+                800,
+                752,
+                316,
+                394,
+                575,
+                739,
+                682,
+                272,
+                381,
+                73,
+                958,
+                237,
+                911,
+                166,
+                0,
+                822,
+                414,
+                334,
+                43,
+                205,
+                9662,
+                234,
+                216,
+                814
+              ],
+              "y_label": "count"
+            }
+          ],
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "close_to_truth"
+        },
+        {
+          "description": "counts.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:counts.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 24
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "special.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:special.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 5
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        }
+      ],
+      "description": "Half the genes carry an exon-skipping second isoform; gene counts must still equal fragments per gene.",
+      "digests": {
+        "counts": "8e2a94d2a5efa305",
+        "special": "e79247300acf5d13"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms",
+      "duration_ns": 1668051377,
+      "exec": {
+        "command": "htseq-count -f sam -r pos -s reverse /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/input/truth_alignments.sam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/input/annotation.gtf \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/htseq.txt \u0026\u0026 grep -v '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/htseq.txt \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/genecounts.tsv \u0026\u0026 grep '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/htseq.txt | sed 's/^__//' \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/special.tsv",
+        "duration_ns": 1406468800,
+        "exit_code": 0,
+        "max_rss_kb": 63620,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/stderr.txt",
+        "stderr_tail": "179 GFF lines processed.\n20000 alignment record pairs processed.",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/isoforms/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 20000
+        },
+        {
+          "name": "no_feature",
+          "value": 0
+        }
+      ],
+      "name": "isoforms",
+      "params": {
+        "isoform_fraction": 0.5,
+        "pairs": 20000,
+        "strandedness": "reverse"
+      },
+      "rows": {
+        "counts": 24,
+        "special": 5
+      },
+      "seed": 2,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 114294,
+        "n_genes": 24,
+        "n_junctions": 88,
+        "n_pairs": 20000,
+        "n_reads": 40000,
+        "n_spliced_reads": 14610,
+        "star_sa_index_nbases": 7
+      }
+    },
+    {
+      "base": "unstranded",
+      "baseline_version": "2.0.2",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "id": "counts-exact",
+          "message": "estimates agree with truth",
+          "observed": "0 of 24 outside tolerance (0.00%)",
+          "plots": [
+            {
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "kind": "scatter",
+              "ref_line": "identity",
+              "title": "count vs truth",
+              "x": [
+                0,
+                32,
+                506,
+                226,
+                1647,
+                229,
+                141,
+                525,
+                991,
+                909,
+                42,
+                154,
+                91,
+                199,
+                4212,
+                251,
+                530,
+                159,
+                92,
+                974,
+                0,
+                408,
+                1015,
+                1667
+              ],
+              "x_label": "truth.true_count",
+              "y": [
+                0,
+                32,
+                506,
+                226,
+                1647,
+                229,
+                141,
+                525,
+                991,
+                909,
+                42,
+                154,
+                91,
+                199,
+                4212,
+                251,
+                530,
+                159,
+                92,
+                974,
+                0,
+                408,
+                1015,
+                1667
+              ],
+              "y_label": "count"
+            }
+          ],
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 0
+            },
+            {
+              "name": "mae",
+              "value": 0
+            },
+            {
+              "name": "bias",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "close_to_truth"
+        },
+        {
+          "description": "counts.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:counts.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 24
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "special.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:special.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 5
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        }
+      ],
+      "digests": {
+        "counts": "6cfdca4e97b5ae0f",
+        "special": "e79247300acf5d13"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded",
+      "duration_ns": 1264848238,
+      "exec": {
+        "command": "htseq-count -f sam -r pos -s no /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/input/truth_alignments.sam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/input/annotation.gtf \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/htseq.txt \u0026\u0026 grep -v '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/htseq.txt \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/genecounts.tsv \u0026\u0026 grep '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/htseq.txt | sed 's/^__//' \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/special.tsv",
+        "duration_ns": 1065078804,
+        "exit_code": 0,
+        "max_rss_kb": 67216,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/stderr.txt",
+        "stderr_tail": "143 GFF lines processed.\n15000 alignment record pairs processed.",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/unstranded/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 15000
+        },
+        {
+          "name": "no_feature",
+          "value": 0
+        }
+      ],
+      "name": "unstranded",
+      "params": {
+        "pairs": 15000,
+        "strandedness": "unstranded"
+      },
+      "rows": {
+        "counts": 24,
+        "special": 5
+      },
+      "seed": 3,
+      "status": "PASS",
+      "truth_scalars": {
+        "genome_length": 90828,
+        "n_genes": 24,
+        "n_junctions": 71,
+        "n_pairs": 15000,
+        "n_reads": 30000,
+        "n_spliced_reads": 10601,
+        "star_sa_index_nbases": 7
+      }
+    },
+    {
+      "base": "annotation-contig-mismatch",
+      "baseline_version": "2.0.2",
+      "checks": [
+        {
+          "expected": "non-zero exit (input is invalid)",
+          "id": "exit_status",
+          "known_issue": "HTSEQ-CONTIG-SILENT: When the GTF and the alignments name a chromosome differently (\"2\" vs \"chr2\"), htseq-count exits 0 without a warning; every read on that chromosome is counted as __no_feature and its genes get 0",
+          "message": "tool silently accepted invalid input (exit 0)",
+          "observed": "exit 0",
+          "status": "XFAIL",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "description": "Estimates are within an absolute/relative tolerance of truth for most rows.",
+          "expected": "|est-truth| ≤ 0 + 0·|truth| for ≥ 100.00% of rows",
+          "id": "counts-exact",
+          "known_issue": "HTSEQ-CONTIG-SILENT: When the GTF and the alignments name a chromosome differently (\"2\" vs \"chr2\"), htseq-count exits 0 without a warning; every read on that chromosome is counted as __no_feature and its genes get 0",
+          "message": "10 estimates disagree with truth",
+          "observed": "10 of 24 outside tolerance (41.67%)",
+          "offender_total": 10,
+          "offenders": [
+            {
+              "detail": "count = 0, truth = 347",
+              "key": "GENE0013"
+            },
+            {
+              "detail": "count = 0, truth = 147",
+              "key": "GENE0014"
+            },
+            {
+              "detail": "count = 0, truth = 910",
+              "key": "GENE0015"
+            },
+            {
+              "detail": "count = 0, truth = 30",
+              "key": "GENE0016"
+            },
+            {
+              "detail": "count = 0, truth = 60",
+              "key": "GENE0018"
+            },
+            {
+              "detail": "count = 0, truth = 19",
+              "key": "GENE0019"
+            },
+            {
+              "detail": "count = 0, truth = 12",
+              "key": "GENE0021"
+            },
+            {
+              "detail": "count = 0, truth = 250",
+              "key": "GENE0022"
+            },
+            {
+              "detail": "count = 0, truth = 180",
+              "key": "GENE0023"
+            },
+            {
+              "detail": "count = 0, truth = 359",
+              "key": "GENE0024"
+            }
+          ],
+          "plots": [
+            {
+              "highlight": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                true
+              ],
+              "kind": "scatter",
+              "ref_line": "identity",
+              "title": "count vs truth",
+              "x": [
+                125,
+                160,
+                0,
+                166,
+                66,
+                413,
+                412,
+                1021,
+                18,
+                278,
+                27,
+                0,
+                347,
+                147,
+                910,
+                30,
+                0,
+                60,
+                19,
+                0,
+                12,
+                250,
+                180,
+                359
+              ],
+              "x_label": "truth.true_count",
+              "y": [
+                125,
+                160,
+                0,
+                166,
+                66,
+                413,
+                412,
+                1021,
+                18,
+                278,
+                27,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "y_label": "count"
+            }
+          ],
+          "stats": [
+            {
+              "name": "rows",
+              "value": 24
+            },
+            {
+              "name": "rmse",
+              "value": 223.50466065237507
+            },
+            {
+              "name": "mae",
+              "value": 96.41666666666667
+            },
+            {
+              "name": "bias",
+              "value": -96.41666666666667
+            }
+          ],
+          "status": "XFAIL",
+          "type": "close_to_truth"
+        },
+        {
+          "description": "counts.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:counts.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 24
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "special.count: 2.0.9 vs baseline 2.0.2",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:special.count",
+          "message": "identical to 2.0.2",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman 1.0000, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 5
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": 1
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        }
+      ],
+      "description": "The GTF names chromosome 2 \"2\" while the alignments say \"chr2\"; half the genes silently get zero counts unless the tool fails.",
+      "digests": {
+        "counts": "6387f3a777c562a9",
+        "special": "7c926e63ad07a091"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch",
+      "duration_ns": 482159571,
+      "exec": {
+        "command": "htseq-count -f sam -r pos -s reverse /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/input/truth_alignments.sam /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/transformed/1-replace_text/annotation.gtf \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/htseq.txt \u0026\u0026 grep -v '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/htseq.txt \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/genecounts.tsv \u0026\u0026 grep '^__' /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/htseq.txt | sed 's/^__//' \u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/special.tsv",
+        "duration_ns": 413949638,
+        "exit_code": 0,
+        "max_rss_kb": 67216,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/stderr.txt",
+        "stderr_tail": "154 GFF lines processed.\n5000 alignment record pairs processed.",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214352Z-htseq-count-2.0.9/tests/annotation-contig-mismatch/output/stdout.txt"
+      },
+      "generator": "rnaseq.transcriptome",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "counted",
+          "value": 2686
+        },
+        {
+          "name": "no_feature",
+          "value": 2314
+        }
+      ],
+      "name": "annotation-contig-mismatch",
+      "params": {
+        "pairs": 5000
+      },
+      "rows": {
+        "counts": 24,
+        "special": 5
+      },
+      "seed": 1,
+      "status": "XFAIL",
+      "truth_scalars": {
+        "genome_length": 105676,
+        "n_genes": 24,
+        "n_junctions": 82,
+        "n_pairs": 5000,
+        "n_reads": 10000,
+        "n_spliced_reads": 3608,
+        "star_sa_index_nbases": 7
+      }
+    }
+  ],
+  "tool": {
+    "command": "htseq-count -f sam -r pos -s {{pick (param \"strandedness\" \"reverse\") \"reverse=reverse\" \"forward=yes\" \"unstranded=no\"}} {{.In.alignments}} {{.In.annotation}} \u003e {{.OutDir}}/htseq.txt \u0026\u0026 grep -v '^__' {{.OutDir}}/htseq.txt \u003e {{.Out.counts}} \u0026\u0026 grep '^__' {{.OutDir}}/htseq.txt | sed 's/^__//' \u003e {{.Out.special}}",
+    "description": "Union-mode, strand-specific gene-level counting of paired-end RNA-seq alignments with htseq-count.",
+    "homepage": "https://github.com/htseq/htseq",
+    "language": "python",
+    "name": "htseq-count",
+    "tags": [
+      "rna-seq",
+      "quantification",
+      "counting"
+    ],
+    "title": "htseq-count (HTSeq) gene counting"
+  },
+  "verdict": "WARN",
+  "verdict_note": "24 static finding(s); 4 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced",
+  "version": "2.0.9"
+}

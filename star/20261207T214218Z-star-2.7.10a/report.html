@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bioaudit · star 2.7.10a · WARN</title>
+<style>
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+:root {
+  --ink: #1d2330; --muted: #5d6675; --line: #dde1e7; --soft: #f5f7fa;
+  --pass: #1f8a4c; --warn: #b7791f; --fail: #c53030; --error: #7b2cbf; --skip: #718096; --xfail: #9c4221; --xpass: #2b6cb0;
+}
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; padding: 22px 28px; max-width: 1100px; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.2px; }
+h2 { font-size: 13.5pt; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 0; }
+p { margin: 4px 0 8px; }
+code, .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt; }
+a { color: #2b6cb0; text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 8.8pt; }
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.brand { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 4px; }
+.verdict { text-align: right; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; color: #fff; letter-spacing: 0.3px; white-space: nowrap; }
+.badge.big { font-size: 15pt; padding: 5px 14px; border-radius: 5px; }
+.pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
+.error { background: var(--error); } .skip { background: var(--skip); } .xfail { background: var(--xfail); } .xpass { background: var(--xpass); }
+.sev-critical, .sev-high { background: var(--fail); } .sev-medium { background: var(--warn); } .sev-low { background: #4a7bb7; } .sev-info { background: var(--skip); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--soft); }
+.card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.card .v { font-size: 17pt; font-weight: 650; }
+.card .d { font-size: 8.5pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.9pt; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.4px; }
+td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+tr { break-inside: avoid; }
+.keyfind li { margin: 3px 0; }
+.test { border: 1px solid var(--line); border-radius: 7px; margin: 12px 0; break-inside: auto; }
+.test > .hd { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; break-after: avoid; }
+.test > .bd { padding: 8px 12px; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; font-size: 8.8pt; margin-bottom: 6px; }
+.meta div:nth-child(odd) { color: var(--muted); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.plotbox { break-inside: avoid; border: 1px solid var(--line); border-radius: 5px; padding: 4px; }
+.plotbox .cap { font-size: 8pt; color: var(--muted); padding: 0 4px; }
+svg.plot { width: 100%; height: auto; display: block; }
+svg .pt { font-size: 11px; font-weight: 600; fill: #1d2330; }
+svg .tk { font-size: 9px; fill: #5d6675; }
+svg .al { font-size: 10px; fill: #3c4452; }
+svg .grid { stroke: #eceff3; stroke-width: 1; }
+svg .box { fill: none; stroke: #c9ced6; }
+svg .ref { stroke: #8a8f98; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.offenders { margin: 2px 0 0 0; padding-left: 16px; font-size: 8.4pt; color: #3c4452; }
+.cell { width: 18px; height: 14px; border-radius: 2px; display: inline-block; }
+.lin td.c { text-align: center; }
+.callout { border-left: 4px solid var(--fail); background: #fff5f5; padding: 8px 12px; margin: 10px 0; border-radius: 0 5px 5px 0; }
+.callout.ok { border-color: var(--pass); background: #f0fff4; }
+.callout.info { border-color: #2b6cb0; background: #ebf4ff; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; border-radius: 4px; font-size: 8pt; max-height: 220px; overflow: hidden; }
+.pagebreak { break-before: page; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 8pt; color: var(--muted); }
+@media print { body { padding: 0; } .test { break-inside: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand">bioaudit · tool reliability report</div>
+    <h1>STAR aligner &#43; GeneCounts <span class="muted">v2.7.10a</span></h1>
+    <p class="muted small">Spliced alignment of paired-end RNA-seq reads with STAR, including splice junction discovery and per-gene read counting.</p>
+    <div class="small muted">Run <code>20261207T214218Z-star-2.7.10a</code> · 2026-12-07 21:42 UTC · 6s · bioaudit bc4cb8c · repo bc4cb8c</div>
+  </div>
+  <div class="verdict">
+    <span class="badge big warn">WARN</span>
+    <div class="small muted" style="margin-top:6px;max-width:260px">18 static finding(s); 6 test(s): 0 failing, 0 warning, 0 error check(s); 2 known-issue failure(s) reproduced</div>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">Dynamic tests</div><div class="v">6</div>
+    <div class="d">5 pass · 0 warn · 0 fail · 1 known</div></div>
+  <div class="card"><div class="k">Checks</div><div class="v">41</div>
+    <div class="d">35 pass · 0 warn · 0 fail · 2 xfail</div></div>
+  <div class="card"><div class="k">Static findings</div>
+    <div class="v">18</div><div class="d">10 medium · 7 low · 1 info</div>
+    </div>
+  <div class="card"><div class="k">Version lineage</div>
+    <div class="v">5</div><div class="d">versions on record · 2 event(s)</div>
+    </div>
+</div>
+
+
+
+<h2>Key findings</h2>
+
+<ul class="keyfind">
+<li><span class="badge xfail">XFAIL</span> <b>annotation-contig-mismatch › exit_status</b> — tool silently accepted invalid input (exit 0)</li>
+<li><span class="badge xfail">XFAIL</span> <b>annotation-contig-mismatch › every-gene-counted</b> — output IDs differ from input IDs</li>
+</ul>
+
+
+<div class="callout info"><b>Known issues tracked for this tool</b> (matching failures are reported as XFAIL; if they stop reproducing they become XPASS):
+<ul><li><b>STAR-GTF-CONTIG-SILENT</b> — genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab</li></ul></div>
+
+
+<h2>1. Static analysis</h2>
+
+<div class="meta">
+  <div>Source</div><div class="mono">https://github.com/alexdobin/STAR (2.7.10a @ 7f0f3f1)</div>
+  <div>Scanned</div><div>244 files, 27833 lines, 36 rules (c: 86 cpp: 158 )</div>
+  
+  <div>Verdict</div><div><span class="badge warn">WARN</span> <span class="muted small">(fails at severity ≥ none)</span></div>
+</div>
+
+<table>
+<tr><th style="width:62px">Severity</th><th style="width:86px">Rule</th><th>Location</th><th>Finding</th></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">source/BAMfunctions.cpp:33</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int32_t block_len; //, ret, i;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/Parameters.cpp:991</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(genomeNumToNT,&#34;ACGTN&#34;);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-001</td>
+<td class="mono">source/Parameters.h:167</td>
+<td><b>Genomic coordinate stored in a 32-bit int</b><br><span class="small">Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).</span><br><code>int outSAMtlen;</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlignChunk_processChunks.cpp:85</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>chunkInSizeBytesTotal[imate1] &#43;= sprintf(chunkIn[imate1] &#43; chunkInSizeBytesTotal[imate1], &#34;@%llu&#34;, P.iReadAll);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlignChunk_processChunks.cpp:87</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>chunkInSizeBytesTotal[imate1] &#43;= sprintf(chunkIn[imate1] &#43; chunkInSizeBytesTotal[imate1], &#34;@%s&#34;, str1.c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlignChunk_processChunks.cpp:91</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>chunkInSizeBytesTotal[imate1] &#43;= sprintf(chunkIn[imate1] &#43; chunkInSizeBytesTotal[imate1], &#34; %llu %c %i&#34;, P.iReadAll, passFilterIllumina, P.readFilesIndex);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlignChunk_processChunks.cpp:106</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>chunkInSizeBytesTotal[imate1] &#43;= sprintf(chunkIn[imate1] &#43; chunkInSizeBytesTotal[imate1], &#34;%s\n%s\n&#43;\n%s\n&#34;, attrs.c_str(), seq1.c_str(), qual1.c_str());</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlignChunk_processChunks.cpp:164</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>chunkInSizeBytesTotal[imate] &#43;= sprintf(chunkIn[imate] &#43; chunkInSizeBytesTotal[imate], &#34;&gt;%llu&#34;, P.iReadAll);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlignChunk_processChunks.cpp:172</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>chunkInSizeBytesTotal[imate] &#43;= sprintf(chunkIn[imate] &#43; chunkInSizeBytesTotal[imate], &#34; %llu %c %i \n&#34;, P.iReadAll, &#39;N&#39;, P.readFilesIndex);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-medium">medium</span></td>
+<td class="mono">C-003</td>
+<td class="mono">source/ReadAlign_alignBAM.cpp:561</td>
+<td><b>Unbounded string copy</b><br><span class="small">No bounds check; long read names or headers overflow the buffer.</span><br><code>strcpy(outBAMarray[imate]&#43;recSize,readName&#43;1);</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-004</td>
+<td class="mono">source/ClipCR4.cpp:93</td>
+<td><b>Floating-point value truncated into an integer coordinate</b><br><span class="small">Casting truncates toward zero; off-by-one positions for negative or fractional values.</span><br><code>if (score*10 &gt;= (int)ib*7) {//score&gt;=0.7*clipL</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">source/Genome_transformGenome.cpp:74</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>int32 gt=atoi(&amp;sample.at(ih*2)); //process genotype info in the form of 0|1, i.e. 0th char and 2nd char</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">source/SoloFeature_collapseUMIall_multiMappers.cpp:372</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if (norm1==0.0)</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">NUM-007</td>
+<td class="mono">source/SoloFeature_collapseUMIall_multiMappers.cpp:404</td>
+<td><b>Exact equality test on floating-point values</b><br><span class="small">Floating-point results rarely compare exactly equal.</span><br><code>if (norm1==0.0) {//this UMI has no genes with unique mappers - distribute it uniformly</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">source/Variation.cpp:54</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>} else if (altV.at( atoi(&amp;sample.at(0)) ).at(0)==ref.at(0) &amp;&amp; altV.at( atoi(&amp;sample.at(2)) ).at(0)==ref.at(0)) {</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">source/Variation.cpp:60</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>nt1[1]=convertNt01234( altV.at( atoi(&amp;sample.at(0)) ).at(0) );</code>
+</td></tr>
+
+<tr><td><span class="badge sev-low">low</span></td>
+<td class="mono">C-002</td>
+<td class="mono">source/Variation.cpp:61</td>
+<td><b>Unchecked string to number conversion</b><br><span class="small">atoi() returns 0 on malformed input, which is indistinguishable from a real 0.</span><br><code>nt1[2]=convertNt01234( altV.at( atoi(&amp;sample.at(2)) ).at(0) );</code>
+</td></tr>
+
+<tr><td><span class="badge sev-info">info</span></td>
+<td class="mono">GEN-003</td>
+<td class="mono">source/ReadAlign_alignBAM.cpp:575</td>
+<td><b>Hard-coded Phred quality offset</b><br><span class="small">Quality encoding is assumed (Phred&#43;33/&#43;64); old Illumina data uses &#43;64.</span><br><code>outBAMarray[imate][recSize&#43;ii]=qualOut[ii]-33;</code>
+</td></tr>
+
+</table>
+
+
+
+
+<h2>2. Dynamic analysis</h2>
+<div class="meta">
+  <div>Environment</div><div>setup · <code>/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/star/2.7.10a</code></div>
+  
+  <div>Command</div><div class="mono">{{.EnvDir}}/bin/STAR --runThreadN 2 --genomeDir {{.In.genome_index}} --readFilesIn {{.In.reads_1}} {{.In.reads_2}} {{if hasSuffix .In.reads_1 &#34;.gz&#34;}}--readFilesCommand zcat{{end}} --outFileNamePrefix {{.OutDir}}/ --outSAMtype SAM --quantMode GeneCounts --outSAMattributes NH HI AS nM</div>
+</div>
+
+
+<div class="test">
+  <div class="hd"><h3>stranded-pe <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Reverse-stranded (dUTP) paired-end library, 24 multi-exon genes on both strands with known expression. Counts, junctions and read placement are compared with the simulation truth.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>rnaseq.transcriptome</code></div>
+      <div>Parameters</div><div class="mono">pairs=20000, strandedness=reverse</div>
+      <div>Execution</div><div>exit 0 · 410ms · peak 337 MB</div>
+      <div>Compared with</div><div>version 2.7.9a (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">unique_pct=99.96  splices=13685  counted_pairs_reverse=19992  no_feature_reverse=0  n_junctions=68  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">4 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">deterministic</td>
+        <td>identical<br><span class="small muted">outputs identical on rerun</span>
+          </td>
+        <td class="small">identical outputs on rerun</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">all-pairs-read</td>
+        <td>input_pairs = 20000<br><span class="small muted">value matches</span>
+          </td>
+        <td class="small">20000</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">unique-mapping-rate</td>
+        <td>unique_pct = 99.96<br><span class="small muted">value within bounds</span>
+          </td>
+        <td class="small">[95, Inf]</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">every-gene-counted</td>
+        <td>0 missing, 0 unexpected, 0 duplicated<br><span class="small muted">IDs preserved</span>
+          </td>
+        <td class="small">all 24 IDs exactly once</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">gene-counts-vs-truth</td>
+        <td>0 of 24 outside tolerance (0.00%)<br><span class="small muted">estimates agree with truth</span>
+          </td>
+        <td class="small">|est-truth| ≤ 10 &#43; 0.01·|truth| for ≥ 100.00% of rows</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">correlation:reverse</td>
+        <td>pearson r = 1.0000 (n=24)<br><span class="small muted">correlation acceptable</span>
+          </td>
+        <td class="small">≥ 0.999</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">strand-specificity</td>
+        <td>0 of 24 rows violate (0.00%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">forward &lt;= 0.01 * reverse &#43; 2</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">splice-junctions</td>
+        <td>precision 100.00% (CI 94.65%–100.00%), recall 100.00% (CI 94.65%–100.00%), F1 1.000; TP 68 FP 0 FN 0<br><span class="small muted">reported set matches truth</span>
+          </td>
+        <td class="small">precision ≥ 95.00%, recall ≥ 95.00%</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">read-placement</td>
+        <td>434 of 40000 rows violate (1.08%)<br><span class="small muted">assertion holds</span>
+          </td>
+        <td class="small">RNAME == truth.chrom and POS == truth.pos for ≥ 97.00% of rows</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.unstranded</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.reverse</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:junctions.unique_reads</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge skip">SKIP</span></td>
+        <td class="mono">version_swing:log</td>
+        <td><br><span class="small muted">output &#34;log&#34; has no key column; set `key:` to compare versions row by row</span>
+          </td>
+        <td class="small"></td></tr>
+      
+    </table>
+    <div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="reverse vs truth"><text x="58" y="16" class="pt">reverse vs truth</text><line x1="74.6" y1="258.0" x2="74.6" y2="26.0" class="grid"/><text x="74.6" y="272.0" class="tk" text-anchor="middle">0</text><line x1="175.5" y1="258.0" x2="175.5" y2="26.0" class="grid"/><text x="175.5" y="272.0" class="tk" text-anchor="middle">1000</text><line x1="276.5" y1="258.0" x2="276.5" y2="26.0" class="grid"/><text x="276.5" y="272.0" class="tk" text-anchor="middle">2000</text><line x1="377.5" y1="258.0" x2="377.5" y2="26.0" class="grid"/><text x="377.5" y="272.0" class="tk" text-anchor="middle">3000</text><line x1="478.4" y1="258.0" x2="478.4" y2="26.0" class="grid"/><text x="478.4" y="272.0" class="tk" text-anchor="middle">4000</text><line x1="58.0" y1="249.4" x2="506.0" y2="249.4" class="grid"/><text x="53.0" y="252.4" class="tk" text-anchor="end">0</text><line x1="58.0" y1="197.1" x2="506.0" y2="197.1" class="grid"/><text x="53.0" y="200.1" class="tk" text-anchor="end">1000</text><line x1="58.0" y1="144.8" x2="506.0" y2="144.8" class="grid"/><text x="53.0" y="147.8" class="tk" text-anchor="end">2000</text><line x1="58.0" y1="92.6" x2="506.0" y2="92.6" class="grid"/><text x="53.0" y="95.6" class="tk" text-anchor="end">3000</text><line x1="58.0" y1="40.3" x2="506.0" y2="40.3" class="grid"/><text x="53.0" y="43.3" class="tk" text-anchor="end">4000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">truth.true_count</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">reverse</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="128.8" cy="221.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="138.9" cy="216.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="136.6" cy="217.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="103.0" cy="234.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="257.7" cy="154.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="242.0" cy="162.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="81.8" cy="245.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="197.8" cy="185.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="83.0" cy="245.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="206.7" cy="181.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="133.1" cy="219.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="442.7" cy="59.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.2" cy="243.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="92.6" cy="240.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="81.3" cy="246.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="82.4" cy="245.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="168.1" cy="201.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="150.1" cy="210.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="209.0" cy="179.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> gene-counts-vs-truth</div></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="reverse vs truth.true_count"><text x="58" y="16" class="pt">reverse vs truth.true_count</text><line x1="74.6" y1="258.0" x2="74.6" y2="26.0" class="grid"/><text x="74.6" y="272.0" class="tk" text-anchor="middle">0</text><line x1="175.5" y1="258.0" x2="175.5" y2="26.0" class="grid"/><text x="175.5" y="272.0" class="tk" text-anchor="middle">1000</text><line x1="276.5" y1="258.0" x2="276.5" y2="26.0" class="grid"/><text x="276.5" y="272.0" class="tk" text-anchor="middle">2000</text><line x1="377.5" y1="258.0" x2="377.5" y2="26.0" class="grid"/><text x="377.5" y="272.0" class="tk" text-anchor="middle">3000</text><line x1="478.4" y1="258.0" x2="478.4" y2="26.0" class="grid"/><text x="478.4" y="272.0" class="tk" text-anchor="middle">4000</text><line x1="58.0" y1="249.4" x2="506.0" y2="249.4" class="grid"/><text x="53.0" y="252.4" class="tk" text-anchor="end">0</text><line x1="58.0" y1="197.1" x2="506.0" y2="197.1" class="grid"/><text x="53.0" y="200.1" class="tk" text-anchor="end">1000</text><line x1="58.0" y1="144.8" x2="506.0" y2="144.8" class="grid"/><text x="53.0" y="147.8" class="tk" text-anchor="end">2000</text><line x1="58.0" y1="92.6" x2="506.0" y2="92.6" class="grid"/><text x="53.0" y="95.6" class="tk" text-anchor="end">3000</text><line x1="58.0" y1="40.3" x2="506.0" y2="40.3" class="grid"/><text x="53.0" y="43.3" class="tk" text-anchor="end">4000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">truth.true_count</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">reverse</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="128.8" cy="221.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="138.9" cy="216.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="136.6" cy="217.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="103.0" cy="234.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="257.7" cy="154.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="242.0" cy="162.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="81.8" cy="245.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="197.8" cy="185.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="83.0" cy="245.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="206.7" cy="181.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="133.1" cy="219.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="442.7" cy="59.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.2" cy="243.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="92.6" cy="240.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="81.3" cy="246.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="82.4" cy="245.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="168.1" cy="201.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="150.1" cy="210.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="209.0" cy="179.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> correlation:reverse</div></div></div>
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>unstranded-pe <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    
+    <div class="meta">
+      <div>Mock data</div><div><code>rnaseq.transcriptome</code></div>
+      <div>Parameters</div><div class="mono">pairs=15000, strandedness=unstranded</div>
+      <div>Execution</div><div>exit 0 · 350ms · peak 335 MB</div>
+      <div>Compared with</div><div>version 2.7.9a (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">unique_pct=99.99  splices=10451  counted_pairs_reverse=7363  no_feature_reverse=7635  n_junctions=79  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">4 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">gene-counts-vs-truth</td>
+        <td>0 of 24 outside tolerance (0.00%)<br><span class="small muted">estimates agree with truth</span>
+          </td>
+        <td class="small">|est-truth| ≤ 10 &#43; 0.01·|truth| for ≥ 100.00% of rows</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.unstranded</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.reverse</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:junctions.unique_reads</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge skip">SKIP</span></td>
+        <td class="mono">version_swing:log</td>
+        <td><br><span class="small muted">output &#34;log&#34; has no key column; set `key:` to compare versions row by row</span>
+          </td>
+        <td class="small"></td></tr>
+      
+    </table>
+    <div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="unstranded vs truth"><text x="58" y="16" class="pt">unstranded vs truth</text><line x1="74.6" y1="258.0" x2="74.6" y2="26.0" class="grid"/><text x="74.6" y="272.0" class="tk" text-anchor="middle">0</text><line x1="194.0" y1="258.0" x2="194.0" y2="26.0" class="grid"/><text x="194.0" y="272.0" class="tk" text-anchor="middle">2000</text><line x1="313.3" y1="258.0" x2="313.3" y2="26.0" class="grid"/><text x="313.3" y="272.0" class="tk" text-anchor="middle">4000</text><line x1="432.7" y1="258.0" x2="432.7" y2="26.0" class="grid"/><text x="432.7" y="272.0" class="tk" text-anchor="middle">6000</text><line x1="58.0" y1="249.4" x2="506.0" y2="249.4" class="grid"/><text x="53.0" y="252.4" class="tk" text-anchor="end">0</text><line x1="58.0" y1="187.6" x2="506.0" y2="187.6" class="grid"/><text x="53.0" y="190.6" class="tk" text-anchor="end">2000</text><line x1="58.0" y1="125.8" x2="506.0" y2="125.8" class="grid"/><text x="53.0" y="128.8" class="tk" text-anchor="end">4000</text><line x1="58.0" y1="64.0" x2="506.0" y2="64.0" class="grid"/><text x="53.0" y="67.0" class="tk" text-anchor="end">6000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">truth.true_count</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">unstranded</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="109.7" cy="231.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="112.1" cy="230.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="89.0" cy="242.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="91.7" cy="240.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="104.1" cy="234.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="107.2" cy="232.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="112.0" cy="230.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.2" cy="243.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="89.8" cy="241.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="77.9" cy="247.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.2" cy="222.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="85.3" cy="243.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="115.8" cy="228.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="81.3" cy="245.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="111.0" cy="230.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="92.5" cy="240.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="90.2" cy="241.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="76.6" cy="248.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="83.2" cy="245.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="84.9" cy="244.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="83.9" cy="244.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="110.9" cy="230.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> gene-counts-vs-truth</div></div></div>
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>invariances <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Read order must not matter; swapping mates must swap the strand-specific columns.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>rnaseq.transcriptome</code></div>
+      <div>Parameters</div><div class="mono">pairs=10000, strandedness=reverse</div>
+      <div>Execution</div><div>exit 0 · 260ms · peak 332 MB</div>
+      <div>Compared with</div><div>version 2.7.9a (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">unique_pct=100  splices=6634  counted_pairs_reverse=10000  no_feature_reverse=0  n_junctions=67  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool succeeded</span>
+          </td>
+        <td class="small">exit 0</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">4 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">counts-independent-of-read-order</td>
+        <td>0 of 28 rows violate &#34;equal&#34;<br><span class="small muted">relation &#34;equal&#34; holds</span>
+          </td>
+        <td class="small">≤ 0 violations</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">junctions-independent-of-read-order</td>
+        <td>0 of 67 rows violate &#34;equal&#34;<br><span class="small muted">relation &#34;equal&#34; holds</span>
+          </td>
+        <td class="small">≤ 0 violations</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">mate-swap-swaps-strand-columns</td>
+        <td>0 of 28 rows violate &#34;equal&#34;<br><span class="small muted">relation &#34;equal&#34; holds</span>
+          </td>
+        <td class="small">≤ 0 violations</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">mate-swap-keeps-unstranded</td>
+        <td>0 of 28 rows violate &#34;equal&#34;<br><span class="small muted">relation &#34;equal&#34; holds</span>
+          </td>
+        <td class="small">≤ 0 violations</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.unstranded</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.reverse</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:junctions.unique_reads</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge skip">SKIP</span></td>
+        <td class="mono">version_swing:log</td>
+        <td><br><span class="small muted">output &#34;log&#34; has no key column; set `key:` to compare versions row by row</span>
+          </td>
+        <td class="small"></td></tr>
+      
+    </table>
+    <div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="reverse: base vs variant &#34;reads-shuffled&#34;"><text x="58" y="16" class="pt">reverse: base vs variant &#34;reads-shuffled&#34;</text><line x1="74.6" y1="258.0" x2="74.6" y2="26.0" class="grid"/><text x="74.6" y="272.0" class="tk" text-anchor="middle">0</text><line x1="221.2" y1="258.0" x2="221.2" y2="26.0" class="grid"/><text x="221.2" y="272.0" class="tk" text-anchor="middle">1000</text><line x1="367.7" y1="258.0" x2="367.7" y2="26.0" class="grid"/><text x="367.7" y="272.0" class="tk" text-anchor="middle">2000</text><line x1="58.0" y1="249.4" x2="506.0" y2="249.4" class="grid"/><text x="53.0" y="252.4" class="tk" text-anchor="end">0</text><line x1="58.0" y1="173.5" x2="506.0" y2="173.5" class="grid"/><text x="53.0" y="176.5" class="tk" text-anchor="end">1000</text><line x1="58.0" y1="97.6" x2="506.0" y2="97.6" class="grid"/><text x="53.0" y="100.6" class="tk" text-anchor="end">2000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">base</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">reads-shuffled</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="77.4" cy="248.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.3" cy="222.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="93.8" cy="239.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="226.4" cy="170.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.2" cy="236.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.9" cy="243.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="130.7" cy="220.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="170.7" cy="199.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="160.3" cy="205.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="78.1" cy="247.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="91.4" cy="240.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="84.3" cy="244.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="94.2" cy="239.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.5" cy="236.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.8" cy="222.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="88.1" cy="242.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="82.2" cy="245.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="171.0" cy="199.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="117.4" cy="227.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="173.8" cy="198.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="238.6" cy="164.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> counts-independent-of-read-order</div></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="unique_reads: base vs variant &#34;reads-shuffled&#34;"><text x="58" y="16" class="pt">unique_reads: base vs variant &#34;reads-shuffled&#34;</text><line x1="72.4" y1="258.0" x2="72.4" y2="26.0" class="grid"/><text x="72.4" y="272.0" class="tk" text-anchor="middle">0</text><line x1="147.1" y1="258.0" x2="147.1" y2="26.0" class="grid"/><text x="147.1" y="272.0" class="tk" text-anchor="middle">100</text><line x1="221.8" y1="258.0" x2="221.8" y2="26.0" class="grid"/><text x="221.8" y="272.0" class="tk" text-anchor="middle">200</text><line x1="296.6" y1="258.0" x2="296.6" y2="26.0" class="grid"/><text x="296.6" y="272.0" class="tk" text-anchor="middle">300</text><line x1="371.3" y1="258.0" x2="371.3" y2="26.0" class="grid"/><text x="371.3" y="272.0" class="tk" text-anchor="middle">400</text><line x1="446.1" y1="258.0" x2="446.1" y2="26.0" class="grid"/><text x="446.1" y="272.0" class="tk" text-anchor="middle">500</text><line x1="58.0" y1="250.6" x2="506.0" y2="250.6" class="grid"/><text x="53.0" y="253.6" class="tk" text-anchor="end">0</text><line x1="58.0" y1="173.2" x2="506.0" y2="173.2" class="grid"/><text x="53.0" y="176.2" class="tk" text-anchor="end">200</text><line x1="58.0" y1="95.7" x2="506.0" y2="95.7" class="grid"/><text x="53.0" y="98.7" class="tk" text-anchor="end">400</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">base</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">reads-shuffled</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="79.1" cy="247.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="76.8" cy="248.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="91.8" cy="240.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="97.0" cy="237.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="112.0" cy="230.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="106.0" cy="233.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="109.7" cy="231.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="98.5" cy="237.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="92.5" cy="240.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="330.2" cy="117.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="345.2" cy="109.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="112.0" cy="230.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="127.7" cy="221.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="114.2" cy="228.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="83.6" cy="244.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="88.0" cy="242.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.6" cy="243.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="138.9" cy="216.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="141.9" cy="214.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="135.1" cy="218.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="177.0" cy="196.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="146.3" cy="212.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="218.1" cy="175.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="204.6" cy="182.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="82.8" cy="245.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="113.5" cy="229.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="100.8" cy="235.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="100.8" cy="235.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="106.7" cy="232.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="108.2" cy="232.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="95.5" cy="238.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="440.1" cy="60.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="444.6" cy="57.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="301.1" cy="132.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="106.0" cy="233.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="106.0" cy="233.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.3" cy="236.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="93.3" cy="239.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="174.7" cy="197.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="90.3" cy="241.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="97.0" cy="237.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="79.1" cy="247.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="76.1" cy="248.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="79.1" cy="247.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="78.3" cy="247.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="79.1" cy="247.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="141.9" cy="214.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="135.9" cy="217.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="142.6" cy="214.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.2" cy="222.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="132.1" cy="219.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="94.8" cy="239.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="106.0" cy="233.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="100.8" cy="235.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="103.0" cy="234.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="103.0" cy="234.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="143.4" cy="213.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="178.5" cy="195.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="162.0" cy="204.1" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="154.6" cy="208.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="183.7" cy="192.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="236.0" cy="165.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="238.3" cy="164.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="221.8" cy="173.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="170.3" cy="199.9" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> junctions-independent-of-read-order</div></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="reverse: base vs variant &#34;mates-swapped&#34;"><text x="58" y="16" class="pt">reverse: base vs variant &#34;mates-swapped&#34;</text><line x1="74.6" y1="258.0" x2="74.6" y2="26.0" class="grid"/><text x="74.6" y="272.0" class="tk" text-anchor="middle">0</text><line x1="221.2" y1="258.0" x2="221.2" y2="26.0" class="grid"/><text x="221.2" y="272.0" class="tk" text-anchor="middle">1000</text><line x1="367.7" y1="258.0" x2="367.7" y2="26.0" class="grid"/><text x="367.7" y="272.0" class="tk" text-anchor="middle">2000</text><line x1="58.0" y1="249.4" x2="506.0" y2="249.4" class="grid"/><text x="53.0" y="252.4" class="tk" text-anchor="end">0</text><line x1="58.0" y1="173.5" x2="506.0" y2="173.5" class="grid"/><text x="53.0" y="176.5" class="tk" text-anchor="end">1000</text><line x1="58.0" y1="97.6" x2="506.0" y2="97.6" class="grid"/><text x="53.0" y="100.6" class="tk" text-anchor="end">2000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">base</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">mates-swapped</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="77.4" cy="248.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.3" cy="222.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="93.8" cy="239.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="226.4" cy="170.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.2" cy="236.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.9" cy="243.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="130.7" cy="220.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="170.7" cy="199.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="160.3" cy="205.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="78.1" cy="247.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="91.4" cy="240.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="84.3" cy="244.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="94.2" cy="239.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.5" cy="236.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.8" cy="222.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="88.1" cy="242.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="82.2" cy="245.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="171.0" cy="199.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="117.4" cy="227.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="173.8" cy="198.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="238.6" cy="164.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> mate-swap-swaps-strand-columns</div></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" class="plot" role="img" aria-label="unstranded: base vs variant &#34;mates-swapped&#34;"><text x="58" y="16" class="pt">unstranded: base vs variant &#34;mates-swapped&#34;</text><line x1="74.6" y1="258.0" x2="74.6" y2="26.0" class="grid"/><text x="74.6" y="272.0" class="tk" text-anchor="middle">0</text><line x1="221.2" y1="258.0" x2="221.2" y2="26.0" class="grid"/><text x="221.2" y="272.0" class="tk" text-anchor="middle">1000</text><line x1="367.7" y1="258.0" x2="367.7" y2="26.0" class="grid"/><text x="367.7" y="272.0" class="tk" text-anchor="middle">2000</text><line x1="58.0" y1="249.4" x2="506.0" y2="249.4" class="grid"/><text x="53.0" y="252.4" class="tk" text-anchor="end">0</text><line x1="58.0" y1="173.5" x2="506.0" y2="173.5" class="grid"/><text x="53.0" y="176.5" class="tk" text-anchor="end">1000</text><line x1="58.0" y1="97.6" x2="506.0" y2="97.6" class="grid"/><text x="53.0" y="100.6" class="tk" text-anchor="end">2000</text><rect x="58.0" y="26.0" width="448.0" height="232.0" class="box"/><text x="282.0" y="294.0" class="al" text-anchor="middle">base</text><text transform="translate(13,142.0) rotate(-90)" class="al" text-anchor="middle">mates-swapped</text><line x1="58.0" y1="258.0" x2="506.0" y2="26.0" class="ref"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="77.4" cy="248.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.3" cy="222.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="93.8" cy="239.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="226.4" cy="170.8" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.2" cy="236.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="86.9" cy="243.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="130.7" cy="220.3" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="170.7" cy="199.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="160.3" cy="205.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="78.1" cy="247.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="91.4" cy="240.7" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="84.3" cy="244.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="94.2" cy="239.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="489.4" cy="34.6" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="99.5" cy="236.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="126.8" cy="222.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="88.1" cy="242.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="82.2" cy="245.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="171.0" cy="199.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="74.6" cy="249.4" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="117.4" cy="227.2" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="173.8" cy="198.0" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/><circle cx="238.6" cy="164.5" r="1.7" fill="#3b6ea5" fill-opacity="0.45"/></svg><div class="cap"><span class="badge pass">PASS</span> mate-swap-keeps-unstranded</div></div></div>
+    
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>truncated-fastq <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">A FASTQ cut mid-record must stop STAR, not produce partial counts.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>rnaseq.transcriptome</code></div>
+      <div>Parameters</div><div class="mono">pairs=3000</div>
+      <div>Execution</div><div>exit 104 · 90ms · peak 262 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 104<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    <p class="small muted">stderr (tail):</p><pre>
+EXITING because of FATAL ERROR in reads input: quality string length is not equal to sequence length
+@
+&#43;
+
+SOLUTION: fix your fastq file
+
+Dec 07 21:42:23 ...... FATAL ERROR, exiting</pre>
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>mates-out-of-sync <span class="muted small">· mock</span></h3><span class="badge pass">PASS</span></div>
+  <div class="bd">
+    <p class="small">Read 2 is missing records, so mates no longer pair up.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>rnaseq.transcriptome</code></div>
+      <div>Parameters</div><div class="mono">pairs=3000</div>
+      <div>Execution</div><div>exit 104 · 110ms · peak 262 MB</div>
+      
+      
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 104<br><span class="small muted">tool rejected invalid input</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+    </table>
+    
+    <p class="small muted">stderr (tail):</p><pre>
+EXITING because of FATAL ERROR in reads input: quality string length is not equal to sequence length
+@p0002991
+&#43;
+
+SOLUTION: fix your fastq file
+
+Dec 07 21:42:23 ...... FATAL ERROR, exiting</pre>
+  </div>
+</div>
+
+<div class="test">
+  <div class="hd"><h3>annotation-contig-mismatch <span class="muted small">· mock</span></h3><span class="badge xfail">XFAIL</span></div>
+  <div class="bd">
+    <p class="small">The GTF names chromosome 2 &#34;2&#34; while the genome calls it &#34;chr2&#34;. A tool should refuse (or at least fail visibly); silently dropping half the genes changes every downstream result.</p>
+    <div class="meta">
+      <div>Mock data</div><div><code>rnaseq.transcriptome</code></div>
+      <div>Parameters</div><div class="mono">pairs=5000</div>
+      <div>Execution</div><div>exit 0 · 200ms · peak 330 MB</div>
+      <div>Compared with</div><div>version 2.7.9a (lineage snapshot)</div>
+      <div>Metrics</div><div class="mono">unique_pct=99.42  splices=3239  counted_pairs_reverse=2686  no_feature_reverse=2285  n_junctions=68  </div>
+    </div>
+    
+    <table>
+      <tr><th style="width:56px">Status</th><th style="width:28%">Check</th><th>Observed</th><th>Expected</th></tr>
+      
+      <tr><td><span class="badge xfail">XFAIL</span></td>
+        <td class="mono">exit_status</td>
+        <td>exit 0<br><span class="small muted">tool silently accepted invalid input (exit 0)</span><br><span class="small"><b>Known issue:</b> STAR-GTF-CONTIG-SILENT: genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab</span>
+          </td>
+        <td class="small">non-zero exit (input is invalid)</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">outputs_present</td>
+        <td>all present<br><span class="small muted">4 output(s) parsed</span>
+          </td>
+        <td class="small">all declared outputs parse</td></tr>
+      
+      <tr><td><span class="badge xfail">XFAIL</span></td>
+        <td class="mono">every-gene-counted</td>
+        <td>12 missing, 0 unexpected, 0 duplicated<br><span class="small muted">output IDs differ from input IDs</span><br><span class="small"><b>Known issue:</b> STAR-GTF-CONTIG-SILENT: genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab</span>
+          <ul class="offenders"><li><code>GENE0013</code> missing from output</li><li><code>GENE0014</code> missing from output</li><li><code>GENE0015</code> missing from output</li><li><code>GENE0016</code> missing from output</li><li><code>GENE0017</code> missing from output</li><li><code>GENE0018</code> missing from output</li><li><code>GENE0019</code> missing from output</li><li><code>GENE0020</code> missing from output</li><li class="muted">… 12 in total</li></ul></td>
+        <td class="small">all 24 IDs exactly once</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.unstranded</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:genecounts.reverse</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge pass">PASS</span></td>
+        <td class="mono">version_swing:junctions.unique_reads</td>
+        <td>0 sign flips, 0 material swings (|z|&gt;6), 0 calls changed, Spearman 1.0000, KS p=1, &#43;0/−0 rows<br><span class="small muted">identical to 2.7.9a</span>
+          </td>
+        <td class="small">no sign flips of significant rows; no extreme swings</td></tr>
+      
+      <tr><td><span class="badge skip">SKIP</span></td>
+        <td class="mono">version_swing:log</td>
+        <td><br><span class="small muted">output &#34;log&#34; has no key column; set `key:` to compare versions row by row</span>
+          </td>
+        <td class="small"></td></tr>
+      
+    </table>
+    
+    
+  </div>
+</div>
+
+
+<h2>3. Version lineage</h2>
+
+<table>
+<tr><th>Version</th><th>Verdict</th><th>Static findings</th><th>Tests</th><th>Last run</th></tr>
+<tr><td class="mono">2.7.9a</td><td><span class="badge warn">WARN</span></td><td>18</td><td>6</td><td class="small">2026-12-07 21:41</td></tr><tr><td class="mono">2.7.10a</td><td><span class="badge warn">WARN</span></td><td>18</td><td>6</td><td class="small">2026-12-07 21:42</td></tr><tr><td class="mono">2.7.10b</td><td><span class="badge warn">WARN</span></td><td>18</td><td>6</td><td class="small">2026-12-07 19:47</td></tr><tr><td class="mono">2.7.11a</td><td><span class="badge warn">WARN</span></td><td>18</td><td>6</td><td class="small">2026-12-07 19:47</td></tr><tr><td class="mono">2.7.11b</td><td><span class="badge warn">WARN</span></td><td>18</td><td>6</td><td class="small">2026-12-07 19:47</td></tr>
+</table>
+<p><b>Events</b> (first-bad-version analysis):</p><ul class="small"><li>PRESENT SINCE OLDEST TESTED VERSION 2.7.9a: annotation-contig-mismatch/every-gene-counted</li><li>PRESENT SINCE OLDEST TESTED VERSION 2.7.9a: annotation-contig-mismatch/exit_status</li></ul>
+
+<p><b>Checks that changed or failed across versions</b></p>
+<table class="lin">
+<tr><th>Test / check</th><th class="c mono">2.7.9a</th><th class="c mono">2.7.10a</th><th class="c mono">2.7.10b</th><th class="c mono">2.7.11a</th><th class="c mono">2.7.11b</th><th>Note</th></tr>
+<tr><td class="mono small">annotation-contig-mismatch/exit_status</td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="small">present since 2.7.9a (oldest tested)</td></tr><tr><td class="mono small">annotation-contig-mismatch/every-gene-counted</td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="c"><span class="cell xfail" title="XFAIL"></span></td><td class="small">present since 2.7.9a (oldest tested)</td></tr>
+</table>
+<p class="small muted">Cell colours: <span class="badge pass">PASS</span> <span class="badge warn">WARN</span> <span class="badge fail">FAIL</span> <span class="badge xfail">XFAIL</span> <span class="badge xpass">XPASS</span> <span class="badge error">ERROR</span></p>
+
+<p><b>Metrics across versions</b> (red: statistically unusual change)</p><div class="plots"><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="stranded-pe/counted_pairs_reverse"><text x="58" y="16" class="pt">stranded-pe/counted_pairs_reverse</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">19991</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">19992</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">19993</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="stranded-pe/n_junctions"><text x="58" y="16" class="pt">stranded-pe/n_junctions</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">67</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">68</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">69</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="stranded-pe/no_feature_reverse"><text x="58" y="16" class="pt">stranded-pe/no_feature_reverse</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">-1</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">0</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">1</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="stranded-pe/splices"><text x="58" y="16" class="pt">stranded-pe/splices</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">13684</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">13685</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">13686</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="stranded-pe/unique_pct"><text x="58" y="16" class="pt">stranded-pe/unique_pct</text><line x1="58.0" y1="150.7" x2="506.0" y2="150.7" class="grid"/><text x="53.0" y="153.7" class="tk" text-anchor="end">99</text><line x1="58.0" y1="89.6" x2="506.0" y2="89.6" class="grid"/><text x="53.0" y="92.6" class="tk" text-anchor="end">100</text><line x1="58.0" y1="28.4" x2="506.0" y2="28.4" class="grid"/><text x="53.0" y="31.4" class="tk" text-anchor="end">101</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="unstranded-pe/counted_pairs_reverse"><text x="58" y="16" class="pt">unstranded-pe/counted_pairs_reverse</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">7362</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">7363</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">7364</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="unstranded-pe/n_junctions"><text x="58" y="16" class="pt">unstranded-pe/n_junctions</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">78</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">79</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">80</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="unstranded-pe/no_feature_reverse"><text x="58" y="16" class="pt">unstranded-pe/no_feature_reverse</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">7634</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">7635</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">7636</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="unstranded-pe/splices"><text x="58" y="16" class="pt">unstranded-pe/splices</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">10450</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">10451</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">10452</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="unstranded-pe/unique_pct"><text x="58" y="16" class="pt">unstranded-pe/unique_pct</text><line x1="58.0" y1="152.5" x2="506.0" y2="152.5" class="grid"/><text x="53.0" y="155.5" class="tk" text-anchor="end">99</text><line x1="58.0" y1="91.4" x2="506.0" y2="91.4" class="grid"/><text x="53.0" y="94.4" class="tk" text-anchor="end">100</text><line x1="58.0" y1="30.3" x2="506.0" y2="30.3" class="grid"/><text x="53.0" y="33.3" class="tk" text-anchor="end">101</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="invariances/counted_pairs_reverse"><text x="58" y="16" class="pt">invariances/counted_pairs_reverse</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">9999</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">10000</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">10001</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div><div class="plotbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="plot small" role="img" aria-label="invariances/n_junctions"><text x="58" y="16" class="pt">invariances/n_junctions</text><line x1="58.0" y1="153.1" x2="506.0" y2="153.1" class="grid"/><text x="53.0" y="156.1" class="tk" text-anchor="end">66</text><line x1="58.0" y1="92.0" x2="506.0" y2="92.0" class="grid"/><text x="53.0" y="95.0" class="tk" text-anchor="end">67</text><line x1="58.0" y1="30.9" x2="506.0" y2="30.9" class="grid"/><text x="53.0" y="33.9" class="tk" text-anchor="end">68</text><polyline points="102.8,92.0 192.4,92.0 282.0,92.0 371.6,92.0 461.2,92.0" fill="none" stroke="#3b6ea5" stroke-width="1.6"/><circle cx="102.8" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="102.8" y="172.0" class="tk" text-anchor="middle">2.7.9a</text><circle cx="192.4" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="192.4" y="172.0" class="tk" text-anchor="middle">2.7.10a</text><circle cx="282.0" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="282.0" y="172.0" class="tk" text-anchor="middle">2.7.10b</text><circle cx="371.6" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="371.6" y="172.0" class="tk" text-anchor="middle">2.7.11a</text><circle cx="461.2" cy="92.0" r="3.5" fill="#3b6ea5"/><text x="461.2" y="172.0" class="tk" text-anchor="middle">2.7.11b</text><rect x="58.0" y="26.0" width="448.0" height="132.0" class="box"/></svg></div></div>
+
+<p><b>Static findings across versions</b></p>
+<table><tr><th>Rule</th><th>Location</th><th>First seen</th><th>Last seen</th><th>Gone in</th></tr>
+<tr><td class="mono">C-001</td><td class="mono small">source/BAMfunctions.cpp:33</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/Parameters.cpp:988</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-001</td><td class="mono small">source/Parameters.h:167</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlignChunk_processChunks.cpp:85</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlignChunk_processChunks.cpp:87</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlignChunk_processChunks.cpp:91</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlignChunk_processChunks.cpp:106</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlignChunk_processChunks.cpp:164</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlignChunk_processChunks.cpp:172</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr><tr><td class="mono">C-003</td><td class="mono small">source/ReadAlign_alignBAM.cpp:535</td><td>2.7.9a</td><td>2.7.11b</td><td></td></tr>
+</table>
+<p class="small"><b>Output content changed</b>: annotation-contig-mismatch/alignments (2.7.10a→2.7.10b); invariances/alignments (2.7.10a→2.7.10b); stranded-pe/alignments (2.7.10a→2.7.10b); unstranded-pe/alignments (2.7.10a→2.7.10b); </p>
+
+
+<h2>4. Reproducibility</h2>
+<div class="meta">
+  <div>Command line</div><div class="mono">bioaudit run star --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_1150b694-92e4-4328-9f2d-3680fa88465a</div>
+  <div>Host</div><div>ip-10-0-133-134 · linux/amd64</div>
+  <div>Run folder</div><div class="mono">20261207T214218Z-star-2.7.10a</div>
+  <div>Tool homepage</div><div><a href="https://github.com/alexdobin/STAR">https://github.com/alexdobin/STAR</a></div>
+</div>
+
+<p class="small muted">Mock datasets are generated from fixed seeds and can be regenerated with <code>bioaudit gen</code>. Each test folder keeps its inputs, truth, outputs, stdout and stderr.</p>
+<footer>Generated 2026-12-07 21:42 UTC by bioaudit bc4cb8c — https://github.com/medcelerate/bioaudit</footer>
+</body>
+</html>

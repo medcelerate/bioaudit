@@ -1,0 +1,1678 @@
+{
+  "bioaudit_version": "bc4cb8c",
+  "command_line": "bioaudit run samtools-markdup picard-markduplicates --all-versions --summary summary.json --markdown /home/runner/work/_temp/_runner_file_commands/step_summary_8aeb76de-0714-44cd-952d-b1e3343455bd",
+  "environment": {
+    "env_dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/picard-markduplicates/3.1.1",
+    "kind": "conda",
+    "reused": false,
+    "setup_log": "/home/runner/work/bioaudit/bioaudit/.bioaudit/envs/picard-markduplicates/3.1.1.setup.log",
+    "version": "3.1.1"
+  },
+  "finished": "2026-12-07T21:43:33.696633585Z",
+  "host": "runnervm5g69j",
+  "lineage": {
+    "checks": [
+      {
+        "key": "pcr-duplicates/exit_status",
+        "observed": {
+          "2.27.5": "exit 0",
+          "3.1.1": "exit 0"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/outputs_present",
+        "observed": {
+          "2.27.5": "all present",
+          "3.1.1": "all present"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/deterministic",
+        "observed": {
+          "2.27.5": "identical",
+          "3.1.1": "identical"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/no-read-lost",
+        "observed": {
+          "2.27.5": "0 missing, 0 unexpected, 0 duplicated",
+          "3.1.1": "0 missing, 0 unexpected, 0 duplicated"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/duplicates-flagged",
+        "observed": {
+          "2.27.5": "1242",
+          "3.1.1": "1242"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/metrics-duplicate-pairs",
+        "observed": {
+          "2.27.5": "READ_PAIR_DUPLICATES = 621",
+          "3.1.1": "READ_PAIR_DUPLICATES = 621"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/metrics-pairs-examined",
+        "observed": {
+          "2.27.5": "READ_PAIRS_EXAMINED = 6615",
+          "3.1.1": "READ_PAIRS_EXAMINED = 6615"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/exit_status",
+        "observed": {
+          "2.27.5": "exit 0",
+          "3.1.1": "exit 0"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/outputs_present",
+        "observed": {
+          "2.27.5": "all present",
+          "3.1.1": "all present"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/duplicates-flagged",
+        "observed": {
+          "2.27.5": "6",
+          "3.1.1": "6"
+        },
+        "statuses": {
+          "2.27.5": "PASS",
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.UNPAIRED_READS_EXAMINED",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.READ_PAIRS_EXAMINED",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.SECONDARY_OR_SUPPLEMENTARY_RDS",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.UNMAPPED_READS",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.UNPAIRED_READ_DUPLICATES",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.READ_PAIR_DUPLICATES",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.READ_PAIR_OPTICAL_DUPLICATES",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.PERCENT_DUPLICATION",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "pcr-duplicates/version_swing:metrics.ESTIMATED_LIBRARY_SIZE",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.UNPAIRED_READS_EXAMINED",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.READ_PAIRS_EXAMINED",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.SECONDARY_OR_SUPPLEMENTARY_RDS",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.UNMAPPED_READS",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.UNPAIRED_READ_DUPLICATES",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.READ_PAIR_DUPLICATES",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.READ_PAIR_OPTICAL_DUPLICATES",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.PERCENT_DUPLICATION",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      },
+      {
+        "key": "no-duplicates/version_swing:metrics.ESTIMATED_LIBRARY_SIZE",
+        "observed": {
+          "3.1.1": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows"
+        },
+        "statuses": {
+          "3.1.1": "PASS"
+        }
+      }
+    ],
+    "events": null,
+    "findings": [
+      {
+        "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+        "first_seen": "2.27.5",
+        "fp": "665216bb3d2137d1",
+        "last_seen": "3.1.1",
+        "line": 217,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+        "first_seen": "2.27.5",
+        "fp": "023e7bf402e9f8cc",
+        "last_seen": "3.1.1",
+        "line": 233,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+        "first_seen": "2.27.5",
+        "fp": "c5794f8694e51a51",
+        "last_seen": "3.1.1",
+        "line": 234,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+        "first_seen": "2.27.5",
+        "fp": "a061b2ba71605ebb",
+        "last_seen": "3.1.1",
+        "line": 313,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+        "first_seen": "2.27.5",
+        "fp": "5ee4d2a80d3a9d2a",
+        "last_seen": "3.1.1",
+        "line": 422,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/MarkDuplicates.java",
+        "first_seen": "2.27.5",
+        "fp": "98142be861c0eb87",
+        "last_seen": "3.1.1",
+        "line": 487,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+        "first_seen": "2.27.5",
+        "fp": "6c28dd423d81eec0",
+        "last_seen": "3.1.1",
+        "line": 270,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+        "first_seen": "2.27.5",
+        "fp": "854bc510928e00cb",
+        "last_seen": "3.1.1",
+        "line": 271,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "3.1.1"
+        ]
+      },
+      {
+        "file": "src/main/java/picard/sam/markduplicates/util/OpticalDuplicateFinder.java",
+        "first_seen": "2.27.5",
+        "fp": "1fdd6b96a6133b78",
+        "last_seen": "3.1.1",
+        "line": 122,
+        "rule": "C-001",
+        "severity": "medium",
+        "title": "Genomic coordinate stored in a 32-bit int",
+        "versions": [
+          "2.27.5",
+          "2.27.5",
+          "3.1.1",
+          "3.1.1"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "key": "pcr-duplicates/duplicates",
+        "swings": {},
+        "values": {
+          "2.27.5": 1242,
+          "3.1.1": 1242
+        }
+      },
+      {
+        "key": "pcr-duplicates/read_pair_duplicates",
+        "swings": {},
+        "values": {
+          "2.27.5": 621,
+          "3.1.1": 621
+        }
+      },
+      {
+        "key": "no-duplicates/duplicates",
+        "swings": {},
+        "values": {
+          "2.27.5": 6,
+          "3.1.1": 6
+        }
+      },
+      {
+        "key": "no-duplicates/read_pair_duplicates",
+        "swings": {},
+        "values": {
+          "2.27.5": 3,
+          "3.1.1": 3
+        }
+      }
+    ],
+    "output_changes": null,
+    "tool": "picard-markduplicates",
+    "versions": [
+      {
+        "run_id": "20261207T214306Z-picard-markduplicates-2.27.5",
+        "static_findings": 10,
+        "tests": 2,
+        "time": "2026-12-07T21:43:00.177734604Z",
+        "verdict": "WARN",
+        "version": "2.27.5"
+      },
+      {
+        "run_id": "20261207T214326Z-picard-markduplicates-3.1.1",
+        "static_findings": 10,
+        "tests": 2,
+        "time": "2026-12-07T21:43:19.945065845Z",
+        "verdict": "WARN",
+        "version": "3.1.1"
+      }
+    ]
+  },
+  "platform": "linux/amd64",
+  "repo_commit": "bc4cb8c",
+  "run_id": "20261207T214326Z-picard-markduplicates-3.1.1",
+  "started": "2026-12-07T21:43:19.945065845Z",
+  "static": {
+    "fail_on": "none",
+    "ran": true,
+    "result": {
+      "by_severity": {
+        "medium": 10
+      },
+      "files_scanned": 37,
+      "findings": [
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+          "fingerprint": "665216bb3d2137d1",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 217,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int position = minIdenticalBases + hashNumber;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/ElcHashBasedDuplicatesFinder.java",
+          "fingerprint": "023e7bf402e9f8cc",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 233,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "private int compareTails(byte[] read1, byte[] read2, int start, int stop) {",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+          "fingerprint": "c5794f8694e51a51",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 234,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int position = skippedBases + i;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+          "fingerprint": "a061b2ba71605ebb",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 313,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "int length = this.in.readInt();",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/EstimateLibraryComplexity.java",
+          "fingerprint": "5ee4d2a80d3a9d2a",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 422,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "final int sizeInBytes;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/MarkDuplicates.java",
+          "fingerprint": "98142be861c0eb87",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 476,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "final int sizeInBytes;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+          "fingerprint": "6c28dd423d81eec0",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 239,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "final int startingOffset = !rec.getReadNegativeStrandFlag() ? 0 : bases.length;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/MarkDuplicatesForFlowHelper.java",
+          "fingerprint": "854bc510928e00cb",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 240,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "final int endOffset = !rec.getReadNegativeStrandFlag() ? bases.length : 0;",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/util/OpticalDuplicateFinder.java",
+          "fingerprint": "1fdd6b96a6133b78",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 122,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "final int length = list.size();",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        },
+        {
+          "analyzer": "bioaudit",
+          "file": "src/main/java/picard/sam/markduplicates/util/OpticalDuplicateFinder.java",
+          "fingerprint": "1fdd6b96a6133b78",
+          "fix": "Use int64_t / hts_pos_t for coordinates and lengths.",
+          "line": 163,
+          "message": "Positions and cumulative lengths can exceed 2^31 (whole genomes, large assemblies, long-read offsets).",
+          "rule_id": "C-001",
+          "severity": "medium",
+          "snippet": "final int length = list.size();",
+          "tags": [
+            "overflow",
+            "coordinates"
+          ],
+          "title": "Genomic coordinate stored in a 32-bit int"
+        }
+      ],
+      "languages": {
+        "java": 37
+      },
+      "lines_scanned": 7488,
+      "root": "/home/runner/work/bioaudit/bioaudit/.bioaudit/cache/src/picard-markduplicates/3.1.1",
+      "rules_applied": 37,
+      "suppressed": 0
+    },
+    "sarif": "/home/runner/work/bioaudit/bioaudit/reports/picard-markduplicates/20261207T214326Z-picard-markduplicates-3.1.1/static.sarif",
+    "source": "https://github.com/broadinstitute/picard (3.1.1 @ 7c65e3c)",
+    "verdict": "WARN"
+  },
+  "tests": [
+    {
+      "base": "pcr-duplicates",
+      "baseline_version": "2.27.5",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "identical outputs on rerun",
+          "id": "deterministic",
+          "message": "outputs identical on rerun",
+          "observed": "identical",
+          "status": "PASS",
+          "type": "deterministic"
+        },
+        {
+          "description": "Output row IDs match the input/truth IDs exactly: nothing dropped, added, duplicated or mangled (e.g. SEPT2 -\u003e 2-Sep).",
+          "expected": "all 13230 IDs exactly once",
+          "id": "no-read-lost",
+          "message": "IDs preserved",
+          "observed": "0 missing, 0 unexpected, 0 duplicated",
+          "stats": [
+            {
+              "name": "expected",
+              "value": 13230
+            },
+            {
+              "name": "missing",
+              "value": 0
+            },
+            {
+              "name": "unexpected",
+              "value": 0
+            },
+            {
+              "name": "duplicated",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "ids_preserved"
+        },
+        {
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "expected": "1242",
+          "id": "duplicates-flagged",
+          "message": "1242 rows as expected",
+          "observed": "1242",
+          "status": "PASS",
+          "type": "row_count"
+        },
+        {
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "expected": "621",
+          "id": "metrics-duplicate-pairs",
+          "message": "value matches",
+          "observed": "READ_PAIR_DUPLICATES = 621",
+          "status": "PASS",
+          "type": "scalar"
+        },
+        {
+          "description": "A single value (first row of a column, or a metric) equals an expected number or truth scalar.",
+          "expected": "6615",
+          "id": "metrics-pairs-examined",
+          "message": "value matches",
+          "observed": "READ_PAIRS_EXAMINED = 6615",
+          "status": "PASS",
+          "type": "scalar"
+        },
+        {
+          "description": "metrics.UNPAIRED_READS_EXAMINED: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.UNPAIRED_READS_EXAMINED",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.READ_PAIRS_EXAMINED: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.READ_PAIRS_EXAMINED",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.SECONDARY_OR_SUPPLEMENTARY_RDS: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.SECONDARY_OR_SUPPLEMENTARY_RDS",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.UNMAPPED_READS: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.UNMAPPED_READS",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.UNPAIRED_READ_DUPLICATES: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.UNPAIRED_READ_DUPLICATES",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.READ_PAIR_DUPLICATES: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.READ_PAIR_DUPLICATES",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.READ_PAIR_OPTICAL_DUPLICATES: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.READ_PAIR_OPTICAL_DUPLICATES",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.PERCENT_DUPLICATION: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.PERCENT_DUPLICATION",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.ESTIMATED_LIBRARY_SIZE: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.ESTIMATED_LIBRARY_SIZE",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        }
+      ],
+      "description": "6,000 pairs plus 10% exact PCR-duplicate pairs. Exactly the duplicate pairs by Picard's definition (both 5' ends equal) must be flagged and reported in the metrics, and no read may be lost.",
+      "digests": {
+        "alignments": "f1314d339d355586",
+        "metrics": "05ead5686c4ca6d4"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates",
+      "duration_ns": 3571982718,
+      "exec": {
+        "command": "picard -Xmx2g MarkDuplicates I=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates/input/reads.sam O=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates/output/markdup.sam M=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates/output/markdup_metrics.txt VALIDATION_STRINGENCY=LENIENT 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates/output/picard.log",
+        "duration_ns": 1986890796,
+        "exit_code": 0,
+        "max_rss_kb": 781372,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates/output/stderr.txt",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/pcr-duplicates/output/stdout.txt"
+      },
+      "generator": "genome.variants",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "duplicates",
+          "value": 1242
+        },
+        {
+          "name": "read_pair_duplicates",
+          "value": 621
+        }
+      ],
+      "name": "pcr-duplicates",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30,
+        "duplicate_fraction": 0.1
+      },
+      "rows": {
+        "alignments": 13230,
+        "metrics": 1
+      },
+      "seed": 1,
+      "status": "PASS",
+      "truth_scalars": {
+        "duplicate_pairs": 621,
+        "duplicate_reads": 1242,
+        "error_bases": 1183,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 54,
+        "n_hom": 29,
+        "n_indels": 9,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 74,
+        "n_variants": 83,
+        "planted_duplicate_pairs": 615,
+        "total_pairs": 6615
+      }
+    },
+    {
+      "base": "no-duplicates",
+      "baseline_version": "2.27.5",
+      "checks": [
+        {
+          "expected": "exit 0",
+          "id": "exit_status",
+          "message": "tool succeeded",
+          "observed": "exit 0",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "expected": "all declared outputs parse",
+          "id": "outputs_present",
+          "message": "2 output(s) parsed",
+          "observed": "all present",
+          "status": "PASS",
+          "type": "process"
+        },
+        {
+          "description": "Number of output rows equals/within bounds of an expected value or truth scalar.",
+          "expected": "6",
+          "id": "duplicates-flagged",
+          "message": "6 rows as expected",
+          "observed": "6",
+          "status": "PASS",
+          "type": "row_count"
+        },
+        {
+          "description": "metrics.UNPAIRED_READS_EXAMINED: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.UNPAIRED_READS_EXAMINED",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.READ_PAIRS_EXAMINED: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.READ_PAIRS_EXAMINED",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.SECONDARY_OR_SUPPLEMENTARY_RDS: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.SECONDARY_OR_SUPPLEMENTARY_RDS",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.UNMAPPED_READS: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.UNMAPPED_READS",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.UNPAIRED_READ_DUPLICATES: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.UNPAIRED_READ_DUPLICATES",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.READ_PAIR_DUPLICATES: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.READ_PAIR_DUPLICATES",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.READ_PAIR_OPTICAL_DUPLICATES: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.READ_PAIR_OPTICAL_DUPLICATES",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.PERCENT_DUPLICATION: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.PERCENT_DUPLICATION",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        },
+        {
+          "description": "metrics.ESTIMATED_LIBRARY_SIZE: 3.1.1 vs baseline 2.27.5",
+          "expected": "no sign flips of significant rows; no extreme swings",
+          "id": "version_swing:metrics.ESTIMATED_LIBRARY_SIZE",
+          "message": "identical to 2.27.5",
+          "observed": "0 sign flips, 0 material swings (|z|\u003e6), 0 calls changed, Spearman NaN, KS p=1, +0/−0 rows",
+          "stats": [
+            {
+              "name": "compared",
+              "value": 1
+            },
+            {
+              "name": "swings",
+              "value": 0
+            },
+            {
+              "name": "sign_flips",
+              "value": 0
+            },
+            {
+              "name": "spearman",
+              "value": null
+            },
+            {
+              "name": "max_abs_robust_z",
+              "value": 0
+            },
+            {
+              "name": "median_abs_diff",
+              "value": 0
+            },
+            {
+              "name": "rows_added",
+              "value": 0
+            },
+            {
+              "name": "rows_removed",
+              "value": 0
+            }
+          ],
+          "status": "PASS",
+          "type": "version_swing"
+        }
+      ],
+      "description": "Without planted duplicates only coincidental ones may be flagged.",
+      "digests": {
+        "alignments": "ab2ccba81e96d452",
+        "metrics": "16be408214cc9891"
+      },
+      "dir": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates",
+      "duration_ns": 1558929413,
+      "exec": {
+        "command": "picard -Xmx2g MarkDuplicates I=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates/input/reads.sam O=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates/output/markdup.sam M=/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates/output/markdup_metrics.txt VALIDATION_STRINGENCY=LENIENT 2\u003e /home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates/output/picard.log",
+        "duration_ns": 1449898530,
+        "exit_code": 0,
+        "max_rss_kb": 778652,
+        "stderr_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates/output/stderr.txt",
+        "stdout_file": "/home/runner/work/bioaudit/bioaudit/.bioaudit/runs/20261207T214326Z-picard-markduplicates-3.1.1/tests/no-duplicates/output/stdout.txt"
+      },
+      "generator": "genome.variants",
+      "kind": "mock",
+      "metrics": [
+        {
+          "name": "duplicates",
+          "value": 6
+        },
+        {
+          "name": "read_pair_duplicates",
+          "value": 3
+        }
+      ],
+      "name": "no-duplicates",
+      "params": {
+        "chrom_length": 20000,
+        "chroms": 2,
+        "coverage": 30
+      },
+      "rows": {
+        "alignments": 12000,
+        "metrics": 1
+      },
+      "seed": 2,
+      "status": "PASS",
+      "truth_scalars": {
+        "duplicate_pairs": 3,
+        "duplicate_reads": 6,
+        "error_bases": 1197,
+        "genome_length": 40000,
+        "mean_coverage": 30,
+        "n_het": 46,
+        "n_hom": 25,
+        "n_indels": 8,
+        "n_pairs": 6000,
+        "n_reads": 12000,
+        "n_snps": 63,
+        "n_variants": 71,
+        "planted_duplicate_pairs": 0,
+        "total_pairs": 6000
+      }
+    }
+  ],
+  "tool": {
+    "command": "picard -Xmx2g MarkDuplicates I={{.In.reads}} O={{.Out.alignments}} M={{.Out.metrics}} VALIDATION_STRINGENCY=LENIENT 2\u003e {{.OutDir}}/picard.log",
+    "description": "Duplicate marking of coordinate-sorted paired-end alignments with Picard MarkDuplicates, including its metrics file.",
+    "homepage": "https://github.com/broadinstitute/picard",
+    "language": "java",
+    "name": "picard-markduplicates",
+    "tags": [
+      "alignment",
+      "duplicates",
+      "dna-seq"
+    ],
+    "title": "Picard MarkDuplicates"
+  },
+  "verdict": "WARN",
+  "verdict_note": "10 static finding(s); 2 test(s): 0 failing, 0 warning, 0 error check(s)",
+  "version": "3.1.1"
+}
