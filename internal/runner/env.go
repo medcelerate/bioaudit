@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/medcelerate/bioaudit/internal/spec"
@@ -125,7 +126,7 @@ func Prepare(t *spec.Tool, version, workRoot string, log io.Writer) (*Env, error
 			return nil, err
 		}
 		var out bytes.Buffer
-		res := e.exec(cmdline, t.Dir, &out, &out, 5*time.Minute)
+		res := e.exec(cmdline, t.Dir, &out, &out, RunOptions{Timeout: 5 * time.Minute})
 		if res.ExitCode != 0 || res.Err != "" {
 			return e, fmt.Errorf("environment check failed (%s): %s", cmdline, lastLines(out.String(), 10))
 		}
@@ -134,7 +135,7 @@ func Prepare(t *spec.Tool, version, workRoot string, log io.Writer) (*Env, error
 		cmdline, err := spec.Render("versions.detect.command", d.Command, tdata)
 		if err == nil {
 			var out bytes.Buffer
-			e.exec(cmdline, t.Dir, &out, &out, 2*time.Minute)
+			e.exec(cmdline, t.Dir, &out, &out, RunOptions{Timeout: 2 * time.Minute})
 			re, rerr := regexp.Compile(d.Regex)
 			if rerr == nil {
 				if m := re.FindStringSubmatch(out.String()); len(m) > 1 {
@@ -204,6 +205,23 @@ type ExecResult struct {
 	Stderr   string        `json:"stderr_file,omitempty"`
 	// StderrTail is the end of standard error, for reports.
 	StderrTail string `json:"stderr_tail,omitempty"`
+	// Signal is the terminating signal (e.g. 11 SIGSEGV, 6 SIGABRT) when the
+	// process was killed by one; 0 otherwise.
+	Signal int `json:"signal,omitempty"`
+	// NetworkTargets lists outbound (non-loopback) connect attempts observed
+	// via strace, as "ip:port"; NetObserved says whether observation ran.
+	NetworkTargets []string `json:"network_targets,omitempty"`
+	NetObserved    bool     `json:"net_observed,omitempty"`
+}
+
+// RunOptions tunes a monitored execution (used by the fuzzer and the egress
+// probe). The zero value behaves like a plain Run with the given timeout.
+type RunOptions struct {
+	Timeout       time.Duration
+	MaxMemoryKB   int64    // ulimit -v (address space); 0 = unlimited. mmap-heavy tools dislike this.
+	MaxOutputKB   int64    // ulimit -f; 0 = unlimited
+	DetectNetwork bool     // wrap with strace and record outbound connections (host/setup only)
+	Mounts        []string // extra docker mounts
 }
 
 // Run executes a tool command in workDir, capturing stdout/stderr to files.
@@ -214,7 +232,7 @@ func (e *Env) Run(cmdline, workDir, stdoutPath, stderrPath string, timeout time.
 	if err := errors.Join(err1, err2); err != nil {
 		return ExecResult{Command: cmdline, ExitCode: -1, Err: err.Error()}
 	}
-	res := e.exec(cmdline, workDir, so, se, timeout, mounts...)
+	res := e.exec(cmdline, workDir, so, se, RunOptions{Timeout: timeout, Mounts: mounts})
 	so.Close()
 	se.Close()
 	res.Stdout, res.Stderr = stdoutPath, stderrPath
@@ -222,7 +240,22 @@ func (e *Env) Run(cmdline, workDir, stdoutPath, stderrPath string, timeout time.
 	return res
 }
 
-func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, timeout time.Duration, mounts ...string) ExecResult {
+// RunRaw is Run with explicit options (resource limits, egress observation).
+func (e *Env) RunRaw(cmdline, workDir, stdoutPath, stderrPath string, opt RunOptions) ExecResult {
+	so, err1 := os.Create(stdoutPath)
+	se, err2 := os.Create(stderrPath)
+	if err := errors.Join(err1, err2); err != nil {
+		return ExecResult{Command: cmdline, ExitCode: -1, Err: err.Error()}
+	}
+	res := e.exec(cmdline, workDir, so, se, opt)
+	so.Close()
+	se.Close()
+	res.Stdout, res.Stderr = stdoutPath, stderrPath
+	res.StderrTail = tailFile(stderrPath, 40)
+	return res
+}
+
+func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, opt RunOptions) ExecResult {
 	extra := map[string]string{}
 	for k, v := range e.Tool.Environment.Env {
 		extra[k] = v
@@ -234,7 +267,7 @@ func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, timeout ti
 	}
 	if e.Kind == "docker" {
 		args := []string{"run", "--rm", "-i", "-v", workDir + ":" + workDir, "-v", e.Tool.Dir + ":" + e.Tool.Dir + ":ro", "-w", workDir, "-e", "HOME=/tmp"}
-		for _, m := range mounts {
+		for _, m := range opt.Mounts {
 			if m != workDir && !strings.HasPrefix(m, workDir+string(os.PathSeparator)) && !strings.HasPrefix(m, e.Tool.Dir) {
 				args = append(args, "-v", m+":"+m+":ro")
 			}
@@ -246,24 +279,100 @@ func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, timeout ti
 			args = append(args, "-e", k+"="+v)
 		}
 		args = append(args, "--entrypoint", "", e.Image, "sh", "-c", cmdline)
-		r := runCmd(exec.Command("docker", args...), stdout, stderr, timeout)
+		r := runCmd(exec.Command("docker", args...), stdout, stderr, opt.Timeout)
 		r.Command = cmdline
-		return r
+		return r // network/limit observation not applied to docker
 	}
-	r := runShell(cmdline, workDir, extra, stdout, stderr, timeout)
-	return r
+	return runShellOpt(cmdline, workDir, extra, stdout, stderr, opt)
 }
 
 func runShell(cmdline, dir string, env map[string]string, stdout, stderr io.Writer, timeout time.Duration) ExecResult {
-	cmd := exec.Command("bash", "-o", "pipefail", "-c", cmdline)
+	return runShellOpt(cmdline, dir, env, stdout, stderr, RunOptions{Timeout: timeout})
+}
+
+func runShellOpt(cmdline, dir string, env map[string]string, stdout, stderr io.Writer, opt RunOptions) ExecResult {
+	inner := cmdline
+	var prefix string
+	if opt.MaxMemoryKB > 0 {
+		prefix += fmt.Sprintf("ulimit -v %d 2>/dev/null; ", opt.MaxMemoryKB)
+	}
+	if opt.MaxOutputKB > 0 {
+		prefix += fmt.Sprintf("ulimit -f %d 2>/dev/null; ", opt.MaxOutputKB)
+	}
+	if prefix != "" {
+		inner = prefix + "exec bash -o pipefail -c " + shellQuote(cmdline)
+	}
+	var cmd *exec.Cmd
+	var tracePath string
+	straceOK := false
+	if opt.DetectNetwork {
+		if straceBin, err := exec.LookPath("strace"); err == nil {
+			straceOK = true
+			tracePath = filepath.Join(dir, ".bioaudit-net."+fmt.Sprint(time.Now().UnixNano())+".strace")
+			cmd = exec.Command(straceBin, "-f", "-qq", "-y", "-e", "trace=connect", "-o", tracePath,
+				"bash", "-o", "pipefail", "-c", inner)
+		}
+	}
+	if cmd == nil {
+		cmd = exec.Command("bash", "-o", "pipefail", "-c", inner)
+	}
 	cmd.Dir = dir
 	cmd.Env = os.Environ()
 	for k, v := range env {
 		cmd.Env = append(cmd.Env, k+"="+v)
 	}
-	r := runCmd(cmd, stdout, stderr, timeout)
+	r := runCmd(cmd, stdout, stderr, opt.Timeout)
 	r.Command = cmdline
+	if opt.DetectNetwork {
+		r.NetObserved = straceOK
+		if straceOK {
+			r.NetworkTargets = parseConnects(tracePath)
+			os.Remove(tracePath)
+		}
+	}
 	return r
+}
+
+var reInet = regexp.MustCompile(`inet_addr\("([^"]+)"\)`)
+var reInet6 = regexp.MustCompile(`inet_pton\(AF_INET6, "([^"]+)"`)
+var rePort = regexp.MustCompile(`htons\((\d+)\)`)
+
+// parseConnects extracts outbound (non-loopback) connect() targets from an
+// strace log. Loopback and AF_UNIX connections (the egress proxy, DNS to
+// 127.0.0.53, local sockets) are ignored.
+func parseConnects(path string) []string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil
+	}
+	seen := map[string]bool{}
+	var out []string
+	for _, line := range strings.Split(string(data), "\n") {
+		if !strings.Contains(line, "AF_INET") {
+			continue
+		}
+		var ip string
+		if m := reInet.FindStringSubmatch(line); m != nil {
+			ip = m[1]
+		} else if m := reInet6.FindStringSubmatch(line); m != nil {
+			ip = m[1]
+		} else {
+			continue
+		}
+		if ip == "" || strings.HasPrefix(ip, "127.") || ip == "::1" || ip == "0.0.0.0" || ip == "::" {
+			continue
+		}
+		port := ""
+		if m := rePort.FindStringSubmatch(line); m != nil {
+			port = ":" + m[1]
+		}
+		t := ip + port
+		if !seen[t] {
+			seen[t] = true
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 func runCmd(cmd *exec.Cmd, stdout, stderr io.Writer, timeout time.Duration) ExecResult {
@@ -295,6 +404,9 @@ func runCmd(cmd *exec.Cmd, stdout, stderr io.Writer, timeout time.Duration) Exec
 	r.MaxRSSKB = maxRSS(cmd)
 	if cmd.ProcessState != nil {
 		r.ExitCode = cmd.ProcessState.ExitCode()
+		if ws, ok := cmd.ProcessState.Sys().(syscall.WaitStatus); ok && ws.Signaled() {
+			r.Signal = int(ws.Signal())
+		}
 	}
 	if err != nil && r.Err == "" {
 		var ee *exec.ExitError

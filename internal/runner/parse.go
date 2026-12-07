@@ -164,6 +164,8 @@ func parseFormat(o *spec.Output, path string) (*sdk.Table, error) {
 		return parseSAM(o.Name, path)
 	case "picard_metrics":
 		return parsePicardMetrics(o.Name, path)
+	case "fastq":
+		return parseFASTQ(o.Name, path)
 	case "text":
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -497,4 +499,43 @@ func ComputeMetric(m spec.Metric, outputs map[string]*sdk.Table) (float64, error
 		return xs[0], nil
 	}
 	return math.NaN(), fmt.Errorf("unknown stat %q", m.Stat)
+}
+
+// parseFASTQ reads records as rows: name (first word of the header, with a
+// trailing /1 or /2 kept), length, mean_qual (Phred+33) and seq.
+func parseFASTQ(name, path string) (*sdk.Table, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	t := sdk.NewTable(name, "name", "length", "mean_qual", "seq")
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 1<<20), 64<<20)
+	var rec [4]string
+	n := 0
+	for sc.Scan() {
+		rec[n%4] = sc.Text()
+		n++
+		if n%4 != 0 {
+			continue
+		}
+		if !strings.HasPrefix(rec[0], "@") || !strings.HasPrefix(rec[2], "+") {
+			return nil, fmt.Errorf("malformed FASTQ record %d: %.80s", n/4, rec[0])
+		}
+		id := strings.Fields(rec[0][1:] + " ")[0]
+		q := 0.0
+		for i := 0; i < len(rec[3]); i++ {
+			q += float64(rec[3][i]) - 33
+		}
+		mq := "NA"
+		if len(rec[3]) > 0 {
+			mq = sdk.FormatFloat(math.Round(q/float64(len(rec[3]))*100) / 100)
+		}
+		t.AddRow(id, strconv.Itoa(len(rec[1])), mq, rec[1])
+	}
+	if n%4 != 0 {
+		return nil, fmt.Errorf("truncated FASTQ: %d lines", n)
+	}
+	return t, sc.Err()
 }

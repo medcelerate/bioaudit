@@ -74,6 +74,10 @@ func init() {
 		pOutput, sdk.ParamDoc{Name: "column", Doc: "key column (default: output key)"}, pWhere, sdk.ParamDoc{Name: "truth_table", Doc: "named truth table"},
 		sdk.ParamDoc{Name: "truth_where", Doc: "filter on the truth table"}, sdk.ParamDoc{Name: "min_recall", Default: "0"},
 		sdk.ParamDoc{Name: "min_precision", Default: "0"}, sdk.ParamDoc{Name: "min_f1", Default: "0"})
+	reg("interval_overlap", "Overlap-based precision/recall of reported intervals (chrom/start/end, e.g. called peaks) against truth intervals: a call is a true positive if it overlaps a truth interval by at least min_overlap bp (after slop).", intervalOverlap,
+		pOutput, pWhere, sdk.ParamDoc{Name: "truth_table", Default: "(main)"}, sdk.ParamDoc{Name: "truth_where"},
+		sdk.ParamDoc{Name: "min_overlap", Default: "1"}, sdk.ParamDoc{Name: "slop", Default: "0", Doc: "bp added to both sides of truth intervals"},
+		sdk.ParamDoc{Name: "min_recall", Default: "0"}, sdk.ParamDoc{Name: "min_precision", Default: "0"}, sdk.ParamDoc{Name: "min_f1", Default: "0"})
 	reg("variant_concordance", "Variant calls vs truth by CHROM:POS:REF:ALT: precision/recall per type and genotype concordance of true positives.", variantConcordance,
 		pOutput, sdk.ParamDoc{Name: "variant_type", Default: "all", Doc: "snp | indel | all"}, pWhere, sdk.ParamDoc{Name: "truth_table", Default: "(main)"},
 		sdk.ParamDoc{Name: "min_recall", Default: "0"}, sdk.ParamDoc{Name: "min_precision", Default: "0"},
@@ -1285,6 +1289,111 @@ func variantConcordance(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
 		r.Status, r.Message = sdk.Pass, "calls match the planted variants"
 	} else {
 		r.Status, r.Message = sdk.Fail, "calls deviate from the planted variants"
+	}
+	return r
+}
+
+type ival struct {
+	id         string
+	start, end float64
+}
+
+func intervalsOf(t *sdk.Table, label string) (map[string][]ival, int, error) {
+	for _, c := range []string{"chrom", "start", "end"} {
+		if !t.Has(c) {
+			return nil, 0, fmt.Errorf("%s needs column %q (use format: bed or name the columns)", label, c)
+		}
+	}
+	m := map[string][]ival{}
+	for i := 0; i < t.Len(); i++ {
+		id := t.Value(i, "id")
+		if id == "" {
+			id = fmt.Sprintf("%s:%s-%s", t.Value(i, "chrom"), t.Value(i, "start"), t.Value(i, "end"))
+		}
+		c := t.Value(i, "chrom")
+		m[c] = append(m[c], ival{id, sdk.ParseFloat(t.Value(i, "start")), sdk.ParseFloat(t.Value(i, "end"))})
+	}
+	for _, v := range m {
+		sort.Slice(v, func(i, j int) bool { return v[i].start < v[j].start })
+	}
+	return m, t.Len(), nil
+}
+
+func intervalOverlap(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
+	truth, _, err := ctx.TruthTable(a.String("truth_table", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	if truth == nil {
+		return sdk.Skipf("no truth intervals available")
+	}
+	out, err := ctx.Output(a.String("output", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	m, err := sdk.Filter(out, a.String("where", ""))
+	if err != nil {
+		return sdk.Errorf("where: %v", err)
+	}
+	tm, err := sdk.Filter(truth, a.String("truth_where", ""))
+	if err != nil {
+		return sdk.Errorf("truth_where: %v", err)
+	}
+	calls, nCalls, err := intervalsOf(out.Select(m), "output")
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	want, nWant, err := intervalsOf(truth.Select(tm), "truth table")
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	minOv, slop := a.Float("min_overlap", 1), a.Float("slop", 0)
+	hitTruth := map[string]bool{}
+	var c concord
+	for chrom, cs := range calls {
+		ts := want[chrom]
+		for _, x := range cs {
+			hit := false
+			for _, t := range ts { // truth sets are small; linear scan is fine
+				if math.Min(x.end, t.end+slop)-math.Max(x.start, t.start-slop) >= minOv {
+					hit = true
+					hitTruth[t.id] = true
+				}
+			}
+			if hit {
+				c.tp++
+			} else {
+				c.fp++
+				c.extra = append(c.extra, x.id)
+			}
+		}
+	}
+	for _, ts := range want {
+		for _, t := range ts {
+			if !hitTruth[t.id] {
+				c.fn++
+				c.missed = append(c.missed, t.id)
+			}
+		}
+	}
+	sort.Strings(c.missed)
+	sort.Strings(c.extra)
+	c.precision = float64(c.tp) / math.Max(1, float64(nCalls))
+	c.recall = float64(len(hitTruth)) / math.Max(1, float64(nWant))
+	if c.precision+c.recall > 0 {
+		c.f1 = 2 * c.precision * c.recall / (c.precision + c.recall)
+	}
+	c.pLo, c.pHi = stats.Wilson(c.tp, nCalls, 0.95)
+	c.rLo, c.rHi = stats.Wilson(len(hitTruth), nWant, 0.95)
+	r := sdk.CheckResult{}
+	ok := c.report(&r, "", a)
+	r.Observed = fmt.Sprintf("%d calls; precision %s (CI %s–%s), recall %s (CI %s–%s) of %d truth intervals, F1 %.3f",
+		nCalls, pct(c.precision), pct(c.pLo), pct(c.pHi), pct(c.recall), pct(c.rLo), pct(c.rHi), nWant, c.f1)
+	r.Expected = fmt.Sprintf("precision ≥ %s, recall ≥ %s", pct(a.Float("min_precision", 0)), pct(a.Float("min_recall", 0)))
+	if ok {
+		r.Status, r.Message = sdk.Pass, "called intervals match truth"
+	} else {
+		r.Status, r.Message = sdk.Fail, "called intervals deviate from truth"
 	}
 	return r
 }

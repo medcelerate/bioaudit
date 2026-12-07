@@ -24,8 +24,10 @@ func init() {
 			"from two haplotypes carrying planted SNPs and indels (coordinate-sorted SAM with read groups, " +
 			"correct CIGARs and sequencing errors), the truth VCF, a Picard interval_list and a BED of targets. " +
 			"Indels are placed so their representation is unambiguous (no left/right shifting). " +
-			"Truth: one row per variant keyed by CHROM:POS:REF:ALT with vtype and gt_class.",
-		Outputs: []string{"reference", "reads", "truth_vcf", "intervals", "targets"},
+			"Also unaligned paired FASTQs of the same reads. Truth: one row per variant keyed by CHROM:POS:REF:ALT " +
+			"with vtype and gt_class; table `reads` with every read's true chrom/POS (name/1, name/2); scalars " +
+			"duplicate_pairs (Picard definition) and planted_duplicate_pairs.",
+		Outputs: []string{"reference", "reads", "reads_1", "reads_2", "truth_vcf", "intervals", "targets"},
 		Params: []sdk.ParamDoc{
 			{Name: "chroms", Default: "2"}, {Name: "chrom_length", Default: "20000"},
 			{Name: "chr_prefix", Default: "chr"}, {Name: "gc", Default: "0.42"},
@@ -37,6 +39,7 @@ func init() {
 			{Name: "fragment_mean", Default: "300"}, {Name: "fragment_sd", Default: "30"},
 			{Name: "error_rate", Default: "0.001", Doc: "per-base substitution error rate"},
 			{Name: "read_groups", Default: "true", Doc: "add @RG and RG:Z tags (GATK requires them)"},
+			{Name: "duplicate_fraction", Default: "0", Doc: "fraction of fragments given an exact PCR-duplicate copy"},
 			{Name: "sample", Default: "sample1"}, {Name: "seed", Default: "1"},
 		},
 		Fn: genGenome,
@@ -261,6 +264,67 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 		return end
 	}
 	errBases := 0
+	type mate struct {
+		pos        int
+		cigar, seq string
+		qual       string
+		end        int
+		rev        bool
+	}
+	dupFrac := p.Float("duplicate_fraction", 0)
+	var fq1, fq2 []string
+	readsT := sdk.NewTable("reads", "id", "chrom", "pos", "duplicate")
+	dupKeys := map[string]int{}
+	planted := 0
+	emitPair := func(name string, c int, ms [2]mate, reverseFirst bool, isDup bool) {
+		tlen := ms[1].end - ms[0].pos + 1
+		var fq [2]string
+		for k := 0; k < 2; k++ {
+			m, o := ms[k], ms[1-k]
+			flag := 0x1 | 0x2
+			if m.rev {
+				flag |= 0x10
+			} else {
+				flag |= 0x20
+			}
+			isFirst := (k == 0) != reverseFirst
+			mateNo := 2
+			if isFirst {
+				flag |= 0x40
+				mateNo = 1
+			} else {
+				flag |= 0x80
+			}
+			t := tlen
+			if k == 1 {
+				t = -tlen
+			}
+			line := fmt.Sprintf("%s\t%d\t%s\t%d\t60\t%s\t=\t%d\t%d\t%s\t%s", name, flag, names[c], m.pos, m.cigar, o.pos, t, m.seq, m.qual)
+			if rg {
+				line += "\tRG:Z:rg1"
+			}
+			recs = append(recs, rec{c, m.pos, line})
+			// FASTQ holds the read as sequenced (reverse mates reverse-complemented)
+			seq, qual := m.seq, m.qual
+			if m.rev {
+				seq = string(revcomp([]byte(m.seq)))
+				qb := []byte(qual)
+				for a, b := 0, len(qb)-1; a < b; a, b = a+1, b-1 {
+					qb[a], qb[b] = qb[b], qb[a]
+				}
+				qual = string(qb)
+			}
+			fq[mateNo-1] = fmt.Sprintf("@%s\n%s\n+\n%s", name, seq, qual)
+			d := "0"
+			if isDup {
+				d = "1"
+			}
+			readsT.AddRow(fmt.Sprintf("%s/%d", name, mateNo), names[c], strconv.Itoa(m.pos), d)
+		}
+		fq1, fq2 = append(fq1, fq[0]), append(fq2, fq[1])
+		// Picard-style duplicate key: both 5' ends and pair orientation
+		dupKeys[fmt.Sprintf("%d:%d:%d:%v", c, ms[0].pos, ms[1].end, reverseFirst)]++
+	}
 	for i := 0; i < pairs; i++ {
 		c := r.IntN(nc)
 		hs := haps[c][r.IntN(2)]
@@ -269,13 +333,6 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 		start := r.IntN(len(hs.seq) - frag)
 		segs := [2][2]int{{start, start + rl}, {start + frag - rl, start + frag}}
 		reverseFirst := r.IntN(2) == 1 // which mate is read 1
-		type mate struct {
-			pos        int
-			cigar, seq string
-			qual       string
-			end        int
-			rev        bool
-		}
 		var ms [2]mate
 		for k, sg := range segs {
 			pos, cigar := align(hs, sg[0], sg[1])
@@ -291,32 +348,18 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 			}
 			ms[k] = mate{pos: pos, cigar: cigar, seq: string(seq), qual: string(qual), end: refEnd(pos, cigar), rev: k == 1}
 		}
-		tlen := ms[1].end - ms[0].pos + 1
 		name := fmt.Sprintf("pair%07d", i+1)
-		for k := 0; k < 2; k++ {
-			m, o := ms[k], ms[1-k]
-			flag := 0x1 | 0x2
-			if m.rev {
-				flag |= 0x10
-			} else {
-				flag |= 0x20
-			}
-			isFirst := (k == 0) != reverseFirst
-			if isFirst {
-				flag |= 0x40
-			} else {
-				flag |= 0x80
-			}
-			t := tlen
-			if k == 1 {
-				t = -tlen
-			}
-			line := fmt.Sprintf("%s\t%d\t%s\t%d\t60\t%s\t=\t%d\t%d\t%s\t%s", name, flag, names[c], m.pos, m.cigar, o.pos, t, m.seq, m.qual)
-			if rg {
-				line += "\tRG:Z:rg1"
-			}
-			recs = append(recs, rec{c, m.pos, line})
+		emitPair(name, c, ms, reverseFirst, false)
+		// planted PCR duplicates: exact copies of the fragment (RNG only used
+		// when enabled, so other datasets stay identical)
+		if dupFrac > 0 && r.Float64() < dupFrac {
+			planted++
+			emitPair(name+"d", c, ms, reverseFirst, true)
 		}
+	}
+	dupPairs := 0
+	for _, n := range dupKeys {
+		dupPairs += n - 1
 	}
 	sort.SliceStable(recs, func(i, j int) bool {
 		if recs[i].chrom != recs[j].chrom {
@@ -342,6 +385,14 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 		"truth_vcf": filepath.Join(ctx.OutDir, "truth.vcf"),
 		"intervals": filepath.Join(ctx.OutDir, "targets.interval_list"),
 		"targets":   filepath.Join(ctx.OutDir, "targets.bed"),
+		"reads_1":   filepath.Join(ctx.OutDir, "reads_1.fq"),
+		"reads_2":   filepath.Join(ctx.OutDir, "reads_2.fq"),
+	}
+	if err := writeLines(files["reads_1"], fq1); err != nil {
+		return nil, err
+	}
+	if err := writeLines(files["reads_2"], fq2); err != nil {
+		return nil, err
 	}
 	if err := writeFASTA(files["reference"], names, refs); err != nil {
 		return nil, err
@@ -401,7 +452,12 @@ func genGenome(ctx *sdk.GenContext) (*sdk.GenResult, error) {
 		return nil, err
 	}
 	sc["mean_coverage"] = float64(2*pairs*rl) / float64(L*nc)
-	return &sdk.GenResult{Files: files, Truth: truth, TruthKey: "id", Scalars: sc}, nil
+	sc["planted_duplicate_pairs"] = float64(planted)
+	sc["duplicate_pairs"] = float64(dupPairs) // planted + coincidental, by Picard's definition
+	sc["total_pairs"] = float64(pairs + planted)
+	sc["genome_length"] = float64(L * nc)
+	return &sdk.GenResult{Files: files, Truth: truth, TruthKey: "id", Scalars: sc,
+		Tables: map[string]sdk.TruthTable{"reads": {Table: readsT, Key: "id"}}}, nil
 }
 
 // fastaIndex copies a FASTA and writes .fai and .dict next to the copy.

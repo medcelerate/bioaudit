@@ -421,7 +421,7 @@ func (t *Tool) PreparedBy(name string) bool {
 }
 
 // BuiltinFormats are the output formats bioaudit parses itself.
-var BuiltinFormats = []string{"tsv", "csv", "bed", "vcf", "sam", "text", "json", "picard_metrics"}
+var BuiltinFormats = []string{"tsv", "csv", "bed", "vcf", "sam", "text", "json", "picard_metrics", "fastq"}
 
 // KnownFormat reports whether an output format is built in or registered.
 func KnownFormat(f string) bool {
