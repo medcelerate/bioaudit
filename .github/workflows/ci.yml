@@ -161,17 +161,24 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           docker system prune -af > /dev/null
           df -h /
-      - name: Audit DESeq2 1.50 (Bioc 3.22, as in the paper) and devel
-        run: bin/bioaudit run deseq2 --version 1.50 --version 1.55 --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
+      - name: Audit DESeq2 1.50 (Bioc 3.22, as in the paper), Bioc devel and GitHub devel
+        run: bin/bioaudit run deseq2 --version 1.50 --version 1.55 --version 1.55.3 --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
       - name: Expected outcomes
         run: |
           bin/bioaudit assert deseq2 \
             'spike-8v8/cooks-refit-happened=PASS' \
             'spike-8v8/shrink-sign-vs-mle=XFAIL' \
             'reject-non-integer-counts/exit_status=PASS'
-          # 1.50 has no useReplaced option; devel's opt-in fix must remove the sign flips
-          bin/bioaudit assert deseq2 --version 1.50 'spike-8v8/replaced-shrink-sign-vs-mle=SKIP'
-          bin/bioaudit assert deseq2 --version 1.55 'spike-8v8/replaced-shrink-sign-vs-mle=PASS'
+          # useReplaced=TRUE exists only in the GitHub version (not yet in Bioconductor
+          # devel); where it exists, the opt-in fix must remove the sign flips.
+          bin/bioaudit assert deseq2 --version 1.50 --version 1.55 'spike-8v8/replaced-shrink-sign-vs-mle=SKIP'
+          bin/bioaudit assert deseq2 --version 1.55.3 'spike-8v8/replaced-shrink-sign-vs-mle=PASS'
+          # the static provenance rule must flag the pre-fix lfcShrink, and the
+          # tool-specific rule the opt-in default of the GitHub version
+          f=$(ls -t reports/deseq2/*-1.50/result.json | head -1)
+          jq -e '[.static.result.findings[] | select(.rule_id=="BIO-PROV-002" and .function=="lfcShrink")] | length >= 1' "$f"
+          f=$(ls -t reports/deseq2/*-1.55.3/result.json | head -1)
+          jq -e '[.static.result.findings[] | select(.rule_id=="DESEQ2-001")] | length >= 1' "$f"
       - name: Lineage
         if: always()
         run: bin/bioaudit lineage deseq2

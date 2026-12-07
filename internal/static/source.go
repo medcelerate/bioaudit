@@ -56,6 +56,10 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 	if unsafeRef.MatchString(ref) {
 		return "", "", fmt.Errorf("unsafe git ref %q", ref)
 	}
+	gitURL, err := spec.Render("source.git", src.Git, data)
+	if err != nil {
+		return "", "", err
+	}
 	key := ref
 	if key == "" {
 		key = "HEAD"
@@ -64,9 +68,12 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 	if err != nil {
 		return "", "", err
 	}
+	if gitURL != src.Git { // templated URL: keep checkouts of different repos apart
+		key = strings.NewReplacer("https://", "", "/", "_", ":", "_").Replace(gitURL) + "@" + key
+	}
 	dir := filepath.Join(absCache, "src", t.Name, strings.ReplaceAll(key, "/", "_"))
 	if _, err := os.Stat(filepath.Join(dir, ".bioaudit-ok")); err == nil {
-		return dir, describe(src.Git, ref, dir), nil
+		return dir, describe(gitURL, ref, dir), nil
 	}
 	os.RemoveAll(dir)
 	if err := os.MkdirAll(filepath.Dir(dir), 0o755); err != nil {
@@ -88,17 +95,17 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 	parent := filepath.Dir(dir)
 	var cerr error
 	if ref == "" {
-		cerr = run(parent, "clone", "--quiet", "--depth", "1", src.Git, dir)
+		cerr = run(parent, "clone", "--quiet", "--depth", "1", gitURL, dir)
 	} else {
-		cerr = run(parent, "clone", "--quiet", "--depth", "1", "--branch", ref, src.Git, dir)
+		cerr = run(parent, "clone", "--quiet", "--depth", "1", "--branch", ref, gitURL, dir)
 		if cerr != nil { // maybe a commit hash or "v"-less tag
 			os.RemoveAll(dir)
 			os.MkdirAll(dir, 0o755)
 			if err := run(dir, "init", "--quiet"); err != nil {
 				return "", "", err
 			}
-			if err := run(dir, "fetch", "--quiet", "--depth", "1", src.Git, ref); err != nil {
-				return "", "", fmt.Errorf("could not fetch %s at %q: %v (first attempt: %v)", src.Git, ref, err, cerr)
+			if err := run(dir, "fetch", "--quiet", "--depth", "1", gitURL, ref); err != nil {
+				return "", "", fmt.Errorf("could not fetch %s at %q: %v (first attempt: %v)", gitURL, ref, err, cerr)
 			}
 			cerr = run(dir, "checkout", "--quiet", "FETCH_HEAD")
 		}
@@ -107,7 +114,7 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 		return "", "", cerr
 	}
 	os.WriteFile(filepath.Join(dir, ".bioaudit-ok"), nil, 0o644)
-	return dir, describe(src.Git, ref, dir), nil
+	return dir, describe(gitURL, ref, dir), nil
 }
 
 func describe(url, ref, dir string) string {

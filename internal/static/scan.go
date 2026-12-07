@@ -212,9 +212,10 @@ func pyFunctions(p *prepared) []function {
 }
 
 type fstart struct {
-	name string
-	line int // 0-based line of the header
-	col  int // column to search for the opening brace from
+	name  string
+	line  int  // 0-based line of the header
+	col   int  // column to search for the opening brace from
+	paren bool // col is just inside "function(": skip the argument list first (R)
 }
 
 func rFunctionStarts(p *prepared) []fstart {
@@ -223,7 +224,7 @@ func rFunctionStarts(p *prepared) []fstart {
 		raw := p.code[i]
 		if locs := rFunc.FindAllStringSubmatchIndex(l, -1); locs != nil {
 			for _, loc := range locs {
-				out = append(out, fstart{name: l[loc[2]:loc[3]], line: i, col: loc[1]})
+				out = append(out, fstart{name: l[loc[2]:loc[3]], line: i, col: loc[1], paren: true})
 			}
 			continue
 		}
@@ -232,7 +233,7 @@ func rFunctionStarts(p *prepared) []fstart {
 			if m := rMethod.FindStringSubmatch(raw); m != nil {
 				name = m[1]
 			}
-			out = append(out, fstart{name: name, line: i, col: loc[1]})
+			out = append(out, fstart{name: name, line: i, col: loc[1], paren: true})
 		}
 	}
 	return out
@@ -324,6 +325,47 @@ func lineStart(s string, off int) int {
 func braceFunctions(p *prepared, starts []fstart) []function {
 	var out []function
 	for _, s := range starts {
+		if s.paren {
+			// R: skip the (possibly multi-line) argument list, then the body
+			// is a { block } or a single expression on the closing line.
+			li, ci, depth := s.line, s.col, 1
+			for depth > 0 && li < len(p.masked) {
+				for ; ci < len(p.masked[li]) && depth > 0; ci++ {
+					switch p.masked[li][ci] {
+					case '(':
+						depth++
+					case ')':
+						depth--
+					}
+				}
+				if depth > 0 {
+					li, ci = li+1, 0
+				}
+			}
+			// next non-space character
+			nl, nc := li, ci
+			for nl < len(p.masked) {
+				rest := strings.TrimLeft(p.masked[nl][min(nc, len(p.masked[nl])):], " \t")
+				if rest != "" {
+					if rest[0] != '{' {
+						nl = -1
+					} else {
+						nc = len(p.masked[nl]) - len(rest)
+					}
+					break
+				}
+				nl, nc = nl+1, 0
+			}
+			if nl < 0 || nl >= len(p.masked) {
+				out = append(out, function{name: s.name, start: s.line + 1, end: min(li, len(p.masked)-1) + 1})
+				continue
+			}
+			body := braceFunctions(p, []fstart{{name: s.name, line: nl, col: nc}})
+			if len(body) == 1 {
+				out = append(out, function{name: s.name, start: s.line + 1, end: body[0].end})
+			}
+			continue
+		}
 		depth := 0
 		opened := false
 		end := s.line

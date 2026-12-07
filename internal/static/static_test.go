@@ -32,7 +32,11 @@ class DeseqStats:
             pass
 `
 
-const rSrc = `lfcShrink <- function(dds, coef, type = "apeglm") {
+const rSrc = `lfcShrink <- function(dds, coef,
+                      contrast, res,
+                      type = c("apeglm", "ashr", "normal"),
+                      lfcThreshold = 0,
+                      svalue = FALSE) {
   # counts(dds) in a comment should not matter
   Y <- counts(dds)
   fit <- apeglm(Y = Y, x = design)
@@ -115,8 +119,8 @@ func TestAnalyze(t *testing.T) {
 	}
 	// R variant: lfcShrink flagged, getContrast (uses replaceCounts) not
 	r := by["BIO-PROV-002"]
-	if len(r) != 1 || r[0].Function != "lfcShrink" || r[0].Line != 3 {
-		t.Fatalf("BIO-PROV-002: want lfcShrink line 3, got %+v", r)
+	if len(r) != 1 || r[0].Function != "lfcShrink" || r[0].Line != 7 {
+		t.Fatalf("BIO-PROV-002 (multi-line signature): want lfcShrink line 7, got %+v", r)
 	}
 	if len(by["NUM-003"]) != 1 || by["NUM-003"][0].Line != 21 {
 		t.Fatalf("NUM-003 (ddof, with one suppressed): %+v", by["NUM-003"])

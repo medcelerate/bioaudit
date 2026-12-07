@@ -13,12 +13,19 @@ tags: [rna-seq, differential-expression, bioconductor]
 
 versions:
   default: "1.50"
-  matrix: ["1.50", "1.54", "1.55"]
+  # 1.55.3 is the GitHub development version with the upstream mitigation
+  # (lfcShrink(useReplaced=TRUE), Dec 2026), installed into the devel image.
+  matrix: ["1.50", "1.54", "1.55", "1.55.3"]
   # DESeq2 version -> Bioconductor release (docker tag and git branch)
   vars:
+    "*": {git: "https://git.bioconductor.org/packages/DESeq2", post: "true"}
     "1.50": {bioc: RELEASE_3_22}
     "1.54": {bioc: RELEASE_3_24}
     "1.55": {bioc: devel}
+    "1.55.3":
+      bioc: devel
+      git: "https://github.com/thelovelab/DESeq2"
+      post: "Rscript -e 'BiocManager::install(\"thelovelab/DESeq2\", ask = FALSE, update = FALSE, force = TRUE)'"
   detect:
     command: "Rscript -e 'cat(as.character(packageVersion(\"DESeq2\")))'"
     regex: '([0-9]+\.[0-9]+\.[0-9]+)'
@@ -28,10 +35,11 @@ environment:
   image: "bioconductor/bioconductor_docker:{{.Vars.bioc}}"
   setup:
     - Rscript -e 'BiocManager::install(c("DESeq2", "apeglm"), ask = FALSE, update = FALSE)'
+    - "{{.Vars.post}}"
     - Rscript -e 'library(DESeq2); library(apeglm)'
 
 source:
-  git: https://git.bioconductor.org/packages/DESeq2
+  git: "{{.Vars.git}}"
   ref: "{{.Vars.bioc}}"
   include: ["R/**"]
 static:
