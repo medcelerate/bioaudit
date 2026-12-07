@@ -215,10 +215,16 @@ func (t *Tool) Validate() []error {
 			add("duplicate output %q", o.Name)
 		}
 		outputs[o.Name] = true
-		switch o.Format {
-		case "tsv", "csv", "bed", "vcf", "text", "json":
-		default:
-			add("output %q: unknown format %q (tsv, csv, bed, vcf, text, json)", o.Name, o.Format)
+		if !KnownFormat(o.Format) {
+			add("output %q: unknown format %q (%s, or one registered by a Go hook)", o.Name, o.Format, strings.Join(BuiltinFormats, ", "))
+		}
+		if o.Convert != nil && o.Convert.Format != "" && !KnownFormat(o.Convert.Format) {
+			add("output %q: unknown convert.format %q", o.Name, o.Convert.Format)
+		}
+		for col, tpl := range o.Derive {
+			if !strings.Contains(tpl, "{") {
+				add("output %q: derive.%s should reference columns like {chrom}", o.Name, col)
+			}
 		}
 		for col, re := range o.Extract {
 			r, err := regexp.Compile(re)
@@ -242,11 +248,39 @@ func (t *Tool) Validate() []error {
 		for n := range inputs {
 			data.In[n] = "x"
 		}
+		for _, st := range t.Prepare {
+			data.In[st.Name] = "x"
+		}
 		for n := range outputs {
 			data.Out[n] = "x"
 		}
 		if _, err := Render("command", t.Command, data); err != nil && !strings.Contains(err.Error(), ".Params") && !strings.Contains(err.Error(), ".Vars") {
 			add("command: %v", err)
+		}
+	}
+	for i, st := range t.Prepare {
+		where := fmt.Sprintf("prepare[%d] (%s)", i, st.Name)
+		if st.Name == "" {
+			add("%s: needs `name:` (the input it produces)", where)
+		}
+		n := 0
+		for _, set := range []bool{st.Use != "", st.Command != "", st.CWL != nil} {
+			if set {
+				n++
+			}
+		}
+		if n != 1 {
+			add("%s: set exactly one of use, command or cwl", where)
+		}
+		if st.Use != "" {
+			if _, ok := sdk.LookupAdapter(st.Use); !ok {
+				add("%s: unknown adapter %q (see `bioaudit adapters`)", where, st.Use)
+			}
+		}
+		if st.CWL != nil {
+			for _, e := range ValidateCWLStep(t, st) {
+				add("%s: %v", where, e)
+			}
 		}
 	}
 	metricNames := map[string]bool{}
@@ -361,10 +395,43 @@ type TemplateData struct {
 	OutDir    string
 	SourceDir string
 	OutFile   string
+	Target    string // prepare/convert: where the result goes
+	Path      string // convert: the original output
 	Vars      map[string]string
 	In        map[string]string
 	Out       map[string]string
 	Params    map[string]any
+}
+
+// PreparedBy reports whether a prepare step produces the named input.
+func (t *Tool) PreparedBy(name string) bool {
+	for _, st := range t.Prepare {
+		if st.Name == name {
+			return true
+		}
+		if st.CWL != nil {
+			for _, n := range st.CWL.Outputs {
+				if n == name {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// BuiltinFormats are the output formats bioaudit parses itself.
+var BuiltinFormats = []string{"tsv", "csv", "bed", "vcf", "sam", "text", "json", "picard_metrics"}
+
+// KnownFormat reports whether an output format is built in or registered.
+func KnownFormat(f string) bool {
+	for _, b := range BuiltinFormats {
+		if b == f {
+			return true
+		}
+	}
+	_, ok := sdk.LookupFormat(f)
+	return ok
 }
 
 // VarsFor returns the per-version template variables.
@@ -388,7 +455,9 @@ func (t *Tool) Data(version, envDir string) TemplateData {
 // Render executes a template string; missing keys are errors.
 func Render(name, text string, data TemplateData) (string, error) {
 	tpl, err := template.New(name).Option("missingkey=error").Funcs(template.FuncMap{
-		"q": shellQuote,
+		"q":         shellQuote,
+		"hasSuffix": strings.HasSuffix,
+		"hasPrefix": strings.HasPrefix,
 	}).Parse(text)
 	if err != nil {
 		return "", err

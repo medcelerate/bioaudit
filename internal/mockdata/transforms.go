@@ -5,6 +5,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -293,4 +294,145 @@ func dropColumn(ctx *sdk.TransformContext) (map[string]string, error) {
 		}
 		return out, nil
 	})
+}
+
+func init() {
+	reg := func(name, doc string, params []sdk.ParamDoc, fn sdk.TransformFunc) {
+		sdk.RegisterTransform(sdk.TransformInfo{Name: name, Doc: doc, Params: params, Fn: fn})
+	}
+	inputParam := sdk.ParamDoc{Name: "input", Doc: "which input file to transform"}
+	reg("replace_text", "Regex find/replace on every line of a file, e.g. rename contigs in one file only (contig mismatch between reference, reads and annotation).",
+		[]sdk.ParamDoc{inputParam, {Name: "pattern"}, {Name: "replace"}, {Name: "skip_prefix", Doc: "leave lines starting with this untouched"}}, replaceText)
+	reg("swap_inputs", "Swap two inputs, e.g. read 1 and read 2 FASTQ files (strand-specific counts must swap).",
+		[]sdk.ParamDoc{{Name: "a"}, {Name: "b"}}, swapInputs)
+	reg("permute_fastq_pairs", "Shuffle the order of FASTQ records, applying the same permutation to every listed mate file so pairs stay in sync.",
+		[]sdk.ParamDoc{{Name: "inputs", Doc: "list of FASTQ inputs (e.g. [reads_1, reads_2])"}}, permuteFastqPairs)
+	reg("drop_fastq_records", "Remove some FASTQ records from one file only, so mates no longer pair up (corruption).",
+		[]sdk.ParamDoc{inputParam, {Name: "count", Default: "10"}}, dropFastqRecords)
+}
+
+func replaceText(ctx *sdk.TransformContext) (map[string]string, error) {
+	re, err := regexp.Compile(ctx.Args.String("pattern", ""))
+	if err != nil {
+		return nil, err
+	}
+	repl, skip := ctx.Args.String("replace", ""), ctx.Args.String("skip_prefix", "")
+	return rewrite(ctx, func(lines []string, _ *stats.RNG) ([]string, error) {
+		out := make([]string, len(lines))
+		for i, l := range lines {
+			if skip != "" && strings.HasPrefix(l, skip) {
+				out[i] = l
+				continue
+			}
+			out[i] = re.ReplaceAllString(l, repl)
+		}
+		return out, nil
+	})
+}
+
+func swapInputs(ctx *sdk.TransformContext) (map[string]string, error) {
+	a, b := ctx.Args.String("a", ""), ctx.Args.String("b", "")
+	pa, okA := ctx.Files[a]
+	pb, okB := ctx.Files[b]
+	if !okA || !okB {
+		return nil, fmt.Errorf("swap_inputs: need inputs %q and %q", a, b)
+	}
+	files := map[string]string{}
+	for k, v := range ctx.Files {
+		files[k] = v
+	}
+	files[a], files[b] = pb, pa
+	return files, nil
+}
+
+func readFastq(path string) ([][4]string, error) {
+	lines, err := readLines(path)
+	if err != nil {
+		return nil, err
+	}
+	if len(lines)%4 != 0 {
+		return nil, fmt.Errorf("%s: %d lines is not a multiple of 4", path, len(lines))
+	}
+	recs := make([][4]string, len(lines)/4)
+	for i := range recs {
+		copy(recs[i][:], lines[4*i:4*i+4])
+	}
+	return recs, nil
+}
+
+func writeFastq(path string, recs [][4]string) error {
+	lines := make([]string, 0, 4*len(recs))
+	for _, r := range recs {
+		lines = append(lines, r[:]...)
+	}
+	return writeLines(path, lines)
+}
+
+func permuteFastqPairs(ctx *sdk.TransformContext) (map[string]string, error) {
+	ins := ctx.Args.Strings("inputs")
+	if len(ins) == 0 {
+		return nil, fmt.Errorf("permute_fastq_pairs: set inputs: [reads_1, reads_2]")
+	}
+	files := map[string]string{}
+	for k, v := range ctx.Files {
+		files[k] = v
+	}
+	var perm []int
+	for _, in := range ins {
+		p, ok := ctx.Files[in]
+		if !ok {
+			return nil, fmt.Errorf("permute_fastq_pairs: no input %q", in)
+		}
+		recs, err := readFastq(p)
+		if err != nil {
+			return nil, err
+		}
+		if perm == nil {
+			perm = stats.NewRNG(ctx.Seed).Perm(len(recs))
+		}
+		if len(perm) != len(recs) {
+			return nil, fmt.Errorf("permute_fastq_pairs: mate files differ in length")
+		}
+		out := make([][4]string, len(recs))
+		for i, j := range perm {
+			out[i] = recs[j]
+		}
+		dst := filepath.Join(ctx.OutDir, filepath.Base(p))
+		if err := writeFastq(dst, out); err != nil {
+			return nil, err
+		}
+		files[in] = dst
+	}
+	return files, nil
+}
+
+func dropFastqRecords(ctx *sdk.TransformContext) (map[string]string, error) {
+	name, path, err := target(ctx)
+	if err != nil {
+		return nil, err
+	}
+	recs, err := readFastq(path)
+	if err != nil {
+		return nil, err
+	}
+	drop := map[int]bool{}
+	for _, i := range stats.NewRNG(ctx.Seed).Choose(len(recs), ctx.Args.Int("count", 10)) {
+		drop[i] = true
+	}
+	var kept [][4]string
+	for i, r := range recs {
+		if !drop[i] {
+			kept = append(kept, r)
+		}
+	}
+	dst := filepath.Join(ctx.OutDir, filepath.Base(path))
+	if err := writeFastq(dst, kept); err != nil {
+		return nil, err
+	}
+	files := map[string]string{}
+	for k, v := range ctx.Files {
+		files[k] = v
+	}
+	files[name] = dst
+	return files, nil
 }

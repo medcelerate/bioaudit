@@ -16,8 +16,11 @@ Milestones are tracked on GitHub: https://github.com/medcelerate/bioaudit/milest
 | M9 | Example tools & docs | pydeseq2, deseq2 (Docker), bedtools merge, samtools flagstat; docs | ✅ v0.1.0 |
 | M10 | CI green & release | all jobs green, reports as artifacts, v0.1.0 tag | ✅ v0.1.0 |
 
+| M11 | Non-standard I/O | prepare steps (native adapters, commands, CWL documents), coherent genome/RNA-seq generators with multiple truth tables, VCF/SAM/Picard/gzip/convert/derive outputs, variant & set concordance; STAR, GATK HaplotypeCaller, bcftools call audits | ✅ |
+
 ## Next
 
+* **CWL beyond preprocessing**: run whole tools defined in CWL (`command:` replaced by a CWL document), import test inputs from CWL job files.
 * **More tools**: edgeR/limma-voom (the paper's "Part 2"), salmon/kallisto
   quantification vs simulated reads, featureCounts/HTSeq, MACS2 peaks,
   GATK/bcftools variant calling vs truth VCFs, scanpy/Seurat normalization.

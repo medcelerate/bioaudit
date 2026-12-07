@@ -24,6 +24,8 @@ func TestFilter(t *testing.T) {
 		"lfc * 2 >= -1":                        "1011",
 		"":                                     "1111",
 		"label != \"down\" and sign(lfc) == 1": "1010",
+		"startswith(gene, 'g') and not endswith(label, 'wn')": "1010",
+		"contains(label, 'o') and len(gene) == 2":             "0101",
 	}
 	for expr, want := range cases {
 		m, err := Filter(tb, expr)

@@ -138,3 +138,34 @@ func TestKnownIssues(t *testing.T) {
 		t.Fatalf("fixed issue not XPASS: %+v", tr.Checks)
 	}
 }
+
+// TestPrepareSteps exercises the three ways to prepare inputs: a native
+// adapter (FASTA index + dict), a shell command and a CWL document.
+func TestPrepareSteps(t *testing.T) {
+	if _, err := exec.LookPath("cwltool"); err != nil {
+		t.Skip("cwltool not installed")
+	}
+	work := t.TempDir()
+	tools := filepath.Join(work, "tools")
+	if err := exec.Command("cp", "-r", "testdata/tools", tools).Run(); err != nil {
+		t.Fatal(err)
+	}
+	tool, err := spec.Find(tools, "prep-fixture")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if errs := tool.Validate(); len(errs) > 0 {
+		t.Fatalf("fixture invalid: %v", errs)
+	}
+	runs, err := RunTool(tool, Options{WorkDir: filepath.Join(work, "w"), ReportsDir: filepath.Join(work, "r"), NoPDF: true, NoLineage: true, Log: io.Discard})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tr := range runs[0].Tests {
+		for _, c := range tr.Checks {
+			if c.Status != sdk.Pass {
+				t.Errorf("%s/%s = %s: %s %s (%s)", tr.Name, c.ID, c.Status, c.Observed, c.Message, tr.Error)
+			}
+		}
+	}
+}

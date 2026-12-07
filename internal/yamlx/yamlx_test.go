@@ -125,3 +125,16 @@ func TestErrorHasLine(t *testing.T) {
 		t.Fatalf("want line 4 in error, got %v", err)
 	}
 }
+
+func TestMultilinePlain(t *testing.T) {
+	var v struct {
+		Doc  string `yaml:"doc"`
+		Next string `yaml:"next"`
+	}
+	if err := Unmarshal("x", []byte("doc: Sort and index\n  a BAM file\n  for GATK\nnext: x\n"), &v); err != nil {
+		t.Fatal(err)
+	}
+	if v.Doc != "Sort and index a BAM file for GATK" || v.Next != "x" {
+		t.Fatalf("%+v", v)
+	}
+}

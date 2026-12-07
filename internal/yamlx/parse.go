@@ -350,7 +350,39 @@ func (p *parser) parseInline(l srcLine, val string, parentIndent int) (*Node, er
 		}
 		return node, nil
 	}
+	// multi-line plain scalar: more-indented continuation lines are folded
+	// with spaces (common in CWL `doc:` fields)
+	if val[0] != '"' && val[0] != '\'' {
+		for {
+			save := p.pos
+			p.skip()
+			if p.pos >= len(p.lines) {
+				p.pos = save
+				break
+			}
+			nl := p.lines[p.pos]
+			if p.pos != save && p.pos > save && blankBetween(p, save, p.pos) {
+				p.pos = save // a blank line ends the scalar
+				break
+			}
+			if nl.indent <= parentIndent || isDash(nl.text) || looksLikeMapEntry(nl.text) {
+				p.pos = save
+				break
+			}
+			val += " " + strings.TrimSpace(nl.text)
+			p.pos++
+		}
+	}
 	return scalar(val, l.num, p.file)
+}
+
+func blankBetween(p *parser, from, to int) bool {
+	for i := from; i < to; i++ {
+		if strings.TrimSpace(p.lines[i].raw) == "" {
+			return true
+		}
+	}
+	return false
 }
 
 func scalar(val string, line int, file string) (*Node, error) {

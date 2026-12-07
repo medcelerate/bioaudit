@@ -157,6 +157,8 @@ type CheckContext struct {
 	Truth        *Table
 	TruthKey     string
 	TruthScalars map[string]float64
+	// TruthTables are extra named truth tables.
+	TruthTables map[string]TruthTable
 	// Params are the generator parameters.
 	Params Args
 	// Metrics computed for this execution (tool.yaml `metrics`).
@@ -216,6 +218,47 @@ func (c *CheckContext) WithTruth(output string) (*Table, error) {
 		return out, nil
 	}
 	j, _, err := t.Join(key, c.Truth, c.TruthKey, "truth.")
+	return j, err
+}
+
+// TruthTable returns the named truth table ("" = the main one).
+func (c *CheckContext) TruthTable(name string) (*Table, string, error) {
+	if name == "" {
+		return c.Truth, c.TruthKey, nil
+	}
+	tt, ok := c.TruthTables[name]
+	if !ok {
+		if c.Truth == nil && len(c.TruthTables) == 0 {
+			return nil, "", nil
+		}
+		names := make([]string, 0, len(c.TruthTables))
+		for k := range c.TruthTables {
+			names = append(names, k)
+		}
+		sort.Strings(names)
+		return nil, "", fmt.Errorf("no truth table %q (have: %s)", name, strings.Join(names, ", "))
+	}
+	return tt.Table, tt.Key, nil
+}
+
+// WithTruthTable joins an output with a named truth table (prefix "truth.").
+func (c *CheckContext) WithTruthTable(output, table string) (*Table, error) {
+	if table == "" {
+		return c.WithTruth(output)
+	}
+	t, err := c.Output(output)
+	if err != nil {
+		return nil, err
+	}
+	tt, key, err := c.TruthTable(table)
+	if err != nil || tt == nil {
+		return t, err
+	}
+	okey := c.Keys[output]
+	if okey == "" {
+		return nil, fmt.Errorf("output %q needs a `key:` to join with truth table %q", output, table)
+	}
+	j, _, err := t.Join(okey, tt, key, "truth.")
 	return j, err
 }
 
@@ -358,6 +401,15 @@ type GenResult struct {
 	TruthKey string
 	// Scalars are dataset-level truths (e.g. n_de, total_reads).
 	Scalars map[string]float64
+	// Tables are extra named truth tables (e.g. "junctions", "reads");
+	// checks select one with `truth_table: <name>`.
+	Tables map[string]TruthTable
+}
+
+// TruthTable is a named truth table with its key column.
+type TruthTable struct {
+	Table *Table
+	Key   string
 }
 
 // GeneratorFunc produces a mock dataset.
@@ -486,6 +538,103 @@ func Transforms() []TransformInfo {
 	out := make([]TransformInfo, 0, len(transforms))
 	for _, t := range transforms {
 		out = append(out, t)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+	return out
+}
+
+// AdapterContext is passed to a native input adapter (a `prepare` step with
+// `use:`). It reads Path and writes into Dir, returning the new path.
+type AdapterContext struct {
+	Input string // input name
+	Path  string // current file (or folder)
+	Dir   string // empty folder for results
+	Args  Args
+}
+
+// AdapterFunc prepares an input natively, e.g. indexes a FASTA. It returns
+// the path the tool should use from now on.
+type AdapterFunc func(ctx *AdapterContext) (string, error)
+
+// AdapterInfo describes a registered adapter.
+type AdapterInfo struct {
+	Name   string
+	Doc    string
+	Params []ParamDoc
+	Fn     AdapterFunc
+}
+
+// FormatFunc parses an output file into a table.
+type FormatFunc func(path string, args Args) (*Table, error)
+
+// FormatInfo describes a registered output format.
+type FormatInfo struct {
+	Name string
+	Doc  string
+	Fn   FormatFunc
+}
+
+var (
+	adapters = map[string]AdapterInfo{}
+	formats  = map[string]FormatInfo{}
+)
+
+// RegisterAdapter adds a native input adapter usable as `prepare: [{use: <name>}]`.
+func RegisterAdapter(info AdapterInfo) {
+	mu.Lock()
+	defer mu.Unlock()
+	if _, dup := adapters[info.Name]; dup {
+		panic("bioaudit: adapter registered twice: " + info.Name)
+	}
+	adapters[info.Name] = info
+}
+
+// LookupAdapter finds an adapter.
+func LookupAdapter(name string) (AdapterInfo, bool) {
+	mu.RLock()
+	defer mu.RUnlock()
+	a, ok := adapters[name]
+	return a, ok
+}
+
+// Adapters lists adapters sorted by name.
+func Adapters() []AdapterInfo {
+	mu.RLock()
+	defer mu.RUnlock()
+	out := make([]AdapterInfo, 0, len(adapters))
+	for _, a := range adapters {
+		out = append(out, a)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+	return out
+}
+
+// RegisterFormat adds an output format usable as `format: <name>`; use it
+// for tool-specific file layouts that delimited/text parsing cannot handle.
+func RegisterFormat(info FormatInfo) {
+	mu.Lock()
+	defer mu.Unlock()
+	if _, dup := formats[info.Name]; dup {
+		panic("bioaudit: format registered twice: " + info.Name)
+	}
+	formats[info.Name] = info
+}
+
+// LookupFormat finds a registered output format.
+func LookupFormat(name string) (FormatInfo, bool) {
+	mu.RLock()
+	defer mu.RUnlock()
+	f, ok := formats[name]
+	return f, ok
+}
+
+// Formats lists registered output formats.
+func Formats() []FormatInfo {
+	mu.RLock()
+	defer mu.RUnlock()
+	out := make([]FormatInfo, 0, len(formats))
+	for _, f := range formats {
+		out = append(out, f)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out

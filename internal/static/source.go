@@ -94,10 +94,14 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 	}
 	parent := filepath.Dir(dir)
 	var cerr error
+	sparse := []string{}
+	if len(src.Sparse) > 0 {
+		sparse = []string{"--filter=blob:none", "--sparse"}
+	}
 	if ref == "" {
-		cerr = run(parent, "clone", "--quiet", "--depth", "1", gitURL, dir)
+		cerr = run(parent, append(append([]string{"clone", "--quiet", "--depth", "1"}, sparse...), gitURL, dir)...)
 	} else {
-		cerr = run(parent, "clone", "--quiet", "--depth", "1", "--branch", ref, gitURL, dir)
+		cerr = run(parent, append(append([]string{"clone", "--quiet", "--depth", "1", "--branch", ref}, sparse...), gitURL, dir)...)
 		if cerr != nil { // maybe a commit hash or "v"-less tag
 			os.RemoveAll(dir)
 			os.MkdirAll(dir, 0o755)
@@ -109,6 +113,9 @@ func FetchSource(t *spec.Tool, version, envDir, cacheDir string) (string, string
 			}
 			cerr = run(dir, "checkout", "--quiet", "FETCH_HEAD")
 		}
+	}
+	if cerr == nil && len(src.Sparse) > 0 {
+		cerr = run(dir, append([]string{"sparse-checkout", "set"}, src.Sparse...)...)
 	}
 	if cerr != nil {
 		return "", "", cerr

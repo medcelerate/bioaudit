@@ -1,0 +1,86 @@
+# bcftools mpileup + call: germline variant calling.
+# Non-standard I/O: reads arrive as SAM and are sorted/indexed into BAM by a
+# prepare command (samtools); the reference is indexed natively; output is a
+# bgzipped VCF parsed transparently.
+name: bcftools-call
+title: bcftools mpileup | call -mv
+description: Multiallelic germline variant calling from pileups with bcftools.
+homepage: https://github.com/samtools/bcftools
+language: c
+tags: [variant-calling, germline]
+
+versions:
+  detect:
+    command: bcftools --version
+    regex: 'bcftools ([0-9][0-9.]*)'
+environment:
+  kind: host
+  check: bcftools --version && samtools --version
+
+source:
+  git: https://github.com/samtools/bcftools
+  ref: "{{.Version}}"
+  include: ["*.c", "*.h"]
+static:
+  fail_on: none
+
+prepare:
+  - name: reference
+    use: fasta_index
+  - name: reads
+    produces: reads.bam
+    command: "samtools sort -o {{.Target}} {{.In.reads}} && samtools index {{.Target}}"
+
+command: >-
+  bcftools mpileup -f {{.In.reference}} -a AD,DP -Ou -o {{.OutDir}}/pileup.bcf {{.In.reads}} &&
+  bcftools call -mv -Oz -o {{.Out.calls}} {{.OutDir}}/pileup.bcf
+timeout: 10m
+
+inputs:
+  - {name: reference, format: fasta}
+  - {name: reads, format: sam-or-bam}
+outputs:
+  - name: calls
+    file: calls.vcf.gz
+    format: vcf
+    key: id
+    swing: {columns: [QUAL]}
+
+metrics:
+  - {name: n_calls, output: calls, stat: count}
+
+tests:
+  - name: germline-30x
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: variant_concordance, id: snps, output: calls, variant_type: snp, min_recall: 0.97, min_precision: 0.97, min_genotype_concordance: 0.97}
+      - {type: variant_concordance, id: indels, output: calls, variant_type: indel, min_recall: 0.9, min_precision: 0.9, min_genotype_concordance: 0.9}
+  - name: germline-10x
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 10}
+    seeds: [2]
+    checks:
+      - {type: variant_concordance, id: snps, output: calls, variant_type: snp, min_recall: 0.85, min_precision: 0.95}
+      - {type: variant_concordance, id: indels, output: calls, variant_type: indel, min_recall: 0.6, min_precision: 0.9}
+  - name: read-order
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 20000, coverage: 25}
+    seeds: [3]
+    variants:
+      - name: shuffled
+        transforms: [{type: permute_rows, input: reads, header: false, comment: "@"}]
+    checks:
+      - {type: metamorphic, id: same-calls, variant: shuffled, output: calls, relation: same_set}
+  - name: contig-name-mismatch
+    description: Reads call the contig "1", the reference "chr1"; this must not silently yield an empty call set.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 5000, coverage: 10}
+    transforms: [{type: replace_text, input: reads, pattern: '(SN:|\t)chr1(\t)', replace: '${1}1${2}'}]
+    expect: {exit: nonzero, on_unexpected: warn}
+
+userdata:
+  checks:
+    - {type: variant_concordance, id: snps, output: calls, variant_type: snp}

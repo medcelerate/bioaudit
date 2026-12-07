@@ -18,7 +18,8 @@ tool, in any language:
 | | What it does |
 |---|---|
 | **Static analysis** | Scans the tool's source (per version) with a bioinformatics-aware rule pack: data-provenance mismatches like the lfcShrink bug, numeric/statistical pitfalls, coordinate conventions, silent error handling. Imports any SARIF analyzer (ruff, semgrep, CodeQL...). |
-| **Dynamic analysis** | Runs the real tool on mock datasets with **planted ground truth** (negative-binomial counts with known fold changes and outlier spikes, BED, SAM, FASTQ, FASTA, VCF) and checks the output statistically: sign agreement, FDR, p-value calibration, interval coverage, correlation, exact truth. |
+| **Dynamic analysis** | Runs the real tool on mock datasets with **planted ground truth** (negative-binomial counts with known fold changes and outlier spikes; coherent genome + reads + truth VCF; spliced RNA-seq with GTF and known counts/junctions; BED, SAM, FASTQ, FASTA, VCF) and checks the output statistically: sign agreement, FDR, p-value calibration, interval coverage, variant/junction concordance, exact truth. |
+| **Any I/O** | Prepare steps turn generated files into what a tool needs (sorted/indexed BAM, `.fai`/`.dict`, genome index directories), natively, via commands, or via **CWL documents**; outputs can be converted, decompressed and parsed from VCF, SAM, Picard metrics, STAR tables, or custom formats. |
 | **Metamorphic & negative tests** | No ground truth needed: shuffling genes/samples must not change results, swapping group labels must negate fold changes, corrupted input must be rejected loudly. |
 | **Swing detection** | Robust z-scores, sign-flip counts and KS tests flag *wild swings* between two estimates (e.g. MLE vs shrunken LFC) and between tool versions on the same data. |
 | **Version lineage** | Every run is recorded per tool version; bioaudit tells you the **first version where a check started failing**, when a static finding appeared, and which metrics jumped. |
@@ -70,6 +71,17 @@ today's anndata/pandas** (it has no upper bounds; the audit pins the old stack v
 without Cook's refitting** (MLE 0.21 → shrunk 1.31), which is gone from 0.5.4 on.
 XFAIL means "matches a documented known issue". The run stays green, and if a bug
 is fixed the check turns into XPASS and tells you to update the entry.
+
+Other findings from the included audits:
+
+* **STAR (2.7.9a → 2.7.11b)**: gene counts, splice junctions (68/68) and read placement match
+  the simulation in every version, but if the GTF's contig names don't match the genome
+  (`2` vs `chr2`), `genomeGenerate` exits 0, writes a warning only to `Log.out`, and **silently
+  drops every gene on that contig** from `ReadsPerGene.out.tab`.
+* **bcftools call**: with reads whose contig names don't match the reference, it logs an
+  error per position but **exits 0 with an empty VCF**.
+* **GATK HaplotypeCaller**: 100% SNP/indel precision and recall at 30x, correct genotypes,
+  and it refuses reads without read groups or with mismatched contigs.
 
 ## Quick start
 
@@ -134,8 +146,17 @@ When YAML is not enough, write a check or generator in Go next to the spec. See
 |---|---|---|---|
 | [`pydeseq2`](tools/pydeseq2/tool.yaml) | Python | pip, 4 versions | truth recovery, FDR, calibration, coverage, Cook's/lfcShrink bug, metamorphic invariances, input validation, Excel gene names, custom Go check |
 | [`deseq2`](tools/deseq2/tool.yaml) | R | Bioconductor Docker images per release (3.22, 3.24, devel) + GitHub devel | Cook's/lfcShrink bug with default and `useReplaced=TRUE`, truth recovery, FDR, calibration, input validation; tool-specific static rule |
+| [`star`](tools/star/tool.yaml) | C++ | static binary per version (5 versions) | genome index built per version, gene counts / junctions / read placement vs truth, strandedness, mate-swap and read-order invariance, corrupted FASTQs, GTF contig mismatch |
+| [`gatk-haplotypecaller`](tools/gatk-haplotypecaller/tool.yaml) | Java | release zip per version (3 versions) | SNP/indel precision, recall and genotypes vs planted truth at 30x/10x, read-order invariance, missing read groups, contig mismatch; reads prepared by a **CWL** pre-processor |
+| [`bcftools-call`](tools/bcftools-call/tool.yaml) | C | host | same truth-based variant tests as GATK, reads prepared by a samtools command |
 | [`bedtools-merge`](tools/bedtools-merge/tool.yaml) | C++ | host | exact merged intervals vs truth, book-ended features, unsorted input rejection, determinism |
 | [`samtools-flagstat`](tools/samtools-flagstat/tool.yaml) | C | host | every flagstat field vs truth, truncated input |
+
+Tools with awkward I/O (index directories, BAM + index, `.dict` files, interval
+lists, two-file paired reads, STAR's `SJ.out.tab`, bgzipped VCFs, Picard metrics,
+binary outputs) are handled with **prepare steps** (native adapters, commands or
+**CWL documents**), coherent multi-file generators and output converters; see
+[docs/custom-io.md](docs/custom-io.md).
 
 ## How it works
 
@@ -162,6 +183,7 @@ flowchart LR
   (`# bioaudit:ignore[RULE]`) and per-tool rule packs.
 * **Lineage** – [docs/lineage.md](docs/lineage.md).
 * **Your data** – [docs/user-data.md](docs/user-data.md).
+* **Non-standard inputs/outputs, CWL pre-processors** – [docs/custom-io.md](docs/custom-io.md).
 * **Spec reference** – [docs/spec-reference.md](docs/spec-reference.md).
 
 ## CLI

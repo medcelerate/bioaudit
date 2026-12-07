@@ -1,0 +1,238 @@
+# STAR: spliced RNA-seq aligner with built-in gene counting (--quantMode GeneCounts).
+# Non-standard I/O handled here:
+#   - the genome index is a *directory* built from FASTA + GTF by a prepare step,
+#     per STAR version (index formats are version specific)
+#   - paired FASTQ inputs (reads_1, reads_2)
+#   - STAR-specific outputs: ReadsPerGene.out.tab, SJ.out.tab, Log.final.out, SAM
+name: star
+title: STAR aligner + GeneCounts
+description: >-
+  Spliced alignment of paired-end RNA-seq reads with STAR, including splice
+  junction discovery and per-gene read counting.
+homepage: https://github.com/alexdobin/STAR
+language: cpp
+tags: [rna-seq, alignment, quantification]
+
+versions:
+  default: "2.7.11b"
+  matrix: ["2.7.9a", "2.7.10a", "2.7.10b", "2.7.11a", "2.7.11b"]
+
+# Static binaries are committed in the STAR repository for every release.
+environment:
+  kind: setup
+  setup:
+    - mkdir -p {{.EnvDir}}/bin
+    - curl -fsSL --retry 3 -o {{.EnvDir}}/bin/STAR https://raw.githubusercontent.com/alexdobin/STAR/{{.Version}}/bin/Linux_x86_64_static/STAR
+    - chmod +x {{.EnvDir}}/bin/STAR
+  check: "{{.EnvDir}}/bin/STAR --version"
+
+source:
+  git: https://github.com/alexdobin/STAR
+  ref: "{{.Version}}"
+  sparse: [source]          # skip the committed binaries
+  include: ["source/**"]
+  exclude: ["source/htslib/**", "source/opal/**", "source/bam_cat.*"]
+static:
+  fail_on: none
+  disable: [GEN-001]
+
+# Inputs come from the generator (or a user dataset); the genome index is built
+# from them for every test, so each STAR version uses its own index format.
+prepare:
+  - name: genome_index
+    timeout: 20m
+    command: >-
+      n=$(grep -v '>' {{.In.reference}} | tr -d '\n' | wc -c);
+      k=$(awk -v n=$n 'BEGIN{k=int(log(n)/log(2)/2-1); if(k>14)k=14; if(k<4)k=4; print k}');
+      {{.EnvDir}}/bin/STAR --runMode genomeGenerate --runThreadN 2
+      --genomeDir {{.Target}} --genomeFastaFiles {{.In.reference}}
+      --sjdbGTFfile {{.In.annotation}} --sjdbOverhang 100
+      --genomeSAindexNbases $k --outFileNamePrefix {{.Target}}/
+
+command: >-
+  {{.EnvDir}}/bin/STAR --runThreadN 2 --genomeDir {{.In.genome_index}}
+  --readFilesIn {{.In.reads_1}} {{.In.reads_2}}
+  {{if hasSuffix .In.reads_1 ".gz"}}--readFilesCommand zcat{{end}}
+  --outFileNamePrefix {{.OutDir}}/ --outSAMtype SAM --quantMode GeneCounts
+  --outSAMattributes NH HI AS nM
+timeout: 20m
+
+inputs:
+  - {name: reference, format: fasta, description: genome FASTA}
+  - {name: annotation, format: gtf, description: gene annotation (exons with gene_id)}
+  - {name: reads_1, format: fastq, description: read 1 (plain or .gz)}
+  - {name: reads_2, format: fastq, description: read 2 (plain or .gz)}
+  - {name: genome_index, format: star-index, description: built by the prepare step}
+
+outputs:
+  - name: genecounts
+    file: ReadsPerGene.out.tab
+    format: tsv
+    no_header: true
+    columns: [gene, unstranded, forward, reverse]
+    key: gene
+    swing:
+      columns: [unstranded, reverse]
+  - name: junctions
+    file: SJ.out.tab
+    format: tsv
+    no_header: true
+    columns: [chrom, start, end, strand, motif, annotated, unique_reads, multi_reads, max_overhang]
+    derive: {id: "{chrom}:{start}-{end}"}
+    key: id
+    swing:
+      columns: [unique_reads]
+  - name: alignments
+    file: Aligned.out.sam
+    format: sam
+    key: id
+    swing: {disabled: true}
+  - name: log
+    file: Log.final.out
+    format: text
+    extract:
+      input_pairs: 'Number of input reads \|\s*(\d+)'
+      unique_pairs: 'Uniquely mapped reads number \|\s*(\d+)'
+      unique_pct: 'Uniquely mapped reads % \|\s*([\d.]+)%'
+      multi_pct: '% of reads mapped to multiple loci \|\s*([\d.]+)%'
+      splices: 'Number of splices: Total \|\s*(\d+)'
+      mismatch_pct: 'Mismatch rate per base, % \|\s*([\d.]+)%'
+
+metrics:
+  - {name: unique_pct, output: log, column: unique_pct, stat: value}
+  - {name: splices, output: log, column: splices, stat: value}
+  - {name: counted_pairs_reverse, output: genecounts, column: reverse, stat: sum, where: "not startswith(gene, 'N_')"}
+  - {name: no_feature_reverse, output: genecounts, column: reverse, stat: value, where: "gene == 'N_noFeature'"}
+  - {name: n_junctions, output: junctions, stat: count}
+
+tests:
+  - name: stranded-pe
+    description: >-
+      Reverse-stranded (dUTP) paired-end library, 24 multi-exon genes on both
+      strands with known expression. Counts, junctions and read placement are
+      compared with the simulation truth.
+    generator: rnaseq.transcriptome
+    params: {pairs: 20000, strandedness: reverse}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: scalar, id: all-pairs-read, output: log, column: input_pairs, equals_truth: n_pairs}
+      - {type: scalar, id: unique-mapping-rate, output: log, column: unique_pct, min: 95}
+      - type: ids_preserved
+        id: every-gene-counted
+        output: genecounts
+        where: "not startswith(gene, 'N_')"
+      - type: close_to_truth
+        id: gene-counts-vs-truth
+        output: genecounts
+        column: reverse
+        truth: true_count
+        where: "not startswith(gene, 'N_')"
+        rel_tol: 0.01
+        abs_tol: 10        # random sequence occasionally creates multi-mapping reads, which STAR (correctly) does not count
+        max_fraction_outside: 0
+      - type: correlation
+        output: genecounts
+        column: reverse
+        truth: true_count
+        method: pearson
+        where: "not startswith(gene, 'N_')"
+        min: 0.999
+      - type: expression
+        id: strand-specificity
+        description: Reads must be counted on the antisense column only for a dUTP library.
+        output: genecounts
+        where: "not startswith(gene, 'N_')"
+        assert: "forward <= 0.01 * reverse + 2"
+      - type: set_concordance
+        id: splice-junctions
+        output: junctions
+        where: "unique_reads >= 1"
+        truth_table: junctions
+        truth_where: "reads >= 1"
+        min_recall: 0.95
+        min_precision: 0.95
+      - type: expression
+        id: read-placement
+        description: Primary alignments start at the simulated genomic position.
+        output: alignments
+        truth_table: reads
+        where: "primary == 1 and mapped == 1"
+        assert: "RNAME == truth.chrom and POS == truth.pos"
+        max_fraction: 0.03
+
+  - name: unstranded-pe
+    generator: rnaseq.transcriptome
+    params: {pairs: 15000, strandedness: unstranded}
+    seeds: [2]
+    checks:
+      - type: close_to_truth
+        id: gene-counts-vs-truth
+        output: genecounts
+        column: unstranded
+        truth: true_count
+        where: "not startswith(gene, 'N_')"
+        rel_tol: 0.01
+        abs_tol: 10
+
+  - name: invariances
+    description: Read order must not matter; swapping mates must swap the strand-specific columns.
+    generator: rnaseq.transcriptome
+    params: {pairs: 10000, strandedness: reverse}
+    seeds: [3]
+    variants:
+      - name: reads-shuffled
+        transforms: [{type: permute_fastq_pairs, inputs: [reads_1, reads_2]}]
+      - name: mates-swapped
+        transforms: [{type: swap_inputs, a: reads_1, b: reads_2}]
+    checks:
+      - {type: metamorphic, id: counts-independent-of-read-order, variant: reads-shuffled, output: genecounts, column: reverse, relation: equal, abs_tol: 0, rel_tol: 0}
+      - {type: metamorphic, id: junctions-independent-of-read-order, variant: reads-shuffled, output: junctions, column: unique_reads, relation: equal, abs_tol: 0, rel_tol: 0}
+      - {type: metamorphic, id: mate-swap-swaps-strand-columns, variant: mates-swapped, output: genecounts, column: reverse, variant_column: forward, relation: equal, abs_tol: 0, rel_tol: 0}
+      - {type: metamorphic, id: mate-swap-keeps-unstranded, variant: mates-swapped, output: genecounts, column: unstranded, relation: equal, abs_tol: 0, rel_tol: 0}
+
+  - name: truncated-fastq
+    description: A FASTQ cut mid-record must stop STAR, not produce partial counts.
+    generator: rnaseq.transcriptome
+    params: {pairs: 3000}
+    transforms: [{type: truncate, input: reads_1, keep_fraction: 0.5}]
+    expect: {exit: nonzero}
+
+  - name: mates-out-of-sync
+    description: Read 2 is missing records, so mates no longer pair up.
+    generator: rnaseq.transcriptome
+    params: {pairs: 3000}
+    transforms: [{type: drop_fastq_records, input: reads_2, count: 10}]
+    expect: {exit: nonzero}
+
+  - name: annotation-contig-mismatch
+    description: >-
+      The GTF names chromosome 2 "2" while the genome calls it "chr2". A tool should
+      refuse (or at least fail visibly); silently dropping half the genes changes every
+      downstream result.
+    generator: rnaseq.transcriptome
+    params: {pairs: 5000}
+    transforms: [{type: replace_text, input: annotation, pattern: '^chr2\t', replace: "2\t"}]
+    expect: {exit: nonzero, on_unexpected: warn}
+    checks:
+      - type: ids_preserved
+        id: every-gene-counted
+        output: genecounts
+        where: "not startswith(gene, 'N_')"
+
+userdata:
+  checks:
+    - {type: scalar, id: unique-mapping-rate, output: log, column: unique_pct, min: 70}
+    - type: expression
+      id: no-negative-counts
+      output: genecounts
+      assert: "unstranded >= 0 and forward >= 0 and reverse >= 0"
+
+known_issues:
+  - id: STAR-GTF-CONTIG-SILENT
+    title: >-
+      genomeGenerate accepts a GTF whose contig names do not match the genome, only writing a
+      WARNING to Log.out; genes on those contigs silently disappear from ReadsPerGene.out.tab
+    checks:
+      - "annotation-contig-mismatch/exit_status"
+      - "annotation-contig-mismatch/every-gene-counted"

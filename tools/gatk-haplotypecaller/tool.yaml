@@ -1,0 +1,112 @@
+# GATK HaplotypeCaller: germline SNP/indel calling.
+# Non-standard I/O handled here:
+#   - reference needs .fai + .dict          -> native `fasta_index` adapter
+#   - reads must be sorted, indexed BAM     -> CWL pre-processor (cwl/sortsam.cwl, Picard SortSam)
+#   - intervals in Picard interval_list format, output bgzipped VCF + .tbi
+name: gatk-haplotypecaller
+title: GATK HaplotypeCaller
+description: Germline short-variant discovery (SNPs and indels) via local de novo assembly of haplotypes.
+homepage: https://github.com/broadinstitute/gatk
+language: java
+tags: [variant-calling, germline, gatk]
+
+versions:
+  default: "4.6.1.0"
+  matrix: ["4.4.0.0", "4.5.0.0", "4.6.1.0"]
+
+# Official release zips (needs Java 17+ on the machine).
+environment:
+  kind: setup
+  setup:
+    - curl -fsSL --retry 3 -o {{.EnvDir}}/gatk.zip https://github.com/broadinstitute/gatk/releases/download/{{.Version}}/gatk-{{.Version}}.zip
+    - cd {{.EnvDir}} && unzip -q gatk.zip && rm gatk.zip && mv gatk-{{.Version}} gatk
+    - mkdir -p {{.EnvDir}}/bin && ln -sf ../gatk/gatk {{.EnvDir}}/bin/gatk
+  check: "{{.EnvDir}}/bin/gatk --version"
+
+source:
+  git: https://github.com/broadinstitute/gatk
+  ref: "{{.Version}}"
+  sparse: [src/main/java/org/broadinstitute/hellbender/tools/walkers/haplotypecaller]
+  include: ["src/main/java/**"]
+static:
+  fail_on: none
+  disable: [GEN-001, C-001]   # htsjdk/GATK use int coordinates by design (contigs < 2^31)
+
+prepare:
+  - name: reference
+    use: fasta_index            # copies the FASTA and writes .fai and .dict
+  - name: reads
+    cwl:
+      file: cwl/sortsam.cwl
+      inputs: {reads: "{{.In.reads}}", java_options: "-Xmx1g"}
+      outputs: {sorted: reads}
+      args: [--preserve-entire-environment, --quiet]
+
+command: >-
+  {{.EnvDir}}/bin/gatk --java-options "-Xmx2g" HaplotypeCaller
+  -R {{.In.reference}} -I {{.In.reads}} -L {{.In.intervals}}
+  -O {{.Out.calls}}
+timeout: 20m
+
+inputs:
+  - {name: reference, format: fasta}
+  - {name: reads, format: sam-or-bam, description: aligned reads with read groups}
+  - {name: intervals, format: interval_list}
+outputs:
+  - name: calls
+    file: calls.vcf.gz
+    format: vcf
+    key: id
+    swing:
+      columns: [QUAL]
+
+metrics:
+  - {name: n_calls, output: calls, stat: count}
+  - {name: n_snp_calls, output: calls, stat: count, where: "vtype == 'snp'"}
+  - {name: n_indel_calls, output: calls, stat: count, where: "vtype == 'indel'"}
+
+tests:
+  - name: germline-30x
+    description: Diploid sample at 30x with planted SNPs and indels (35% homozygous).
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 30}
+    seeds: [1]
+    deterministic: true
+    checks:
+      - {type: variant_concordance, id: snps, output: calls, variant_type: snp, min_recall: 0.97, min_precision: 0.97, min_genotype_concordance: 0.97}
+      - {type: variant_concordance, id: indels, output: calls, variant_type: indel, min_recall: 0.9, min_precision: 0.9, min_genotype_concordance: 0.9}
+  - name: germline-10x
+    description: Low coverage: recall may drop, precision should not.
+    generator: genome.variants
+    params: {chroms: 2, chrom_length: 20000, coverage: 10}
+    seeds: [2]
+    checks:
+      - {type: variant_concordance, id: snps, output: calls, variant_type: snp, min_recall: 0.85, min_precision: 0.95}
+      - {type: variant_concordance, id: indels, output: calls, variant_type: indel, min_recall: 0.6, min_precision: 0.9}
+  - name: read-order
+    description: Shuffling the read records (re-sorted by the pre-processor) must give the same calls.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 20000, coverage: 25}
+    seeds: [3]
+    variants:
+      - name: shuffled
+        transforms: [{type: permute_rows, input: reads, header: false, comment: "@"}]
+    checks:
+      - {type: metamorphic, id: same-calls, variant: shuffled, output: calls, relation: same_set}
+      - {type: metamorphic, id: same-qual, variant: shuffled, output: calls, column: QUAL, relation: equal, abs_tol: 0.01, rel_tol: 0.001, on_fail: warn}
+  - name: missing-read-groups
+    description: GATK requires read groups; reads without them must be rejected.
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 5000, coverage: 10, read_groups: false}
+    expect: {exit: nonzero}
+  - name: contig-name-mismatch
+    description: Reads call the contig "1", the reference "chr1".
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 5000, coverage: 10}
+    transforms: [{type: replace_text, input: reads, pattern: '(SN:|\t)chr1(\t)', replace: '${1}1${2}'}]
+    expect: {exit: nonzero}
+
+userdata:
+  checks:
+    - {type: variant_concordance, id: snps, output: calls, variant_type: snp}
+    - {type: variant_concordance, id: indels, output: calls, variant_type: indel}

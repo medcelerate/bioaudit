@@ -207,13 +207,14 @@ type ExecResult struct {
 }
 
 // Run executes a tool command in workDir, capturing stdout/stderr to files.
-func (e *Env) Run(cmdline, workDir, stdoutPath, stderrPath string, timeout time.Duration) ExecResult {
+// Extra mount folders (docker) make inputs outside workDir visible.
+func (e *Env) Run(cmdline, workDir, stdoutPath, stderrPath string, timeout time.Duration, mounts ...string) ExecResult {
 	so, err1 := os.Create(stdoutPath)
 	se, err2 := os.Create(stderrPath)
 	if err := errors.Join(err1, err2); err != nil {
 		return ExecResult{Command: cmdline, ExitCode: -1, Err: err.Error()}
 	}
-	res := e.exec(cmdline, workDir, so, se, timeout)
+	res := e.exec(cmdline, workDir, so, se, timeout, mounts...)
 	so.Close()
 	se.Close()
 	res.Stdout, res.Stderr = stdoutPath, stderrPath
@@ -221,7 +222,7 @@ func (e *Env) Run(cmdline, workDir, stdoutPath, stderrPath string, timeout time.
 	return res
 }
 
-func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, timeout time.Duration) ExecResult {
+func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, timeout time.Duration, mounts ...string) ExecResult {
 	extra := map[string]string{}
 	for k, v := range e.Tool.Environment.Env {
 		extra[k] = v
@@ -233,6 +234,11 @@ func (e *Env) exec(cmdline, workDir string, stdout, stderr io.Writer, timeout ti
 	}
 	if e.Kind == "docker" {
 		args := []string{"run", "--rm", "-i", "-v", workDir + ":" + workDir, "-v", e.Tool.Dir + ":" + e.Tool.Dir + ":ro", "-w", workDir, "-e", "HOME=/tmp"}
+		for _, m := range mounts {
+			if m != workDir && !strings.HasPrefix(m, workDir+string(os.PathSeparator)) && !strings.HasPrefix(m, e.Tool.Dir) {
+				args = append(args, "-v", m+":"+m+":ro")
+			}
+		}
 		if uid := os.Getuid(); uid >= 0 {
 			args = append(args, "--user", fmt.Sprintf("%d:%d", uid, os.Getgid()))
 		}

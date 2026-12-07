@@ -70,15 +70,24 @@ func init() {
 		sdk.ParamDoc{Name: "abs_tol", Default: "1e-6"}, sdk.ParamDoc{Name: "rel_tol", Default: "1e-6"},
 		sdk.ParamDoc{Name: "id_prefix", Doc: "prefix the variant added to IDs (rename_ids)"},
 		sdk.ParamDoc{Name: "min_correlation", Default: "0.99"}, sdk.ParamDoc{Name: "max_violations", Default: "0"})
+	reg("set_concordance", "Compares the set of keys an output reports (e.g. splice junctions, peaks, variants) with a truth set: precision, recall, F1 with Wilson CIs.", setConcordance,
+		pOutput, sdk.ParamDoc{Name: "column", Doc: "key column (default: output key)"}, pWhere, sdk.ParamDoc{Name: "truth_table", Doc: "named truth table"},
+		sdk.ParamDoc{Name: "truth_where", Doc: "filter on the truth table"}, sdk.ParamDoc{Name: "min_recall", Default: "0"},
+		sdk.ParamDoc{Name: "min_precision", Default: "0"}, sdk.ParamDoc{Name: "min_f1", Default: "0"})
+	reg("variant_concordance", "Variant calls vs truth by CHROM:POS:REF:ALT: precision/recall per type and genotype concordance of true positives.", variantConcordance,
+		pOutput, sdk.ParamDoc{Name: "variant_type", Default: "all", Doc: "snp | indel | all"}, pWhere, sdk.ParamDoc{Name: "truth_table", Default: "(main)"},
+		sdk.ParamDoc{Name: "min_recall", Default: "0"}, sdk.ParamDoc{Name: "min_precision", Default: "0"},
+		sdk.ParamDoc{Name: "min_genotype_concordance", Default: "0"})
 	reg("expression", "Every row (optionally filtered by `where`) satisfies an expression, e.g. `end > start`.", exprCheck,
 		pOutput, pWhere, sdk.ParamDoc{Name: "assert"}, sdk.ParamDoc{Name: "max_violations", Default: "0"})
 }
 
 // --- helpers -------------------------------------------------------------
 
-// load returns the output (joined with truth) and the `where` mask.
+// load returns the output (joined with truth, or with `truth_table`) and
+// the `where` mask.
 func load(ctx *sdk.CheckContext, a sdk.Args) (*sdk.Table, []bool, error) {
-	t, err := ctx.WithTruth(a.String("output", ""))
+	t, err := ctx.WithTruthTable(a.String("output", ""), a.String("truth_table", ""))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -140,7 +149,7 @@ func pct(v float64) string {
 }
 
 func needTruth(ctx *sdk.CheckContext, a sdk.Args) *sdk.CheckResult {
-	if strings.HasPrefix(truthCol(a), "truth.") && ctx.Truth == nil {
+	if tt, _, _ := ctx.TruthTable(a.String("truth_table", "")); strings.HasPrefix(truthCol(a), "truth.") && tt == nil {
 		r := sdk.Skipf("no ground truth available (user data); check skipped")
 		return &r
 	}
@@ -298,18 +307,31 @@ func idsPreserved(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
 	if err != nil {
 		return sdk.Errorf("%v", err)
 	}
-	if ctx.Truth == nil {
+	truth, tkey, err := ctx.TruthTable(a.String("truth_table", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	if truth == nil {
 		return sdk.Skipf("no reference IDs (truth) available")
 	}
 	col := a.String("column", ctx.Keys[a.String("output", "")])
 	if col == "" {
 		return sdk.Errorf("set `column:` or the output `key:`")
 	}
+	m, err := sdk.Filter(t, a.String("where", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	t = t.Select(m)
 	ids, err := t.Strings(col)
 	if err != nil {
 		return sdk.Errorf("%v", err)
 	}
-	want, _ := ctx.Truth.Strings(ctx.TruthKey)
+	tm, err := sdk.Filter(truth, a.String("truth_where", ""))
+	if err != nil {
+		return sdk.Errorf("truth_where: %v", err)
+	}
+	want, _ := truth.Select(tm).Strings(tkey)
 	wantSet := map[string]bool{}
 	for _, w := range want {
 		wantSet[w] = true
@@ -962,7 +984,7 @@ func metamorphic(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
 			keys = append(keys, k)
 			if col != "" {
 				x = append(x, sdk.ParseFloat(base.Value(i, col)))
-				y = append(y, sdk.ParseFloat(vt.Value(j, col)))
+				y = append(y, sdk.ParseFloat(vt.Value(j, a.String("variant_column", col))))
 			}
 		}
 		if rel == "same_set" {
@@ -999,7 +1021,7 @@ func metamorphic(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
 			if bm[i] {
 				keys = append(keys, fmt.Sprintf("row %d", i+1))
 				x = append(x, sdk.ParseFloat(base.Value(i, col)))
-				y = append(y, sdk.ParseFloat(vt.Value(i, col)))
+				y = append(y, sdk.ParseFloat(vt.Value(i, a.String("variant_column", col))))
 			}
 		}
 	}
@@ -1078,11 +1100,191 @@ func exprCheck(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
 			}
 		}
 	}
-	r.Observed = fmt.Sprintf("%d of %d rows violate", r.Total, n)
-	if r.Total <= a.Int("max_violations", 0) {
+	r.Observed = fmt.Sprintf("%d of %d rows violate (%s)", r.Total, n, pct(float64(r.Total)/math.Max(1, float64(n))))
+	pass := r.Total <= a.Int("max_violations", 0)
+	if a.Has("max_fraction") {
+		pass = float64(r.Total) <= a.Float("max_fraction", 0)*float64(n)
+		r.Expected = fmt.Sprintf("%s for ≥ %s of rows", cond, pct(1-a.Float("max_fraction", 0)))
+	}
+	if pass {
 		r.Status, r.Message = sdk.Pass, "assertion holds"
 	} else {
 		r.Status, r.Message = sdk.Fail, fmt.Sprintf("%d rows violate `%s`", r.Total, cond)
+	}
+	return r
+}
+
+type concord struct {
+	tp, fp, fn            int
+	precision, recall, f1 float64
+	pLo, pHi, rLo, rHi    float64
+	matched               []string
+	missed, extra         []string
+}
+
+func concordance(got, want []string) concord {
+	ws := map[string]bool{}
+	for _, w := range want {
+		ws[w] = true
+	}
+	gs := map[string]bool{}
+	var c concord
+	for _, g := range got {
+		if gs[g] {
+			continue
+		}
+		gs[g] = true
+		if ws[g] {
+			c.tp++
+			c.matched = append(c.matched, g)
+		} else {
+			c.fp++
+			c.extra = append(c.extra, g)
+		}
+	}
+	for w := range ws {
+		if !gs[w] {
+			c.fn++
+			c.missed = append(c.missed, w)
+		}
+	}
+	sort.Strings(c.missed)
+	sort.Strings(c.extra)
+	c.precision = float64(c.tp) / math.Max(1, float64(c.tp+c.fp))
+	c.recall = float64(c.tp) / math.Max(1, float64(c.tp+c.fn))
+	if c.precision+c.recall > 0 {
+		c.f1 = 2 * c.precision * c.recall / (c.precision + c.recall)
+	}
+	c.pLo, c.pHi = stats.Wilson(c.tp, c.tp+c.fp, 0.95)
+	c.rLo, c.rHi = stats.Wilson(c.tp, c.tp+c.fn, 0.95)
+	return c
+}
+
+func (c concord) report(r *sdk.CheckResult, label string, a sdk.Args) bool {
+	r.AddStat(label+"tp", float64(c.tp))
+	r.AddStat(label+"fp", float64(c.fp))
+	r.AddStat(label+"fn", float64(c.fn))
+	r.AddStat(label+"precision", c.precision)
+	r.AddStat(label+"recall", c.recall)
+	r.AddStat(label+"f1", c.f1)
+	for _, m := range c.missed {
+		r.AddOffender(m, "%smissed (false negative)", label)
+	}
+	for _, e := range c.extra {
+		r.AddOffender(e, "%snot in truth (false positive)", label)
+	}
+	return c.recall >= a.Float("min_recall", 0) && c.precision >= a.Float("min_precision", 0) && c.f1 >= a.Float("min_f1", 0)
+}
+
+func keysOf(ctx *sdk.CheckContext, a sdk.Args, t *sdk.Table, where string) ([]string, error) {
+	col := a.String("column", ctx.Keys[a.String("output", "")])
+	if col == "" {
+		return nil, fmt.Errorf("set `column:` or the output `key:`")
+	}
+	m, err := sdk.Filter(t, where)
+	if err != nil {
+		return nil, err
+	}
+	return t.Select(m).Strings(col)
+}
+
+func setConcordance(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
+	truth, tkey, err := ctx.TruthTable(a.String("truth_table", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	if truth == nil {
+		return sdk.Skipf("no ground truth available")
+	}
+	out, err := ctx.Output(a.String("output", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	got, err := keysOf(ctx, a, out, a.String("where", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	tm, err := sdk.Filter(truth, a.String("truth_where", ""))
+	if err != nil {
+		return sdk.Errorf("truth_where: %v", err)
+	}
+	want, _ := truth.Select(tm).Strings(tkey)
+	c := concordance(got, want)
+	r := sdk.CheckResult{}
+	ok := c.report(&r, "", a)
+	r.Observed = fmt.Sprintf("precision %s (CI %s–%s), recall %s (CI %s–%s), F1 %.3f; TP %d FP %d FN %d",
+		pct(c.precision), pct(c.pLo), pct(c.pHi), pct(c.recall), pct(c.rLo), pct(c.rHi), c.f1, c.tp, c.fp, c.fn)
+	r.Expected = fmt.Sprintf("precision ≥ %s, recall ≥ %s", pct(a.Float("min_precision", 0)), pct(a.Float("min_recall", 0)))
+	if ok {
+		r.Status, r.Message = sdk.Pass, "reported set matches truth"
+	} else {
+		r.Status, r.Message = sdk.Fail, "reported set deviates from truth"
+	}
+	return r
+}
+
+func variantConcordance(ctx *sdk.CheckContext, a sdk.Args) sdk.CheckResult {
+	truth, tkey, err := ctx.TruthTable(a.String("truth_table", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	if truth == nil {
+		return sdk.Skipf("no truth variants available")
+	}
+	out, err := ctx.Output(a.String("output", ""))
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	for _, c := range []string{"id", "vtype", "gt_class"} {
+		if !out.Has(c) || !truth.Has(c) {
+			return sdk.Errorf("output and truth need column %q (use format: vcf)", c)
+		}
+	}
+	typ := a.String("variant_type", "all")
+	where := a.String("where", "")
+	tw := ""
+	if typ != "all" {
+		where = strings.TrimPrefix(strings.TrimSpace(where+" and vtype == '"+typ+"'"), "and ")
+		tw = "vtype == '" + typ + "'"
+	}
+	// no-call genotypes (0/0, ./.) are not calls
+	where = strings.TrimPrefix(strings.TrimSpace(where+" and gt_class != 'hom_ref' and gt_class != 'missing'"), "and ")
+	a2 := sdk.Args{"column": "id", "output": a.String("output", "")}
+	got, err := keysOf(ctx, a2, out, where)
+	if err != nil {
+		return sdk.Errorf("%v", err)
+	}
+	tm, _ := sdk.Filter(truth, tw)
+	tsel := truth.Select(tm)
+	want, _ := tsel.Strings(tkey)
+	c := concordance(got, want)
+	r := sdk.CheckResult{}
+	ok := c.report(&r, "", a)
+	// genotype concordance among true positives
+	oi, _, _ := out.KeyIndex("id")
+	ti, _, _ := tsel.KeyIndex(tkey)
+	agree := 0
+	for _, id := range c.matched {
+		og, tg := out.Value(oi[id], "gt_class"), tsel.Value(ti[id], "gt_class")
+		if og == tg {
+			agree++
+		} else {
+			r.AddOffender(id, "genotype %s, truth %s", og, tg)
+		}
+	}
+	gc := float64(agree) / math.Max(1, float64(len(c.matched)))
+	r.AddStat("genotype_concordance", gc)
+	r.Observed = fmt.Sprintf("%s: precision %s, recall %s (CI %s–%s), F1 %.3f, genotype concordance %s; TP %d FP %d FN %d",
+		typ, pct(c.precision), pct(c.recall), pct(c.rLo), pct(c.rHi), c.f1, pct(gc), c.tp, c.fp, c.fn)
+	r.Expected = fmt.Sprintf("precision ≥ %s, recall ≥ %s, genotypes ≥ %s", pct(a.Float("min_precision", 0)),
+		pct(a.Float("min_recall", 0)), pct(a.Float("min_genotype_concordance", 0)))
+	if len(want) == 0 {
+		return sdk.Skipf("no truth variants of type %s", typ)
+	}
+	if ok && gc >= a.Float("min_genotype_concordance", 0) {
+		r.Status, r.Message = sdk.Pass, "calls match the planted variants"
+	} else {
+		r.Status, r.Message = sdk.Fail, "calls deviate from the planted variants"
 	}
 	return r
 }

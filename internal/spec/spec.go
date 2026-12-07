@@ -30,6 +30,12 @@ type Tool struct {
 	Command string        `yaml:"command"`
 	Timeout time.Duration `yaml:"timeout"`
 
+	// Prepare turns generated (or user) files into what the tool needs:
+	// sorting/indexing, sequence dictionaries, genome indexes, format
+	// conversion. Steps run in order, in the tool's environment, for every
+	// test and variant (after transforms).
+	Prepare []PrepareStep `yaml:"prepare"`
+
 	Inputs  []Input  `yaml:"inputs"`
 	Outputs []Output `yaml:"outputs"`
 	Metrics []Metric `yaml:"metrics"`
@@ -80,6 +86,8 @@ type Source struct {
 	Refs    map[string]string `yaml:"refs"` // explicit version -> ref overrides
 	Include []string          `yaml:"include"`
 	Exclude []string          `yaml:"exclude"`
+	// Sparse checks out only these folders (large repos, e.g. with binaries).
+	Sparse []string `yaml:"sparse"`
 }
 
 // Static configures static analysis.
@@ -108,6 +116,51 @@ type Input struct {
 	Description string `yaml:"description"`
 }
 
+// PrepareStep is one input preparation step. Exactly one of Use, Command
+// or CWL is set.
+type PrepareStep struct {
+	// Name is the input the step produces: an existing input is replaced,
+	// a new name becomes an extra input (e.g. genome_index).
+	Name string `yaml:"name"`
+	// Use runs a native adapter (bioaudit adapters), reading From
+	// (default: Name).
+	Use  string         `yaml:"use"`
+	From string         `yaml:"from"`
+	Args map[string]any `yaml:"args"`
+	// Command runs in the tool environment; {{.Target}} is where the result
+	// must go: a folder, or {{.Target}} = folder/<produces> when set.
+	Command  string `yaml:"command"`
+	Produces string `yaml:"produces"`
+	// CWL runs a CWL CommandLineTool/Workflow (path relative to the tool
+	// folder) with a CWL runner.
+	CWL *CWLStep `yaml:"cwl"`
+	// Outputs: for CWL steps producing several inputs, cwl_output -> input name
+	// (Name is used for a single output).
+	Timeout time.Duration `yaml:"timeout"`
+}
+
+// CWLStep runs a CWL document as a preprocessor.
+type CWLStep struct {
+	File string `yaml:"file"`
+	// Inputs maps CWL input ids to values: "{{.In.reads}}" style templates
+	// for File/Directory inputs, or literals (strings, numbers, booleans).
+	Inputs map[string]any `yaml:"inputs"`
+	// Outputs maps CWL output ids to bioaudit input names.
+	Outputs map[string]string `yaml:"outputs"`
+	// Runner command (default "cwltool"); Args are added before the
+	// document, e.g. ["--no-container"].
+	Runner string   `yaml:"runner"`
+	Args   []string `yaml:"args"`
+}
+
+// Convert turns a binary or awkward output into something parseable.
+type Convert struct {
+	// Command runs in the tool environment: {{.Path}} is the original
+	// output, {{.Target}} the file to write.
+	Command string `yaml:"command"`
+	Format  string `yaml:"format"` // format of the converted file (default tsv)
+}
+
 // Output is one output the tool produces.
 type Output struct {
 	Name    string   `yaml:"name"`
@@ -122,6 +175,13 @@ type Output struct {
 	// one capture group.
 	Extract map[string]string `yaml:"extract"`
 	Swing   *SwingSpec        `yaml:"swing"`
+	// Convert runs a command on the raw output before parsing (e.g. BAM to
+	// SAM, or a tool's own table exporter).
+	Convert *Convert `yaml:"convert"`
+	// Derive adds columns built from others: id: "{chrom}:{start}-{end}".
+	Derive map[string]string `yaml:"derive"`
+	// Args are passed to registered (custom) formats.
+	Args map[string]any `yaml:"args"`
 }
 
 // SwingSpec configures cross-version swing detection for an output.

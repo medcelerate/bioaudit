@@ -32,6 +32,11 @@ jobs:
         run: go vet ./...
       - name: Tool hook registry is up to date
         run: go run ./cmd/bioaudit hooks --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: cwltool (for the CWL pre-processor test)
+        run: pip install --quiet cwltool
       - name: Unit + end-to-end tests (race detector)
         run: go test -race -count=1 ./...
       - name: Build
@@ -56,7 +61,7 @@ jobs:
           retention-days: 7
 
   audit-host-tools:
-    name: Audit bedtools merge & samtools flagstat
+    name: Audit bedtools, samtools & bcftools (apt)
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -67,10 +72,10 @@ jobs:
           path: bin
       - run: chmod +x bin/bioaudit
       - name: Install tools
-        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends bedtools samtools
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends bedtools samtools bcftools
       - run: bin/bioaudit doctor
       - name: Audit (static + dynamic + PDF)
-        run: bin/bioaudit run bedtools-merge samtools-flagstat --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
+        run: bin/bioaudit run bedtools-merge samtools-flagstat bcftools-call --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
       - name: Expected outcomes
         run: |
           bin/bioaudit assert bedtools-merge \
@@ -79,11 +84,15 @@ jobs:
             'overlapping#seed1/deterministic=PASS'
           bin/bioaudit assert samtools-flagstat \
             'paired-reads#seed1/*=PASS' 'messy-library/*=PASS'
+          bin/bioaudit assert bcftools-call \
+            'germline-30x/snps=PASS' 'germline-30x/indels=PASS' 'germline-10x/snps=PASS' \
+            'read-order/same-calls=PASS' 'contig-name-mismatch/exit_status=PASS|WARN'
       - name: Lineage
         if: always()
         run: |
           bin/bioaudit lineage bedtools-merge
           bin/bioaudit lineage samtools-flagstat
+          bin/bioaudit lineage bcftools-call
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -189,4 +198,84 @@ jobs:
           path: |
             reports/
             tools/deseq2/lineage/
+          retention-days: 30
+
+  audit-star:
+    name: Audit STAR (5 versions, RNA-seq)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bioaudit-linux-amd64
+          path: bin
+      - run: chmod +x bin/bioaudit
+      - name: Audit every STAR version (static + dynamic + lineage + PDF)
+        run: bin/bioaudit run star --all-versions --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
+      - name: Expected outcomes
+        run: |
+          bin/bioaudit assert star \
+            'stranded-pe/gene-counts-vs-truth=PASS' 'stranded-pe/splice-junctions=PASS' \
+            'stranded-pe/strand-specificity=PASS' 'stranded-pe/read-placement=PASS' \
+            'invariances/mate-swap-swaps-strand-columns=PASS' 'invariances/counts-independent-of-read-order=PASS' \
+            'truncated-fastq/exit_status=PASS' 'mates-out-of-sync/exit_status=PASS' \
+            'annotation-contig-mismatch/every-gene-counted=XFAIL'
+      - name: Lineage
+        if: always()
+        run: bin/bioaudit lineage star
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-star
+          path: |
+            reports/
+            tools/star/lineage/
+          retention-days: 30
+
+  audit-gatk:
+    name: Audit GATK HaplotypeCaller (3 versions, CWL pre-processor)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bioaudit-linux-amd64
+          path: bin
+      - run: chmod +x bin/bioaudit
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: CWL runner
+        run: pip install --quiet cwltool
+      - name: Cache GATK releases per version
+        uses: actions/cache@v4
+        with:
+          path: .bioaudit/envs/gatk-haplotypecaller
+          key: gatk-envs-${{ hashFiles('tools/gatk-haplotypecaller/tool.yaml') }}
+      - name: Audit every GATK version
+        run: bin/bioaudit run gatk-haplotypecaller --all-versions --summary summary.json --markdown "$GITHUB_STEP_SUMMARY"
+      - name: Expected outcomes
+        run: |
+          bin/bioaudit assert gatk-haplotypecaller \
+            'germline-30x/snps=PASS' 'germline-30x/indels=PASS' 'germline-30x/deterministic=PASS' \
+            'germline-10x/snps=PASS' 'read-order/same-calls=PASS' \
+            'missing-read-groups/exit_status=PASS' 'contig-name-mismatch/exit_status=PASS'
+      - name: Lineage
+        if: always()
+        run: bin/bioaudit lineage gatk-haplotypecaller
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-gatk
+          path: |
+            reports/
+            tools/gatk-haplotypecaller/lineage/
           retention-days: 30

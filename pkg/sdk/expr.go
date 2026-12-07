@@ -14,7 +14,8 @@ import (
 //
 // against every row and returns a mask. Supported: comparisons
 // (< <= > >= == !=), and/or/not, parentheses, + - * /, abs(), log2(),
-// log10(), is_na(), numbers and quoted strings. Column names may contain
+// log10(), is_na(), startswith(), endswith(), contains(), len(), numbers
+// and quoted strings. Column names may contain
 // letters, digits, '_', '.' and '-'... but '-' only inside backticks:
 // `my-col`. An empty expression selects every row.
 func Filter(t *Table, expr string) ([]bool, error) {
@@ -187,6 +188,27 @@ func (n binary) eval(t *Table, row int) val {
 }
 
 func (n call) eval(t *Table, row int) val {
+	switch n.fn { // string functions
+	case "startswith", "endswith", "contains", "len":
+		str := func(v val) string {
+			if v.isStr {
+				return v.s
+			}
+			return FormatFloat(v.f)
+		}
+		x := str(n.args[0].eval(t, row))
+		if n.fn == "len" {
+			return val{f: float64(len(x))}
+		}
+		y := str(n.args[1].eval(t, row))
+		switch n.fn {
+		case "startswith":
+			return boolVal(strings.HasPrefix(x, y))
+		case "endswith":
+			return boolVal(strings.HasSuffix(x, y))
+		}
+		return boolVal(strings.Contains(x, y))
+	}
 	var a []float64
 	for _, x := range n.args {
 		a = append(a, x.eval(t, row).num())
@@ -226,7 +248,8 @@ func signOf(x float64) int {
 	return 0
 }
 
-var funcArity = map[string]int{"abs": 1, "log2": 1, "log10": 1, "log": 1, "sign": 1, "is_na": 1, "min": 2, "max": 2}
+var funcArity = map[string]int{"abs": 1, "log2": 1, "log10": 1, "log": 1, "sign": 1, "is_na": 1, "min": 2, "max": 2,
+	"startswith": 2, "endswith": 2, "contains": 2, "len": 1}
 
 // ParseExpr parses a filter expression.
 func ParseExpr(s string) (*Expr, error) {

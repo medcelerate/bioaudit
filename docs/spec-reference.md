@@ -25,7 +25,9 @@ Strings marked *template* use Go `text/template` syntax with these fields:
 | `{{.Params.<name>}}` | generator parameter of the current test |
 | `{{.Vars.<name>}}` | per-version variable (`versions.vars`) |
 | `{{.SourceDir}}`, `{{.OutFile}}` | static analysis: source folder / SARIF output file |
+| `{{.Target}}`, `{{.Path}}` | prepare/convert: where to write the result / the original output |
 | `{{q .X}}` | shell-quote a value |
+| `{{if hasSuffix .In.reads_1 ".gz"}}...{{end}}` | conditionals (`hasSuffix`, `hasPrefix`) |
 
 Missing fields are errors (`missingkey=error`).
 
@@ -41,6 +43,7 @@ Missing fields are errors (`missingkey=error`).
 | `environment` | map | see below |
 | `source` | map | where static analysis finds the code |
 | `static` | map | static analysis options |
+| `prepare` | list | input preparation steps (adapters, commands, CWL); see [custom-io.md](custom-io.md) |
 | `command` | template | how to run the tool (bash) |
 | `timeout` | duration | per execution, default `10m` |
 | `inputs` | list | `{name, format, description}` |
@@ -87,6 +90,7 @@ source:
   refs: {"1.50.*": RELEASE_3_22}               # explicit version → ref (glob keys)
   # path: "{{.EnvDir}}/lib/python3*/site-packages/pydeseq2"   # or analyze installed code
   include: ["src/**"]                          # globs relative to the source root
+  sparse: [src]                                # sparse checkout for huge repositories
   exclude: ["src/utils/old/**"]
 static:
   fail_on: high        # none (default) | low | medium | high | critical
@@ -113,7 +117,38 @@ By default, tests, docs, examples and vendored code are excluded.
 | `key` | row identifier column: joins with truth and with older versions |
 | `no_header`, `columns`, `comment` | delimited-file parsing (`columns` renames, or names header-less files) |
 | `extract` | for `text`: `column: regex` with one capture group → one-row table |
-| `swing` | cross-version comparison: `columns`, `where`, `significant`, `z` (default 6), `min_effect`, `disabled` |
+| `swing` | cross-version comparison: `columns`, `where`, `significant`, `z` (default 6), `min_effect`, `rel_tol`, `abs_tol`, `disabled` |
+| `convert` | `{command, format}`: run on the raw output first (binary → text) |
+| `derive` | new columns from templates, e.g. `id: "{chrom}:{start}-{end}"` |
+| `args` | options for formats registered by Go hooks |
+
+Formats: `tsv`, `csv`, `bed`, `vcf`, `sam`, `text`, `json`, `picard_metrics`, or one
+registered with `sdk.RegisterFormat`. Gzip/BGZF is detected automatically.
+
+### prepare
+
+```yaml
+prepare:
+  - {name: reference, use: fasta_index}            # native adapter (bioaudit adapters)
+  - name: reads                                    # command in the tool environment
+    produces: reads.bam
+    command: "samtools sort -o {{.Target}} {{.In.reads}} && samtools index {{.Target}}"
+  - name: reads                                    # or a CWL document
+    cwl:
+      file: cwl/sortsam.cwl
+      inputs: {reads: "{{.In.reads}}"}
+      outputs: {sorted: reads}
+      runner: cwltool
+      args: [--quiet]
+```
+
+| Key | Description |
+|---|---|
+| `name` | input produced (replaces an existing input or adds one) |
+| `use`, `from`, `args` | native adapter, the input it reads (default `name`), its options |
+| `command`, `produces` | shell template; result at `{{.Target}}` (a folder, or folder/`produces`) |
+| `cwl` | `file`, `inputs` (CWL input id → template/literal), `outputs` (CWL output id → input name), `runner`, `args` |
+| `timeout` | per step |
 
 ### metrics
 
@@ -187,7 +222,7 @@ updated).
 name: my-study
 description: Liver RNA-seq, 8 vs 8
 inputs: {counts: raw_counts.tsv, metadata: samples.tsv}   # optional: default <input>.<ext>
-truth: known_effects.tsv      # optional, enables truth-based checks
+truth: known_effects.tsv      # optional, enables truth-based checks (TSV/CSV, or a VCF keyed CHROM:POS:REF:ALT)
 truth_key: gene
 params: {}                    # available as {{.Params.x}}
 ```

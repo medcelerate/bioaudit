@@ -2,6 +2,7 @@ package runner
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -175,6 +176,9 @@ func (r *Runner) Run(job Job) *TestResult {
 	if gen.Truth != nil {
 		gen.Truth.WriteTSV(filepath.Join(dir, "truth", "truth.tsv"))
 	}
+	for name, tt := range gen.Tables {
+		tt.Table.WriteTSV(filepath.Join(dir, "truth", safeName(name)+".tsv"))
+	}
 	if b, err := json.MarshalIndent(gen.Scalars, "", "  "); err == nil {
 		os.WriteFile(filepath.Join(dir, "truth", "truth.json"), b, 0o644)
 	}
@@ -187,6 +191,9 @@ func (r *Runner) Run(job Job) *TestResult {
 			src = m
 		}
 		p, ok := gen.Files[src]
+		if !ok && r.preparedBy(in.Name) {
+			continue // created by a prepare step
+		}
 		if !ok {
 			have := make([]string, 0, len(gen.Files))
 			for k := range gen.Files {
@@ -196,6 +203,12 @@ func (r *Runner) Run(job Job) *TestResult {
 			return fail("tool input %q has no data (data provides: %s); add `map: {%s: <name>}`", in.Name, strings.Join(have, ", "), in.Name)
 		}
 		files[in.Name] = p
+	}
+
+	for name, p := range gen.Files { // undeclared extras stay available to prepare steps
+		if _, ok := files[name]; !ok {
+			files[name] = p
+		}
 	}
 
 	// 3. test-level transforms (e.g. corruption for negative tests)
@@ -284,7 +297,7 @@ func (r *Runner) Run(job Job) *TestResult {
 		vo := map[string]*sdk.Table{}
 		for name, p := range vpaths {
 			o, _ := r.Tool.Output(name)
-			if t, err := ParseOutput(o, p); err == nil {
+			if t, err := r.loadOutput(o, p); err == nil {
 				vo[name] = t
 			}
 		}
@@ -298,9 +311,14 @@ func (r *Runner) Run(job Job) *TestResult {
 		case err != nil || rex.ExitCode != 0:
 			c.Status, c.Message = sdk.Fail, "rerun failed"
 		default:
+			// compare parsed content (order-insensitive), so timestamps or
+			// command lines in headers do not count as differences
 			var diff []string
 			for name, p := range outPaths {
-				if Digest(p) != Digest(rpaths[name]) {
+				o, _ := r.Tool.Output(name)
+				a, errA := r.loadOutput(o, p)
+				b, errB := r.loadOutput(o, rpaths[name])
+				if errA != nil || errB != nil || TableDigest(a) != TableDigest(b) {
 					diff = append(diff, name)
 				}
 			}
@@ -316,7 +334,7 @@ func (r *Runner) Run(job Job) *TestResult {
 
 	// 8. checks
 	ctx := &sdk.CheckContext{Tool: r.Tool.Name, Version: r.Env.Version, Test: res.Name, WorkDir: dir,
-		Outputs: outputs, Keys: keys, Truth: gen.Truth, TruthKey: gen.TruthKey, TruthScalars: gen.Scalars,
+		Outputs: outputs, Keys: keys, Truth: gen.Truth, TruthKey: gen.TruthKey, TruthScalars: gen.Scalars, TruthTables: gen.Tables,
 		Params: params, Metrics: metrics, Related: related}
 	if r.Baseline != nil {
 		ctx.Baseline, ctx.BaselineVersion = r.Baseline(res.Name)
@@ -344,6 +362,26 @@ func (r *Runner) Run(job Job) *TestResult {
 		res.Status = sdk.Worst(res.Status, c.Status)
 	}
 	return res
+}
+
+func (r *Runner) preparedBy(name string) bool { return r.Tool.PreparedBy(name) }
+
+// loadOutput converts (if configured), parses and derives columns.
+func (r *Runner) loadOutput(o *spec.Output, path string) (*sdk.Table, error) {
+	if o.Convert != nil {
+		conv, err := r.convertOutput(o, path)
+		if err != nil {
+			return nil, err
+		}
+		oc := *o
+		oc.Format = o.Convert.Format
+		if oc.Format == "" {
+			oc.Format = "tsv"
+		}
+		oc.Convert = nil
+		return ParseOutput(&oc, conv)
+	}
+	return ParseOutput(o, path)
 }
 
 // RunChecks evaluates check steps (assigning IDs, applying on_fail).
@@ -421,6 +459,25 @@ func (r *Runner) execute(files map[string]string, outDir string, params sdk.Args
 			break
 		}
 	}
+	prepared, err := r.prepare(files, filepath.Join(filepath.Dir(outDir), "prepared-"+filepath.Base(outDir)), params)
+	if err != nil {
+		var pe *prepareError
+		if errors.As(err, &pe) {
+			res := pe.res
+			if res.ExitCode == 0 {
+				res.ExitCode = 1
+			}
+			res.Command = "prepare " + pe.step + ": " + res.Command
+			res.StderrTail = strings.TrimSpace(pe.Error() + "\n" + res.StderrTail)
+			return res, outPaths, nil
+		}
+		return ExecResult{}, nil, err
+	}
+	data.In = prepared
+	for _, p := range prepared {
+		data.InDir = filepath.Dir(p)
+		break
+	}
 	cmdline, err := spec.Render("command", r.Tool.Command, data)
 	if err != nil {
 		return ExecResult{}, nil, fmt.Errorf("command template: %v", err)
@@ -433,7 +490,7 @@ func (r *Runner) execute(files map[string]string, outDir string, params sdk.Args
 	}
 	os.WriteFile(filepath.Join(filepath.Dir(outDir), "command-"+filepath.Base(outDir)+".sh"),
 		[]byte("#!/usr/bin/env bash\n# re-run this tool invocation exactly as bioaudit did\ncd "+shellQuote(filepath.Dir(outDir))+"\n"+cmdline+"\n"), 0o755)
-	ex := r.Env.Run(cmdline, filepath.Dir(outDir), stdoutPath, filepath.Join(outDir, "stderr.txt"), timeout)
+	ex := r.Env.Run(cmdline, filepath.Dir(outDir), stdoutPath, filepath.Join(outDir, "stderr.txt"), timeout, mountsFor(prepared)...)
 	return ex, outPaths, nil
 }
 
@@ -450,7 +507,7 @@ func (r *Runner) parseOutputs(paths map[string]string, res *TestResult) (map[str
 			missing = append(missing, o.Name+" (not created)")
 			continue
 		}
-		t, err := ParseOutput(&o, p)
+		t, err := r.loadOutput(&o, p)
 		if err != nil {
 			missing = append(missing, fmt.Sprintf("%s (%v)", o.Name, err))
 			continue
@@ -460,7 +517,7 @@ func (r *Runner) parseOutputs(paths map[string]string, res *TestResult) (map[str
 			continue
 		}
 		outputs[o.Name] = t
-		res.Digests[o.Name] = Digest(p)
+		res.Digests[o.Name] = TableDigest(t)
 		res.Rows[o.Name] = t.Len()
 	}
 	if len(missing) > 0 {
@@ -512,12 +569,18 @@ func loadDataset(t *spec.Tool, ds *spec.Dataset) (*sdk.GenResult, error) {
 			continue
 		}
 		// convention: a file named <input>.<ext>
-		for _, e := range entries {
+		best := ""
+		for _, e := range entries { // reads.bam beats reads.bam.bai
 			stem := strings.SplitN(e.Name(), ".", 2)[0]
-			if !e.IsDir() && stem == in.Name {
-				g.Files[in.Name] = filepath.Join(ds.Dir, e.Name())
-				break
+			if stem == in.Name && (best == "" || len(e.Name()) < len(best)) {
+				best = e.Name()
 			}
+		}
+		if best != "" {
+			g.Files[in.Name] = filepath.Join(ds.Dir, best)
+		}
+		if _, ok := g.Files[in.Name]; !ok && t.PreparedBy(in.Name) {
+			continue
 		}
 		if _, ok := g.Files[in.Name]; !ok {
 			return nil, fmt.Errorf("no file for input %q: add %s.<ext> or list it under inputs: in dataset.yaml", in.Name, in.Name)
@@ -528,14 +591,23 @@ func loadDataset(t *spec.Tool, ds *spec.Dataset) (*sdk.GenResult, error) {
 		if !filepath.IsAbs(p) {
 			p = filepath.Join(ds.Dir, p)
 		}
-		tt, err := sdk.ReadDelimited("truth", p, sdk.ReadOptions{Delimiter: delimFor(p)})
-		if err != nil {
-			return nil, err
-		}
-		g.Truth = tt
-		g.TruthKey = ds.TruthKey
-		if g.TruthKey == "" && len(tt.Columns) > 0 {
-			g.TruthKey = tt.Columns[0]
+		if strings.HasSuffix(p, ".vcf") || strings.HasSuffix(p, ".vcf.gz") {
+			// truth variants (e.g. a GIAB benchmark VCF): keyed CHROM:POS:REF:ALT
+			tt, err := ParseOutput(&spec.Output{Name: "truth", Format: "vcf"}, p)
+			if err != nil {
+				return nil, err
+			}
+			g.Truth, g.TruthKey = tt, "id"
+		} else {
+			tt, err := sdk.ReadDelimited("truth", p, sdk.ReadOptions{Delimiter: delimFor(p)})
+			if err != nil {
+				return nil, err
+			}
+			g.Truth = tt
+			g.TruthKey = ds.TruthKey
+			if g.TruthKey == "" && len(tt.Columns) > 0 {
+				g.TruthKey = tt.Columns[0]
+			}
 		}
 	}
 	return g, nil

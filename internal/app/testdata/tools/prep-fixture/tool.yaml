@@ -1,0 +1,31 @@
+name: prep-fixture
+title: Prepare-step fixture (test only)
+versions: {default: "1"}
+environment: {kind: host}
+prepare:
+  - {name: reference, use: fasta_index}
+  - name: header_free
+    produces: body.sam
+    command: "grep -v '^@' {{.In.reads}} > {{.Target}}"
+  - name: n_records
+    cwl:
+      file: count.cwl
+      inputs: {sam: "{{.In.reads}}"}
+      args: [--quiet]
+command: >-
+  test -s {{.In.reference}}.fai && test -s $(dirname {{.In.reference}})/reference.dict &&
+  printf 'records\tbody_lines\n%s\t%s\n' $(cat {{.In.n_records}}) $(wc -l < {{.In.header_free}}) > {{.Out.result}}
+inputs: [{name: reference}, {name: reads}]
+outputs: [{name: result, file: result.tsv}]
+tests:
+  - name: counts
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 3000, coverage: 5}
+    checks:
+      - {type: scalar, id: cwl-count, output: result, column: records, equals_truth: n_reads}
+      - {type: scalar, id: command-count, output: result, column: body_lines, equals_truth: n_reads}
+  - name: failing-prepare
+    generator: genome.variants
+    params: {chroms: 1, chrom_length: 3000, coverage: 5}
+    transforms: [{type: empty, input: reference, keep_header: false}]
+    expect: {exit: nonzero}

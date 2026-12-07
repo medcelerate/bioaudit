@@ -47,7 +47,8 @@ Auditing:
 
 Building blocks:
   gen <generator> --out DIR    write a mock dataset (+ truth) to a folder
-  generators | checks | transforms | rules     list what is available
+  generators | checks | transforms | adapters | formats | rules
+                               list what is available
   doctor                       check the local setup (git, chrome, docker, ...)
 
 Run 'bioaudit <command> -h' for the flags of a command.
@@ -135,6 +136,29 @@ func main() {
 		cmdChecks()
 	case "transforms":
 		cmdTransforms()
+	case "adapters":
+		for _, a := range sdk.Adapters() {
+			fmt.Printf("%s\n    %s\n", a.Name, a.Doc)
+			printParams(a.Params)
+			fmt.Println()
+		}
+		fmt.Println("Any command (prepare: [{name: x, command: ...}]) or CWL document (prepare: [{name: x, cwl: {file: ...}}]) can prepare inputs too.")
+	case "formats":
+		fmt.Println("Built-in output formats:")
+		docs := map[string]string{"tsv": "tab-separated (no_header, columns, comment)", "csv": "comma-separated",
+			"bed": "BED; adds id (chrom:start-end) and length", "vcf": "VCF/VCF.gz, one row per ALT; adds id, vtype, gt, gt_class",
+			"sam": "SAM alignments; adds id (QNAME/1|/2), mapped, primary, NH", "text": "free text + extract: regexes -> one row",
+			"json": "object or array of objects", "picard_metrics": "Picard/GATK metrics files (## METRICS CLASS table)"}
+		for _, f := range spec.BuiltinFormats {
+			fmt.Printf("  %-15s %s\n", f, docs[f])
+		}
+		if fs := sdk.Formats(); len(fs) > 0 {
+			fmt.Println("Registered by tool hooks:")
+			for _, f := range fs {
+				fmt.Printf("  %-15s %s\n", f.Name, f.Doc)
+			}
+		}
+		fmt.Println("Gzip/BGZF files are decompressed automatically; binary outputs (e.g. BAM) can use `convert:`.")
 	case "rules":
 		err = cmdRules(args)
 	case "doctor":

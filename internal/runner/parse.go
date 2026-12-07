@@ -1,6 +1,8 @@
 package runner
 
 import (
+	"bufio"
+	"compress/gzip"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -8,8 +10,10 @@ import (
 	"io"
 	"math"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/medcelerate/bioaudit/internal/spec"
@@ -17,8 +21,107 @@ import (
 	"github.com/medcelerate/bioaudit/pkg/stats"
 )
 
-// ParseOutput loads a tool output file according to its spec.
+// ParseOutput loads a tool output file according to its spec. Gzip/BGZF
+// files (e.g. .vcf.gz) are decompressed transparently, and `derive`
+// columns are added.
 func ParseOutput(o *spec.Output, path string) (*sdk.Table, error) {
+	path, cleanup, err := maybeGunzip(path)
+	if err != nil {
+		return nil, err
+	}
+	defer cleanup()
+	t, err := parseFormat(o, path)
+	if err != nil {
+		return nil, err
+	}
+	for _, col := range sortedKeys(o.Derive) {
+		if err := derive(t, col, o.Derive[col]); err != nil {
+			return nil, fmt.Errorf("derive.%s: %v", col, err)
+		}
+	}
+	return t, nil
+}
+
+func sortedKeys(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+var placeholder = regexp.MustCompile(`\{([^{}]+)\}`)
+
+// derive adds a column from a template like "{chrom}:{start}-{end}".
+func derive(t *sdk.Table, col, tpl string) error {
+	for _, m := range placeholder.FindAllStringSubmatch(tpl, -1) {
+		if !t.Has(m[1]) {
+			return fmt.Errorf("no column %q (columns: %s)", m[1], strings.Join(t.Columns, ", "))
+		}
+	}
+	vals := make([]string, t.Len())
+	for i := range vals {
+		vals[i] = placeholder.ReplaceAllStringFunc(tpl, func(m string) string { return t.Value(i, m[1:len(m)-1]) })
+	}
+	if t.Has(col) {
+		idx := t.ColIndex(col)
+		for i := range t.Rows {
+			t.Rows[i][idx] = vals[i]
+		}
+		return nil
+	}
+	t.AddColumn(col, vals)
+	return nil
+}
+
+// maybeGunzip decompresses gzip/BGZF files into a temporary file.
+func maybeGunzip(path string) (string, func(), error) {
+	noop := func() {}
+	f, err := os.Open(path)
+	if err != nil {
+		return "", noop, err
+	}
+	defer f.Close()
+	magic := make([]byte, 2)
+	if n, _ := io.ReadFull(f, magic); n < 2 || magic[0] != 0x1f || magic[1] != 0x8b {
+		return path, noop, nil
+	}
+	f.Seek(0, 0)
+	zr, err := gzip.NewReader(f) // reads all members, so BGZF works
+	if err != nil {
+		return "", noop, err
+	}
+	tmp, err := os.CreateTemp("", "bioaudit-gunzip-*")
+	if err != nil {
+		return "", noop, err
+	}
+	if _, err := io.Copy(tmp, zr); err != nil {
+		tmp.Close()
+		os.Remove(tmp.Name())
+		return "", noop, fmt.Errorf("decompressing %s: %v", path, err)
+	}
+	tmp.Close()
+	return tmp.Name(), func() { os.Remove(tmp.Name()) }, nil
+}
+
+// TableDigest fingerprints a table's content independent of row order, so
+// equal results compare equal even if a multithreaded tool reorders rows.
+func TableDigest(t *sdk.Table) string {
+	rows := make([]string, len(t.Rows))
+	for i, r := range t.Rows {
+		rows[i] = strings.Join(r, "\t")
+	}
+	sort.Strings(rows)
+	h := sha256.New()
+	h.Write([]byte(strings.Join(t.Columns, "\t") + "\n"))
+	for _, r := range rows {
+		h.Write([]byte(r + "\n"))
+	}
+	return hex.EncodeToString(h.Sum(nil))[:16]
+}
+
+func parseFormat(o *spec.Output, path string) (*sdk.Table, error) {
 	switch o.Format {
 	case "tsv", "csv":
 		d := '\t'
@@ -56,14 +159,11 @@ func ParseOutput(o *spec.Output, path string) (*sdk.Table, error) {
 		}
 		return t, nil
 	case "vcf":
-		t, err := sdk.ReadDelimited(o.Name, path, sdk.ReadOptions{Comment: "##"})
-		if err != nil {
-			return nil, err
-		}
-		if len(t.Columns) > 0 {
-			t.RenameColumn(t.Columns[0], strings.TrimPrefix(t.Columns[0], "#"))
-		}
-		return t, nil
+		return parseVCF(o.Name, path)
+	case "sam":
+		return parseSAM(o.Name, path)
+	case "picard_metrics":
+		return parsePicardMetrics(o.Name, path)
 	case "text":
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -78,7 +178,165 @@ func ParseOutput(o *spec.Output, path string) (*sdk.Table, error) {
 		defer f.Close()
 		return parseJSON(o.Name, f)
 	}
+	if f, ok := sdk.LookupFormat(o.Format); ok {
+		return f.Fn(path, sdk.Args(o.Args))
+	}
 	return nil, fmt.Errorf("unknown output format %q", o.Format)
+}
+
+// parseVCF reads a VCF into one row per (record, ALT allele) with derived
+// columns: id (CHROM:POS:REF:ALT), vtype (snp|indel|mnp|other), gt (first
+// sample genotype) and gt_class (hom_ref|het|hom_alt|missing for this ALT).
+// Symbolic gVCF alleles (<NON_REF>, <*>, *) are skipped.
+func parseVCF(name, path string) (*sdk.Table, error) {
+	raw, err := sdk.ReadDelimited(name, path, sdk.ReadOptions{Comment: "##"})
+	if err != nil {
+		return nil, err
+	}
+	if len(raw.Columns) == 0 {
+		return sdk.NewTable(name, "CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO", "id", "vtype", "gt", "gt_class", "alt_index"), nil
+	}
+	raw.RenameColumn(raw.Columns[0], strings.TrimPrefix(raw.Columns[0], "#"))
+	cols := append(append([]string{}, raw.Columns...), "id", "vtype", "gt", "gt_class", "alt_index")
+	t := sdk.NewTable(name, cols...)
+	fmtIdx, sampleIdx := raw.ColIndex("FORMAT"), raw.ColIndex("FORMAT")+1
+	for r := range raw.Rows {
+		ref, alts := raw.Value(r, "REF"), strings.Split(raw.Value(r, "ALT"), ",")
+		gt := ""
+		if fmtIdx >= 0 && sampleIdx < len(raw.Rows[r]) {
+			keys := strings.Split(raw.Rows[r][fmtIdx], ":")
+			vals := strings.Split(raw.Rows[r][sampleIdx], ":")
+			for k, key := range keys {
+				if key == "GT" && k < len(vals) {
+					gt = vals[k]
+				}
+			}
+		}
+		for ai, alt := range alts {
+			if alt == "." || alt == "*" || strings.HasPrefix(alt, "<") {
+				continue
+			}
+			row := append([]string{}, raw.Rows[r]...)
+			for len(row) < len(raw.Columns) {
+				row = append(row, "")
+			}
+			row[raw.ColIndex("ALT")] = alt
+			vt := "other"
+			switch {
+			case len(ref) == 1 && len(alt) == 1:
+				vt = "snp"
+			case len(ref) != len(alt):
+				vt = "indel"
+			case len(ref) == len(alt):
+				vt = "mnp"
+			}
+			id := fmt.Sprintf("%s:%s:%s:%s", raw.Value(r, "CHROM"), raw.Value(r, "POS"), ref, alt)
+			row = append(row, id, vt, gt, gtClass(gt, ai+1), strconv.Itoa(ai+1))
+			t.Rows = append(t.Rows, row)
+		}
+	}
+	return t, nil
+}
+
+// gtClass classifies a genotype relative to one ALT allele index.
+func gtClass(gt string, allele int) string {
+	if gt == "" {
+		return "missing"
+	}
+	parts := strings.FieldsFunc(gt, func(r rune) bool { return r == '/' || r == '|' })
+	n, missing := 0, 0
+	a := strconv.Itoa(allele)
+	for _, p := range parts {
+		switch p {
+		case ".":
+			missing++
+		case a:
+			n++
+		}
+	}
+	switch {
+	case missing == len(parts):
+		return "missing"
+	case n == 0:
+		return "hom_ref"
+	case n == len(parts):
+		return "hom_alt"
+	}
+	return "het"
+}
+
+// parseSAM reads alignments (header skipped, SEQ/QUAL dropped) with derived
+// columns: id (QNAME/1 or /2 for paired reads), mapped, primary, NH.
+func parseSAM(name, path string) (*sdk.Table, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	t := sdk.NewTable(name, "QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "TAGS",
+		"id", "mapped", "primary", "NH")
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 1<<20), 64<<20)
+	for sc.Scan() {
+		line := sc.Text()
+		if line == "" || line[0] == '@' {
+			continue
+		}
+		fs := strings.Split(line, "\t")
+		if len(fs) < 11 {
+			return nil, fmt.Errorf("malformed SAM line: %.80s", line)
+		}
+		flag, _ := strconv.Atoi(fs[1])
+		id := fs[0]
+		switch {
+		case flag&0x40 != 0:
+			id += "/1"
+		case flag&0x80 != 0:
+			id += "/2"
+		}
+		mapped, primary, nh := "1", "1", ""
+		if flag&0x4 != 0 {
+			mapped = "0"
+		}
+		if flag&0x100 != 0 || flag&0x800 != 0 {
+			primary = "0"
+		}
+		tags := ""
+		if len(fs) > 11 {
+			tags = strings.Join(fs[11:], " ")
+			for _, tg := range fs[11:] {
+				if strings.HasPrefix(tg, "NH:i:") {
+					nh = tg[5:]
+				}
+			}
+		}
+		t.AddRow(fs[0], fs[1], fs[2], fs[3], fs[4], fs[5], fs[6], fs[7], fs[8], tags, id, mapped, primary, nh)
+	}
+	return t, sc.Err()
+}
+
+// parsePicardMetrics reads the "## METRICS CLASS" table of Picard/GATK
+// metrics files (e.g. CollectAlignmentSummaryMetrics, MarkDuplicates).
+func parsePicardMetrics(name, path string) (*sdk.Table, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	lines := strings.Split(string(data), "\n")
+	for i, l := range lines {
+		if !strings.HasPrefix(l, "## METRICS CLASS") {
+			continue
+		}
+		var body []string
+		for _, b := range lines[i+1:] {
+			if strings.TrimSpace(b) == "" || strings.HasPrefix(b, "#") {
+				break
+			}
+			body = append(body, b)
+		}
+		return sdk.ParseDelimited(name, strings.NewReader(strings.Join(body, "\n")+"\n"), sdk.ReadOptions{})
+	}
+	return nil, fmt.Errorf("no '## METRICS CLASS' section in %s", filepath.Base(path))
 }
 
 // ExtractText turns text into a one-row table using the output's extract
